@@ -15,13 +15,15 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#c2410c">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon.svg?v=3" type="image/svg+xml">
 <link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/style.css?v=mx7ddor4">
+<link rel="stylesheet" href="/assets/css/style.css?v=mx7h6qhn">
+<link rel="stylesheet" href="/assets/css/fx.css?v=mx7h6qhn">
+<script src="/assets/js/fx.js?v=mx7h6qhn" defer></script>
 <script>window.BASE="/";try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SEZ8T8ZK6B"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-SEZ8T8ZK6B');</script>
@@ -31,10 +33,10 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.webtoolnest.com/"},{"@type":"ListItem","position":2,"name":"Health & Fitness","item":"https://www.webtoolnest.com/health-calculators"},{"@type":"ListItem","position":3,"name":"Ovulation Calculator","item":"https://www.webtoolnest.com/ovulation-calculator"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How accurate is the Ovulation Calculator?","acceptedAnswer":{"@type":"Answer","text":"Ovulation Calculator uses standard, widely accepted formulas and calculates instantly as you type. Results are for general information — for important medical decisions, please confirm with a qualified professional or your institution."}}]}</script>
 </head>
-<body>
+<body class="zone">
 <header class="site-header">
   <div class="container header-inner">
-    <a class="logo" href="/" aria-label="WebToolNest home"><img class="logo-mark" src="/assets/img/favicon.svg?v=2" alt="" width="30" height="30">WebToolNest</a>
+    <a class="logo" href="/" aria-label="WebToolNest home"><img class="logo-mark" src="/assets/img/favicon.svg?v=3" alt="" width="30" height="30">WebToolNest</a>
     <nav class="main-nav">
       <div class="dropdown">
         <button class="nav-btn" aria-haspopup="true" aria-expanded="false">All Tools <span aria-hidden="true">▾</span></button>
@@ -53,16 +55,22 @@
     <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌓</button>
   </div>
 </header>
+<nav class="zone-nav" aria-label="Health &amp; Fitness">
+  <div class="container">
+    <a class="zone-nav-home" href="/health-calculators"><span aria-hidden="true">❤️</span> Health &amp; Fitness</a>
+    <div class="zone-nav-links"><a href="/bmi-calculator"><span aria-hidden="true">⚖️</span>BMI</a><a href="/calorie-calculator"><span aria-hidden="true">🔥</span>Calorie</a><a href="/bmr-calculator"><span aria-hidden="true">🔥</span>BMR</a><a href="/body-fat-calculator"><span aria-hidden="true">📏</span>Body Fat</a><a href="/ideal-weight-calculator"><span aria-hidden="true">🎯</span>Ideal Weight</a><a href="/pregnancy-calculator"><span aria-hidden="true">🤰</span>Pregnancy Due Date</a><a href="/ovulation-calculator" class="on" aria-current="page"><span aria-hidden="true">🌸</span>Ovulation</a><a href="/water-intake-calculator"><span aria-hidden="true">💧</span>Water Intake</a><a href="/sleep-calculator"><span aria-hidden="true">😴</span>Sleep</a></div>
+  </div>
+</nav>
 <main class="container page">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/health-calculators">Health &amp; Fitness</a><span>›</span><span>Ovulation Calculator</span></nav>
-  <div class="tool-head">
+  <div class="zone-hero mini" data-zone="health"><div class="tool-head">
     <span class="tool-icon lg" style="--c:#ec4899">🌸</span>
     <div>
       <h1>Ovulation Calculator</h1>
       <p class="lead">Predict your fertile window and ovulation dates for the next six cycles.</p>
       <p class="small muted" style="margin:6px 0 0">Built and maintained by <a href="/about">Abdur Rehman</a> · Free, no sign-up</p>
     </div>
-  </div>
+  </div></div>
   <section id="tool" class="tool-app" data-tool="ovulation-calculator" aria-label="Ovulation Calculator tool">
     <div class="tool-loading">Loading Ovulation Calculator…</div>
     <noscript><p class="notice error">Please enable JavaScript to use this tool.</p></noscript>
@@ -96,18 +104,30 @@
     </article>
     <aside class="sidebar">
       <h3>More Health &amp; Fitness</h3>
-      <ul class="side-list"><li><a href="/bmi-calculator"><span>⚖️</span>BMI Calculator</a></li><li><a href="/calorie-calculator"><span>🔥</span>Calorie Calculator</a></li><li><a href="/bmr-calculator"><span>🫀</span>BMR Calculator</a></li><li><a href="/body-fat-calculator"><span>📏</span>Body Fat Calculator</a></li><li><a href="/ideal-weight-calculator"><span>🎯</span>Ideal Weight Calculator</a></li><li><a href="/pregnancy-calculator"><span>🤰</span>Pregnancy Due Date Calculator</a></li><li><a href="/water-intake-calculator"><span>💧</span>Water Intake Calculator</a></li><li><a href="/sleep-calculator"><span>😴</span>Sleep Calculator</a></li></ul>
+      <ul class="side-list"><li><a href="/bmi-calculator"><span>⚖️</span>BMI Calculator</a></li><li><a href="/calorie-calculator"><span>🔥</span>Calorie Calculator</a></li><li><a href="/bmr-calculator"><span>🔥</span>BMR Calculator</a></li><li><a href="/body-fat-calculator"><span>📏</span>Body Fat Calculator</a></li><li><a href="/ideal-weight-calculator"><span>🎯</span>Ideal Weight Calculator</a></li><li><a href="/pregnancy-calculator"><span>🤰</span>Pregnancy Due Date Calculator</a></li><li><a href="/water-intake-calculator"><span>💧</span>Water Intake Calculator</a></li><li><a href="/sleep-calculator"><span>😴</span>Sleep Calculator</a></li></ul>
       <a class="side-more" href="/health-calculators">View all Health &amp; Fitness →</a>
-      <h3>Popular tools</h3>
-      <ul class="side-list"><li><a href="/merge-pdf"><span>🔗</span>Merge PDF</a></li><li><a href="/compress-pdf"><span>🗜️</span>Compress PDF</a></li><li><a href="/pdf-to-jpg"><span>🖼️</span>PDF to JPG</a></li><li><a href="/jpg-to-pdf"><span>📑</span>JPG to PDF</a></li><li><a href="/pdf-to-word"><span>📝</span>PDF to Word</a></li><li><a href="/word-to-pdf"><span>📄</span>Word to PDF</a></li></ul>
     </aside>
   </div>
+  <section class="zone-next">
+    <div class="section-head"><h2>❤️ Keep exploring Health &amp; Fitness</h2></div>
+    <div class="tool-grid"><a class="tool-card-link" href="/water-intake-calculator" data-slug="water-intake-calculator">
+  <span class="tool-icon" style="--c:#ec4899">💧</span>
+  <span class="tool-card-body"><strong>Water Intake Calculator</strong><span>Find out how much water you should drink every day based on your weight, activity and climate.</span></span>
+</a><a class="tool-card-link" href="/sleep-calculator" data-slug="sleep-calculator">
+  <span class="tool-icon" style="--c:#ec4899">😴</span>
+  <span class="tool-card-body"><strong>Sleep Calculator</strong><span>Find the best time to go to bed or wake up based on 90-minute sleep cycles.</span></span>
+</a><a class="tool-card-link" href="/bmi-calculator" data-slug="bmi-calculator">
+  <span class="tool-icon" style="--c:#ec4899">⚖️</span>
+  <span class="tool-card-body"><strong>BMI Calculator</strong><span>Calculate your Body Mass Index in metric or imperial units and see your weight category and healthy weight range.</span></span>
+</a></div>
+    <p class="center-text"><a class="btn" href="/health-calculators">See all Health &amp; Fitness</a></p>
+  </section>
 </main>
 <footer class="site-footer">
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <a class="logo" href="/"><img class="logo-mark" src="/assets/img/favicon.svg?v=2" alt="" width="30" height="30">WebToolNest</a>
+        <a class="logo" href="/"><img class="logo-mark" src="/assets/img/favicon.svg?v=3" alt="" width="30" height="30">WebToolNest</a>
         <p>Free online tools for everyday tasks. 180+ free tools that run right in your browser — no sign-up, no uploads, no limits.</p>
       </div>
       <div class="footer-links"><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/sitemap.xml">Sitemap</a><a href="https://wa.me/923444594523?text=Hi%2C%20I'm%20messaging%20from%20WebToolNest" rel="noopener" target="_blank">💬 WhatsApp</a></div>
@@ -116,10 +136,10 @@
     <p class="copyright">© 2026 WebToolNest. All rights reserved.</p>
   </div>
 </footer>
-<script src="/assets/js/registry.js?v=mx7ddor4"></script>
-<script src="/assets/js/core.js?v=mx7ddor4"></script>
-<script src="/assets/js/tools/health.js?v=mx7ddor4"></script>
+<script src="/assets/js/registry.js?v=mx7h6qhn"></script>
+<script src="/assets/js/core.js?v=mx7h6qhn"></script>
+<script src="/assets/js/tools/health.js?v=mx7h6qhn"></script>
 <script>Tools.mount("ovulation-calculator", document.getElementById('tool'), {});</script>
-<script src="/assets/js/assistant.js?v=mx7ddor4" defer></script>
+<script>/* Assistant loads after the page is idle (or at once if someone asks), keeping first load fast on phones. */(function(){var s,src="/assets/js/assistant.js?v=mx7h6qhn";function load(cb){if(!s){s=document.createElement("script");s.src=src;document.body.appendChild(s)}if(cb){if(window.Assistant)cb();else s.addEventListener("load",cb)}}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ask]");if(!b||window.Assistant)return;e.preventDefault();e.stopImmediatePropagation();var id=b.getAttribute("data-ask"),el=id&&document.getElementById(id),q=el&&el.value?el.value.trim():"";load(function(){Assistant.open(q)})},true);addEventListener("load",function(){(window.requestIdleCallback||function(f){setTimeout(f,1200)})(function(){load()},{timeout:3000})})})();</script>
 </body>
 </html>

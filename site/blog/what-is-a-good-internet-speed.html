@@ -15,13 +15,15 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#c2410c">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon.svg?v=3" type="image/svg+xml">
 <link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/style.css?v=mx7ddor4">
+<link rel="stylesheet" href="/assets/css/style.css?v=mx7h6qhn">
+<link rel="stylesheet" href="/assets/css/fx.css?v=mx7h6qhn">
+<script src="/assets/js/fx.js?v=mx7h6qhn" defer></script>
 <script>window.BASE="/";try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SEZ8T8ZK6B"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-SEZ8T8ZK6B');</script>
@@ -37,7 +39,7 @@
 <body>
 <header class="site-header">
   <div class="container header-inner">
-    <a class="logo" href="/" aria-label="WebToolNest home"><img class="logo-mark" src="/assets/img/favicon.svg?v=2" alt="" width="30" height="30">WebToolNest</a>
+    <a class="logo" href="/" aria-label="WebToolNest home"><img class="logo-mark" src="/assets/img/favicon.svg?v=3" alt="" width="30" height="30">WebToolNest</a>
     <nav class="main-nav">
       <div class="dropdown">
         <button class="nav-btn" aria-haspopup="true" aria-expanded="false">All Tools <span aria-hidden="true">▾</span></button>
@@ -136,7 +138,7 @@
 
       <h2 id="faq">Frequently asked questions</h2>
       <div class="faq"><details><summary>Is 100 Mbps fast?</summary><p>Yes. 100 Mbps download is enough for a typical household to stream 4K video on a couple of TVs while others browse, game and make video calls.</p></details><details><summary>Is 50 Mbps good for gaming?</summary><p>Yes. Online games use only a few Mbps while you play. What matters more for gaming is a low ping (ideally under 50 ms) and low jitter. Faster speeds mainly help you download games and updates sooner.</p></details><details><summary>What is a good upload speed?</summary><p>For video calls and uploading files, 10 Mbps is comfortable. If you stream on Twitch or YouTube, or several people make video calls at once, aim for 20 Mbps or more.</p></details><details><summary>What is the difference between Mbps and MB/s?</summary><p>Mbps means megabits per second; MB/s means megabytes per second. One byte is 8 bits, so 100 Mbps equals about 12.5 MB/s of download speed.</p></details><details><summary>Why is my speed test lower than my plan?</summary><p>Wi-Fi distance and walls, other devices using the connection, an old router, a VPN or busy evening hours can all reduce your speed. Test with a cable plugged into the router to see the speed your provider is actually delivering.</p></details></div>
-      <div class="author-box"><img src="/assets/img/favicon.svg?v=2" alt="" width="48" height="48"><div><strong>Written by Abdur Rehman</strong><p>ERP developer and AI &amp; automation engineer who builds and maintains every tool on WebToolNest. <a href="/about">More about me</a>.</p></div></div>
+      <div class="author-box"><img src="/assets/img/favicon.svg?v=3" alt="" width="48" height="48"><div><strong>Written by Abdur Rehman</strong><p>ERP developer and AI &amp; automation engineer who builds and maintains every tool on WebToolNest. <a href="/about">More about me</a>.</p></div></div>
     </article>
     <aside class="sidebar">
       <h3>Tools in this article</h3>
@@ -151,7 +153,7 @@
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <a class="logo" href="/"><img class="logo-mark" src="/assets/img/favicon.svg?v=2" alt="" width="30" height="30">WebToolNest</a>
+        <a class="logo" href="/"><img class="logo-mark" src="/assets/img/favicon.svg?v=3" alt="" width="30" height="30">WebToolNest</a>
         <p>Free online tools for everyday tasks. 180+ free tools that run right in your browser — no sign-up, no uploads, no limits.</p>
       </div>
       <div class="footer-links"><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/sitemap.xml">Sitemap</a><a href="https://wa.me/923444594523?text=Hi%2C%20I'm%20messaging%20from%20WebToolNest" rel="noopener" target="_blank">💬 WhatsApp</a></div>
@@ -160,9 +162,9 @@
     <p class="copyright">© 2026 WebToolNest. All rights reserved.</p>
   </div>
 </footer>
-<script src="/assets/js/registry.js?v=mx7ddor4"></script>
-<script src="/assets/js/core.js?v=mx7ddor4"></script>
+<script src="/assets/js/registry.js?v=mx7h6qhn"></script>
+<script src="/assets/js/core.js?v=mx7h6qhn"></script>
 
-<script src="/assets/js/assistant.js?v=mx7ddor4" defer></script>
+<script>/* Assistant loads after the page is idle (or at once if someone asks), keeping first load fast on phones. */(function(){var s,src="/assets/js/assistant.js?v=mx7h6qhn";function load(cb){if(!s){s=document.createElement("script");s.src=src;document.body.appendChild(s)}if(cb){if(window.Assistant)cb();else s.addEventListener("load",cb)}}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ask]");if(!b||window.Assistant)return;e.preventDefault();e.stopImmediatePropagation();var id=b.getAttribute("data-ask"),el=id&&document.getElementById(id),q=el&&el.value?el.value.trim():"";load(function(){Assistant.open(q)})},true);addEventListener("load",function(){(window.requestIdleCallback||function(f){setTimeout(f,1200)})(function(){load()},{timeout:3000})})})();</script>
 </body>
 </html>

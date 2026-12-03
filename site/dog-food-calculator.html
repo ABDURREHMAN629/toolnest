@@ -15,13 +15,15 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#c2410c">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon.svg?v=3" type="image/svg+xml">
 <link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/style.css?v=mx7ddor4">
+<link rel="stylesheet" href="/assets/css/style.css?v=mx7h6qhn">
+<link rel="stylesheet" href="/assets/css/fx.css?v=mx7h6qhn">
+<script src="/assets/js/fx.js?v=mx7h6qhn" defer></script>
 <script>window.BASE="/";try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SEZ8T8ZK6B"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-SEZ8T8ZK6B');</script>
@@ -31,10 +33,10 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.webtoolnest.com/"},{"@type":"ListItem","position":2,"name":"Pet Calculators","item":"https://www.webtoolnest.com/pet-calculators"},{"@type":"ListItem","position":3,"name":"Dog Food Calculator","item":"https://www.webtoolnest.com/dog-food-calculator"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many cups of food should a dog eat a day?","acceptedAnswer":{"@type":"Answer","text":"It depends on the dog’s weight, activity and the calories in the food. As a rough guide with a 380 kcal/cup food, a 10 lb neutered adult needs about 0.9 cups a day, a 30 lb dog about 2 cups, a 50 lb dog about 3 cups and a 70 lb dog about 4 cups. Enter your own dog’s details for a closer figure."}},{"@type":"Question","name":"Should I feed my dog once or twice a day?","acceptedAnswer":{"@type":"Answer","text":"Most vets recommend two meals a day for adult dogs, and three or four for puppies under 6 months. Splitting the food keeps dogs less hungry and lowers the risk of bloat in large, deep-chested breeds."}},{"@type":"Question","name":"Should I use my dog’s current weight or ideal weight?","acceptedAnswer":{"@type":"Answer","text":"If your dog is at a healthy weight, use the current weight. If it is overweight, use its ideal weight and choose “needs to lose weight” — otherwise you would be feeding it to stay heavy."}},{"@type":"Question","name":"How accurate is the Dog Food Calculator?","acceptedAnswer":{"@type":"Answer","text":"Dog Food Calculator uses standard, widely accepted formulas and calculates instantly as you type. Results are for general information — for important veterinary decisions, please confirm with a qualified professional or your institution."}}]}</script>
 </head>
-<body>
+<body class="zone">
 <header class="site-header">
   <div class="container header-inner">
-    <a class="logo" href="/" aria-label="WebToolNest home"><img class="logo-mark" src="/assets/img/favicon.svg?v=2" alt="" width="30" height="30">WebToolNest</a>
+    <a class="logo" href="/" aria-label="WebToolNest home"><img class="logo-mark" src="/assets/img/favicon.svg?v=3" alt="" width="30" height="30">WebToolNest</a>
     <nav class="main-nav">
       <div class="dropdown">
         <button class="nav-btn" aria-haspopup="true" aria-expanded="false">All Tools <span aria-hidden="true">▾</span></button>
@@ -53,16 +55,22 @@
     <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌓</button>
   </div>
 </header>
+<nav class="zone-nav" aria-label="Pet Calculators">
+  <div class="container">
+    <a class="zone-nav-home" href="/pet-calculators"><span aria-hidden="true">🐾</span> Pet Calculators</a>
+    <div class="zone-nav-links"><a href="/dog-food-calculator" class="on" aria-current="page"><span aria-hidden="true">🐶</span>Dog Food</a><a href="/cat-food-calculator"><span aria-hidden="true">🐱</span>Cat Food</a><a href="/dog-age-calculator"><span aria-hidden="true">🐕</span>Dog Age</a><a href="/cat-age-calculator"><span aria-hidden="true">🐈</span>Cat Age</a><a href="/dog-pregnancy-calculator"><span aria-hidden="true">🤰</span>Dog Pregnancy</a><a href="/cat-pregnancy-calculator"><span aria-hidden="true">🐾</span>Cat Pregnancy</a><a href="/dog-chocolate-toxicity-calculator"><span aria-hidden="true">🍫</span>Chocolate Toxicity</a><a href="/puppy-weight-calculator"><span aria-hidden="true">📈</span>Puppy Weight</a><a href="/dog-ideal-weight-calculator"><span aria-hidden="true">⚖️</span>Dog Ideal Weight</a><a href="/dog-water-intake-calculator"><span aria-hidden="true">💧</span>Dog Water Intake</a></div>
+  </div>
+</nav>
 <main class="container page">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/pet-calculators">Pet Calculators</a><span>›</span><span>Dog Food Calculator</span></nav>
-  <div class="tool-head">
+  <div class="zone-hero mini" data-zone="pet"><div class="tool-head">
     <span class="tool-icon lg" style="--c:#b45309">🐶</span>
     <div>
       <h1>Dog Food Calculator</h1>
       <p class="lead">Work out how much to feed your dog each day — calories, cups or grams per meal — from weight, age and activity, using the vet RER formula.</p>
       <p class="small muted" style="margin:6px 0 0">Built and maintained by <a href="/about">Abdur Rehman</a> · Free, no sign-up</p>
     </div>
-  </div>
+  </div></div>
   <section id="tool" class="tool-app" data-tool="dog-food-calculator" aria-label="Dog Food Calculator tool">
     <div class="tool-loading">Loading Dog Food Calculator…</div>
     <noscript><p class="notice error">Please enable JavaScript to use this tool.</p></noscript>
@@ -108,18 +116,30 @@
     </article>
     <aside class="sidebar">
       <h3>More Pet Calculators</h3>
-      <ul class="side-list"><li><a href="/cat-food-calculator"><span>🐱</span>Cat Food Calculator</a></li><li><a href="/dog-age-calculator"><span>🐕</span>Dog Age Calculator</a></li><li><a href="/cat-age-calculator"><span>🐈</span>Cat Age Calculator</a></li><li><a href="/dog-pregnancy-calculator"><span>🤰</span>Dog Pregnancy Calculator</a></li><li><a href="/cat-pregnancy-calculator"><span>🐾</span>Cat Pregnancy Calculator</a></li><li><a href="/dog-chocolate-toxicity-calculator"><span>🍫</span>Dog Chocolate Toxicity Calculator</a></li><li><a href="/puppy-weight-calculator"><span>📈</span>Puppy Weight Calculator</a></li><li><a href="/dog-ideal-weight-calculator"><span>⚖️</span>Dog Ideal Weight Calculator</a></li></ul>
+      <ul class="side-list"><li><a href="/cat-food-calculator"><span>🐱</span>Cat Food Calculator</a></li><li><a href="/dog-age-calculator"><span>🐕</span>Dog Age Calculator</a></li><li><a href="/cat-age-calculator"><span>🐈</span>Cat Age Calculator</a></li><li><a href="/dog-pregnancy-calculator"><span>🤰</span>Dog Pregnancy Calculator</a></li><li><a href="/cat-pregnancy-calculator"><span>🐾</span>Cat Pregnancy Calculator</a></li><li><a href="/dog-chocolate-toxicity-calculator"><span>🍫</span>Dog Chocolate Toxicity Calculator</a></li><li><a href="/puppy-weight-calculator"><span>📈</span>Puppy Weight Calculator</a></li><li><a href="/dog-ideal-weight-calculator"><span>⚖️</span>Dog Ideal Weight Calculator</a></li><li><a href="/dog-water-intake-calculator"><span>💧</span>Dog Water Intake Calculator</a></li></ul>
       <a class="side-more" href="/pet-calculators">View all Pet Calculators →</a>
-      <h3>Popular tools</h3>
-      <ul class="side-list"><li><a href="/merge-pdf"><span>🔗</span>Merge PDF</a></li><li><a href="/compress-pdf"><span>🗜️</span>Compress PDF</a></li><li><a href="/pdf-to-jpg"><span>🖼️</span>PDF to JPG</a></li><li><a href="/jpg-to-pdf"><span>📑</span>JPG to PDF</a></li><li><a href="/pdf-to-word"><span>📝</span>PDF to Word</a></li><li><a href="/word-to-pdf"><span>📄</span>Word to PDF</a></li></ul>
     </aside>
   </div>
+  <section class="zone-next">
+    <div class="section-head"><h2>🐾 Keep exploring Pet Calculators</h2></div>
+    <div class="tool-grid"><a class="tool-card-link" href="/cat-food-calculator" data-slug="cat-food-calculator">
+  <span class="tool-icon" style="--c:#b45309">🐱</span>
+  <span class="tool-card-body"><strong>Cat Food Calculator</strong><span>Find how much wet and dry food your cat needs each day, in cans and cups, from its weight and life stage.</span></span>
+</a><a class="tool-card-link" href="/dog-age-calculator" data-slug="dog-age-calculator">
+  <span class="tool-icon" style="--c:#b45309">🐕</span>
+  <span class="tool-card-body"><strong>Dog Age Calculator</strong><span>Convert your dog’s age to human years by size — small, medium, large or giant — with a full dog years chart and the new DNA-based formula.</span></span>
+</a><a class="tool-card-link" href="/cat-age-calculator" data-slug="cat-age-calculator">
+  <span class="tool-icon" style="--c:#b45309">🐈</span>
+  <span class="tool-card-body"><strong>Cat Age Calculator</strong><span>Convert your cat’s age to human years with the vet-approved chart, from kitten to super senior.</span></span>
+</a></div>
+    <p class="center-text"><a class="btn" href="/pet-calculators">See all Pet Calculators</a></p>
+  </section>
 </main>
 <footer class="site-footer">
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <a class="logo" href="/"><img class="logo-mark" src="/assets/img/favicon.svg?v=2" alt="" width="30" height="30">WebToolNest</a>
+        <a class="logo" href="/"><img class="logo-mark" src="/assets/img/favicon.svg?v=3" alt="" width="30" height="30">WebToolNest</a>
         <p>Free online tools for everyday tasks. 180+ free tools that run right in your browser — no sign-up, no uploads, no limits.</p>
       </div>
       <div class="footer-links"><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/sitemap.xml">Sitemap</a><a href="https://wa.me/923444594523?text=Hi%2C%20I'm%20messaging%20from%20WebToolNest" rel="noopener" target="_blank">💬 WhatsApp</a></div>
@@ -128,10 +148,10 @@
     <p class="copyright">© 2026 WebToolNest. All rights reserved.</p>
   </div>
 </footer>
-<script src="/assets/js/registry.js?v=mx7ddor4"></script>
-<script src="/assets/js/core.js?v=mx7ddor4"></script>
-<script src="/assets/js/tools/pet.js?v=mx7ddor4"></script>
+<script src="/assets/js/registry.js?v=mx7h6qhn"></script>
+<script src="/assets/js/core.js?v=mx7h6qhn"></script>
+<script src="/assets/js/tools/pet.js?v=mx7h6qhn"></script>
 <script>Tools.mount("dog-food-calculator", document.getElementById('tool'), {});</script>
-<script src="/assets/js/assistant.js?v=mx7ddor4" defer></script>
+<script>/* Assistant loads after the page is idle (or at once if someone asks), keeping first load fast on phones. */(function(){var s,src="/assets/js/assistant.js?v=mx7h6qhn";function load(cb){if(!s){s=document.createElement("script");s.src=src;document.body.appendChild(s)}if(cb){if(window.Assistant)cb();else s.addEventListener("load",cb)}}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ask]");if(!b||window.Assistant)return;e.preventDefault();e.stopImmediatePropagation();var id=b.getAttribute("data-ask"),el=id&&document.getElementById(id),q=el&&el.value?el.value.trim():"";load(function(){Assistant.open(q)})},true);addEventListener("load",function(){(window.requestIdleCallback||function(f){setTimeout(f,1200)})(function(){load()},{timeout:3000})})})();</script>
 </body>
 </html>

@@ -88,14 +88,20 @@
     minify: 'minifier', epoch: 'timestamp', unix: 'timestamp', md: 'markdown', spreadsheet: 'csv', excel: 'csv', query: 'sql', database: 'sql',
     wifi: 'internet speed', internet: 'internet speed', net: 'internet', bandwidth: 'internet speed', ping: 'speed', yt: 'youtube', thumbnail: 'thumbnail youtube',
     seo: 'seo meta', permalink: 'slug', campaign: 'utm', resolution: 'resolution screen', monitor: 'screen', display: 'screen', click: 'cps click', clicks: 'cps click',
-    qrcode: 'qr', ean: 'barcode', upc: 'barcode', pwd: 'password', passcode: 'password', strong: 'strength', weak: 'strength',
+    qrcode: 'qr', ean: 'barcode', upc: 'barcode', pwd: 'password', passcode: 'password', strong: 'generator', weak: 'strength',
     spin: 'wheel', pick: 'picker random', choose: 'picker random', decide: 'wheel', toss: 'coin', die: 'dice',
     sign: 'sign signature', signature: 'sign signature', esign: 'sign', todo: 'todo task', task: 'todo', tasks: 'todo', checklist: 'todo',
     visa: 'passport', ico: 'favicon', icon: 'favicon', logo: 'watermark', stamp: 'watermark', blur: 'filters', grayscale: 'filters', brightness: 'filters', edit: 'editor filters', editor: 'filters',
     grid: 'collage', eyedropper: 'color picker', flip: 'rotate flip', mirror: 'flip',
     blank: 'invisible blank', empty: 'invisible blank', hidden: 'invisible', islamic: 'hijri', arabic: 'hijri', muslim: 'hijri qibla', ramadan: 'hijri', eid: 'hijri',
     kaaba: 'qibla', makkah: 'qibla', mecca: 'qibla', namaz: 'qibla', prayer: 'qibla', salah: 'qibla', ampm: 'military', timesheet: 'decimal hours', payroll: 'decimal',
-    presentation: 'speech minutes', flashlight: 'white light', torch: 'white light', tasbih: 'tally', clicker: 'tally spacebar', weekday: 'day week',
+    presentation: 'speech minutes',
+    kitten: 'cat kitten', kittens: 'cat kitten', kitty: 'cat', puppies: 'puppy dog', pup: 'puppy dog', doggy: 'dog', doggo: 'dog', canine: 'dog', feline: 'cat',
+    feed: 'food feed', feeding: 'food feed', kibble: 'food dog', chow: 'food', meals: 'food',
+    whelping: 'pregnancy dog', whelp: 'pregnancy dog', gestation: 'pregnancy', litter: 'pregnancy', mating: 'pregnancy', ovulate: 'ovulation', ovulating: 'ovulation',
+    chocolate: 'chocolate', cocoa: 'chocolate', poisoned: 'toxicity', poisoning: 'toxicity', poison: 'toxicity', toxic: 'toxicity',
+    wifi: 'internet', slow: 'speed', lag: 'speed', payment: 'loan emi', payments: 'loan emi', repayment: 'loan', apr: 'loan interest',
+    lose: 'loss', losing: 'loss', slim: 'loss', flashlight: 'white light', torch: 'white light', tasbih: 'tally', clicker: 'tally spacebar', weekday: 'day week',
   };
 
   const PHRASES = [
@@ -112,6 +118,17 @@
     [/\b(heads or tails|toss a coin|flip a coin)\b/g, 'coin flip'],
     [/\broll (a |the )?dic?e\b/g, 'dice roller'],
     [/\bqr code\b/g, 'qr'],
+    [/\bhow fast (do |can )?i type\b/g, 'typing speed test'],
+    [/\b(type|typing) (fast|faster|speed)\b/g, 'typing speed test'],
+    [/\bhow (strong|safe|secure) is my password\b/g, 'password strength checker'],
+    [/\b(count ?down|days (until|till|left (to|until|till)))\b( to| until| till)?/g, 'countdown timer'],
+    [/\bcar (loan|payment|finance|emi)\b/g, 'car loan emi'],
+    [/\b(word|excel|ppt|powerpoint) (document|doc|file)s?\b/g, '$1'],
+    [/\b(document|file)s? (to|into) /g, ' to '],
+    [/\b(lose|losing|loss of) weight\b/g, 'calorie weight loss'],
+    [/\b(how much|how many cups?|how many grams?|what amount)( of)?( food)? (should i |do i |to )?(feed|give)\b/g, 'feed food'],
+    [/\bhuman years\b/g, 'age years'],
+    [/\b(my )?(dog|puppy|cat|kitten) (ate|eaten|has eaten|swallowed|licked|got into)\b/g, '$2 ate'],
     [/\bscreen ?shot\b/g, 'screenshot'],
   ];
 
@@ -123,7 +140,8 @@
     health: ['health', 'fitness', 'medical'], pet: ['pet', 'pets', 'dog', 'dogs', 'cat', 'cats', 'puppy', 'kitten'], math: ['math', 'maths', 'mathematics'], time: ['date', 'time', 'dates'], text: ['text', 'writing', 'writer'],
     dev: ['developer', 'developers', 'dev', 'coding', 'programming', 'programmer', 'code'], web: ['web', 'device', 'seo', 'network'], utility: ['utility', 'utilities', 'everyday', 'misc'],
   };
-  const CAT_FILLER = new Set(['tool', 'tools', 'calculator', 'calculators', 'converter', 'converters', 'generator', 'generators', 'stuff', 'category', 'section']);
+  const PET_WORDS = new Set(['dog', 'dogs', 'puppy', 'puppies', 'pup', 'cat', 'cats', 'kitten', 'kittens', 'kitty', 'pet', 'pets', 'whelping', 'whelp', 'canine', 'feline', 'doggy', 'doggo']);
+  const CAT_FILLER = new Set(['owner', 'owners', 'lovers', 'parents', 'tool', 'tools', 'calculator', 'calculators', 'converter', 'converters', 'generator', 'generators', 'stuff', 'category', 'section']);
 
   const index = TOOLS.map(t => {
     const c = catById[t.cat];
@@ -210,6 +228,7 @@
   function rank(tokens) {
     const groups = groupsOf(tokens).filter(g => [g.w].concat(g.alts).some(w => index.some(x => wordScore(x, w) > 0))), pr = pairs(tokens);
     const hard = groups.filter(g => !g.soft).length;
+    const petQ = tokens.some(w => PET_WORDS.has(w));
     const scored = index.map(x => {
       let sum = 0, hit = 0;
       for (const g of groups) {
@@ -224,7 +243,10 @@
         else if (x.phrase.includes(` ${a} to ${b} `)) boost = Math.max(boost, 25);
       }
       const cov = hard ? hit / hard : (sum > 0 ? 1 : 0);
-      const score = sum * (0.3 + 0.7 * cov * cov) + boost + (sum > 0 && x.t.popular ? 0.4 : 0);
+      let score = sum * (0.3 + 0.7 * cov * cov) + boost + (sum > 0 && x.t.popular ? 0.4 : 0);
+      if (x.t.cat === 'pet') score *= petQ ? 1.35 : 0.35;
+      else if (petQ && sum > 0) score *= 0.6;
+      if (x.t.of && !boost) score *= 0.92;
       return { x, score, cov: boost ? 1 : cov };
     }).filter(r => r.score >= 3).sort((a, b) => b.score - a.score);
     const fam = new Set(), out = [];
@@ -248,7 +270,9 @@
     more: /^\s*(show |see |any )?(more|others?|next|other options|more options|more tools|anything else)\s*[?!.]*$/i,
     help: /(what can you do|who are you|what are you|how (do|does) (this|you) work|what is this|^\s*help( me)?\s*[?!.]*$|how can you help)/i,
     cats: /(categor(y|ies)|what tools|which tools|all (the )?tools|list (of |all )?(the )?tools|how many tools|tools (do )?you have)/i,
-    contact: /(contact|e-?mail (you|us|the team)|support team|report (a )?bug|found a bug|feedback|suggest(ion)? (a )?(new )?tool|request (a )?(new )?tool|add (a )?(new )?tool)/i,
+    contact: /(^\s*contact( us| page| form)?\s*[?!.]*$|contact (you|the team|support|the owner|the admin|someone)|how (do|can) i (contact|reach|email)|e-?mail (you|us|the team)|support team|report (a )?bug|found a bug|feedback|suggest(ion)? (a )?(new )?tool|request (a )?(new )?tool|add (a )?(new )?tool)/i,
+    nav: /^\s*(go |take me |open |show )?(to )?(the )?(home ?page|home|main page|about( us| page)?|who made (this|the site)|privacy( policy)?|terms( of use| and conditions)?|blog|guides|articles)\s*[?!.]*$/i,
+    petPoison: /\b(dog|puppy|cat|kitten|pet)\b.*\b(ate|eaten|swallowed|licked|chewed)\b.*\b(grapes?|raisins?|xylitol|sugar.?free|gum|onions?|garlic|ibuprofen|paracetamol|tylenol|acetaminophen|advil|pills?|medicine|antifreeze|rat poison|lily|lilies|macadamia)\b/i,
     question: /^\s*(is|are|does|do|can|will|would|how|what about)\b/i,
     privacy: /(\bsafe\b|privacy|private|(is (it|this)|are (they|my files)) secure|\bupload(ed|s)?\b|\bstored?\b|saved? my|my (data|files?)|\bservers?\b|confidential)/i,
     free: /(\bfree\b|\bcost\b|pricing|\bpaid\b|subscription|sign ?up|\baccount\b|log ?in|\bregister\b|premium)/i,
@@ -268,6 +292,17 @@
     return m && bySlug[m[1]] ? bySlug[m[1]] : null;
   })();
 
+  const hereCat = (() => {
+    const m = location.pathname.match(/([^/]+?)(?:\.html)?$/);
+    return m ? CATS.find(c => c.slug === m[1]) || null : null;
+  })();
+  const zoneCat = here ? catById[here.cat] : hereCat;
+
+  // Guides (blog posts) load only when the assistant opens, so pages stay light.
+  let GUIDES = [];
+  const loadGuides = () => { if (GUIDES.loading) return; GUIDES.loading = true; fetch(BASE + 'assets/js/guides.json').then(r => r.ok ? r.json() : []).then(g => { GUIDES = g; }).catch(() => {}); };
+  const guideFor = slug => GUIDES.find && GUIDES.find(g => g.tools.includes(slug));
+
   function popularIn(catId, n, skipFamily) {
     const list = TOOLS.filter(t => t.cat === catId && !t.of && t.slug !== skipFamily);
     return list.filter(t => t.popular).concat(list.filter(t => !t.popular)).slice(0, n).map(t => t.slug);
@@ -279,10 +314,16 @@
       text: `Hi! 👋 I'm the ${SITE} assistant. You're using **${here.name}** — ask me how it works, or tell me anything else you want to do and I'll find the right tool.`,
       chips: [`How does ${here.name} work?`, `Tools like ${here.name}`, 'Are my files safe?', 'What can you do?'],
     };
+    if (hereCat) return {
+      from: 'bot',
+      text: `Hi! 👋 You're in **${hereCat.icon} ${hereCat.name}**. Tell me what you need and I'll take you to the right page — here are the most-used ones:`,
+      tools: popularIn(hereCat.id, 3), open: -1,
+      chips: hereCat.id === 'pet' ? ['My dog ate chocolate', 'How much should I feed my dog?', 'Dog years to human years', 'Is my dog overweight?'] : ['Show more', 'Show all categories', 'Are my files safe?'],
+    };
     return {
       from: 'bot',
       text: `Hi! 👋 I'm the ${SITE} assistant. Tell me what you want to do — like *"make my PDF smaller"* or *"calculate my GPA"* — and I'll find the right tool, explain how it works and give you a link to open it.`,
-      chips: ['Compress a PDF for email', 'Remove image background', 'Convert video to MP3', 'Calculate my CGPA', 'Check my resume for ATS'],
+      chips: ['Compress a PDF for email', 'Remove image background', 'How much should I feed my dog?', 'Calculate my CGPA', 'Check my resume for ATS'],
     };
   }
 
@@ -296,6 +337,7 @@
     if (RX.greet.test(q)) return { from: 'bot', text: `Hello! 👋 What would you like to do today? Describe the task in your own words and I'll point you to the right tool.`, chips: ['Merge PDF files', 'Resize a photo', 'Convert HEIC to JPG', 'BMI calculator'] };
     if (RX.thanks.test(q)) return { from: 'bot', text: `You're welcome! 😊 Ask me anytime you need another tool.`, chips: ['What can you do?'] };
 
+    if (RX.more.test(q) && !state.last && zoneCat) state.last = { slugs: popularIn(zoneCat.id, 12), shown: hereCat ? 3 : 0 };
     if (RX.more.test(q)) {
       const last = state.last;
       if (last && last.slugs.length > last.shown) {
@@ -316,6 +358,19 @@
       from: 'bot', text: `${SITE} has **${TOTAL} tools** in ${CATS.length} categories. Pick one to browse, or just tell me what you need:`,
       links: CATS.map(c => ({ href: BASE + c.slug, label: `${c.icon} ${c.name} (${countIn(c.id)})` })),
     };
+
+    if (RX.petPoison.test(q)) return {
+      from: 'bot',
+      text: `⚠️ **This can be an emergency.** Grapes, raisins, xylitol (sugar-free gum and sweets), onions, garlic, human painkillers, antifreeze and lilies (for cats) can be dangerous even in small amounts. **Call your vet or an emergency vet now** — don't wait for symptoms, and don't make your pet vomit unless a vet tells you to. In the US you can also call the ASPCA Animal Poison Control Center (888-426-4435) or Pet Poison Helpline (855-764-7661); both may charge a fee.`,
+      tools: ['dog-chocolate-toxicity-calculator'], open: -1,
+      links: [{ href: BASE + 'pet-calculators', label: '🐾 All pet calculators' }],
+    };
+
+    if (RX.nav.test(q)) {
+      const n = q.toLowerCase();
+      const go = /privacy/.test(n) ? ['privacy-policy', '🔒 Privacy Policy'] : /terms/.test(n) ? ['terms', '📜 Terms of Use'] : /about|who made/.test(n) ? ['about', '👋 About WebToolNest'] : /blog|guide|article/.test(n) ? ['blog', '📝 Blog & guides'] : ['', '🏠 Home page'];
+      return { from: 'bot', text: `Sure — here you go:`, links: [{ href: BASE + go[0], label: go[1] }], chips: ['Show all categories', 'What can you do?'] };
+    }
 
     if (RX.contact.test(q)) return {
       from: 'bot', text: `You can reach the ${SITE} team through the contact page — bug reports and ideas for new tools are very welcome.`,
@@ -348,6 +403,9 @@
 
     if (!results.length) {
       state.last = null;
+      const gw = meaningful.filter(w => w.length > 2);
+      const hits = (GUIDES.filter ? GUIDES : []).map(g => ({ g, n: gw.filter(w => g.title.toLowerCase().includes(w)).length })).filter(x => x.n >= Math.min(2, gw.length)).sort((x, y) => y.n - x.n).slice(0, 3);
+      if (hits.length) return { from: 'bot', text: `I don't have a tool for exactly that, but these guides should help:`, links: hits.map(x => ({ href: BASE + 'blog/' + x.g.slug, label: '📝 ' + x.g.title })), chips: ['Show all categories'] };
       return {
         from: 'bot',
         text: `I couldn't find a tool for that yet. 🤔 Try describing it another way — mention the file type (PDF, image, video) or what you want to calculate. You can also suggest it as a new tool.`,
@@ -373,7 +431,11 @@
     else if (clear) text = `Best match: **${t.name}**. ${firstSentence(t.desc)} I've also listed a few related tools.`;
     else if (confident) text = `I found ${Math.min(4, slugs.length)} tools that can help with that:`;
     else text = `I'm not completely sure what you mean, but these are the closest matches:`;
-    return { from: 'bot', text, tools: slugs.slice(0, 4), open: 0, chips: slugs.length > 4 ? ['Show more'] : [] };
+    if (t.slug === 'dog-chocolate-toxicity-calculator' && /\bate\b/.test(tokens.join(' '))) text = `⚠️ If your dog ate chocolate, **call your vet now if you're worried** — treatment works best in the first hours. Use **${t.name}** to see how dangerous the amount is:`;
+    const g = guideFor(t.of || t.slug);
+    const links = g ? [{ href: BASE + 'blog/' + g.slug, label: '📝 Guide: ' + g.title }] : [];
+    if (t.cat === 'pet' && !links.length) links.push({ href: BASE + 'pet-calculators', label: '🐾 All pet calculators' });
+    return { from: 'bot', text, tools: slugs.slice(0, 4), open: 0, links, chips: slugs.length > 4 ? ['Show more'] : [] };
   }
 
   function facts(t) {
@@ -446,6 +508,7 @@
     body.scrollTop = body.scrollHeight;
   }
   function open(prefill) {
+    loadGuides();
     panel.hidden = false; fab.setAttribute('aria-expanded', 'true'); document.documentElement.classList.add('ai-open');
     paint();
     if (prefill) ask(prefill); else setTimeout(() => input.focus(), 30);

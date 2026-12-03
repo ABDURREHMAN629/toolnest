@@ -15,13 +15,15 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#c2410c">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon.svg?v=3" type="image/svg+xml">
 <link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/style.css?v=mx7ddor4">
+<link rel="stylesheet" href="/assets/css/style.css?v=mx7h6qhn">
+<link rel="stylesheet" href="/assets/css/fx.css?v=mx7h6qhn">
+<script src="/assets/js/fx.js?v=mx7h6qhn" defer></script>
 <script>window.BASE="/";try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SEZ8T8ZK6B"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-SEZ8T8ZK6B');</script>
@@ -37,7 +39,7 @@
 <body>
 <header class="site-header">
   <div class="container header-inner">
-    <a class="logo" href="/" aria-label="WebToolNest home"><img class="logo-mark" src="/assets/img/favicon.svg?v=2" alt="" width="30" height="30">WebToolNest</a>
+    <a class="logo" href="/" aria-label="WebToolNest home"><img class="logo-mark" src="/assets/img/favicon.svg?v=3" alt="" width="30" height="30">WebToolNest</a>
     <nav class="main-nav">
       <div class="dropdown">
         <button class="nav-btn" aria-haspopup="true" aria-expanded="false">All Tools <span aria-hidden="true">▾</span></button>
@@ -128,7 +130,7 @@
 
       <h2 id="faq">Frequently asked questions</h2>
       <div class="faq"><details><summary>Can stick drift fix itself?</summary><p>Drift caused by dirt or debris sometimes improves after cleaning or simply goes away for a while. Drift caused by worn parts inside the stick usually gets worse over time and needs a repair or replacement.</p></details><details><summary>Is stick drift covered by warranty?</summary><p>Usually, yes, if the controller is still within its warranty period and has not been opened. Contact the manufacturer (Sony, Microsoft or Nintendo) before trying any repair that involves opening the controller.</p></details><details><summary>Does the drift test work with a PS5 or Xbox controller?</summary><p>Yes. Connect the controller to a computer or Android phone by USB cable or Bluetooth, open the tester in Chrome, Edge or Firefox and press any button so the browser detects it.</p></details><details><summary>What is a deadzone?</summary><p>A deadzone is a small area around the centre of the stick where movement is ignored. Increasing the deadzone in a game&#39;s controller settings hides small amounts of drift, at the cost of slightly less precise aiming.</p></details><details><summary>Do Hall effect sticks get stick drift?</summary><p>Hall effect sticks measure position with magnets instead of parts that rub together, so they don&#39;t wear out in the way that causes most drift. They are much more resistant to it, though no part lasts forever.</p></details></div>
-      <div class="author-box"><img src="/assets/img/favicon.svg?v=2" alt="" width="48" height="48"><div><strong>Written by Abdur Rehman</strong><p>ERP developer and AI &amp; automation engineer who builds and maintains every tool on WebToolNest. <a href="/about">More about me</a>.</p></div></div>
+      <div class="author-box"><img src="/assets/img/favicon.svg?v=3" alt="" width="48" height="48"><div><strong>Written by Abdur Rehman</strong><p>ERP developer and AI &amp; automation engineer who builds and maintains every tool on WebToolNest. <a href="/about">More about me</a>.</p></div></div>
     </article>
     <aside class="sidebar">
       <h3>Tools in this article</h3>
@@ -143,7 +145,7 @@
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <a class="logo" href="/"><img class="logo-mark" src="/assets/img/favicon.svg?v=2" alt="" width="30" height="30">WebToolNest</a>
+        <a class="logo" href="/"><img class="logo-mark" src="/assets/img/favicon.svg?v=3" alt="" width="30" height="30">WebToolNest</a>
         <p>Free online tools for everyday tasks. 180+ free tools that run right in your browser — no sign-up, no uploads, no limits.</p>
       </div>
       <div class="footer-links"><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/sitemap.xml">Sitemap</a><a href="https://wa.me/923444594523?text=Hi%2C%20I'm%20messaging%20from%20WebToolNest" rel="noopener" target="_blank">💬 WhatsApp</a></div>
@@ -152,9 +154,9 @@
     <p class="copyright">© 2026 WebToolNest. All rights reserved.</p>
   </div>
 </footer>
-<script src="/assets/js/registry.js?v=mx7ddor4"></script>
-<script src="/assets/js/core.js?v=mx7ddor4"></script>
+<script src="/assets/js/registry.js?v=mx7h6qhn"></script>
+<script src="/assets/js/core.js?v=mx7h6qhn"></script>
 
-<script src="/assets/js/assistant.js?v=mx7ddor4" defer></script>
+<script>/* Assistant loads after the page is idle (or at once if someone asks), keeping first load fast on phones. */(function(){var s,src="/assets/js/assistant.js?v=mx7h6qhn";function load(cb){if(!s){s=document.createElement("script");s.src=src;document.body.appendChild(s)}if(cb){if(window.Assistant)cb();else s.addEventListener("load",cb)}}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ask]");if(!b||window.Assistant)return;e.preventDefault();e.stopImmediatePropagation();var id=b.getAttribute("data-ask"),el=id&&document.getElementById(id),q=el&&el.value?el.value.trim():"";load(function(){Assistant.open(q)})},true);addEventListener("load",function(){(window.requestIdleCallback||function(f){setTimeout(f,1200)})(function(){load()},{timeout:3000})})})();</script>
 </body>
 </html>

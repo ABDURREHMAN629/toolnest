@@ -15,13 +15,15 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#c2410c">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon.svg?v=3" type="image/svg+xml">
 <link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/style.css?v=mx7ddor4">
+<link rel="stylesheet" href="/assets/css/style.css?v=mx7h6qhn">
+<link rel="stylesheet" href="/assets/css/fx.css?v=mx7h6qhn">
+<script src="/assets/js/fx.js?v=mx7h6qhn" defer></script>
 <script>window.BASE="/";try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SEZ8T8ZK6B"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-SEZ8T8ZK6B');</script>
@@ -29,10 +31,10 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2580309541293686" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Everyday Utilities","description":"QR codes, barcodes, passwords, signature maker, invoice generator, to-do list and random pickers.","url":"https://www.webtoolnest.com/utility-tools"}</script>
 </head>
-<body>
+<body class="zone">
 <header class="site-header">
   <div class="container header-inner">
-    <a class="logo" href="/" aria-label="WebToolNest home"><img class="logo-mark" src="/assets/img/favicon.svg?v=2" alt="" width="30" height="30">WebToolNest</a>
+    <a class="logo" href="/" aria-label="WebToolNest home"><img class="logo-mark" src="/assets/img/favicon.svg?v=3" alt="" width="30" height="30">WebToolNest</a>
     <nav class="main-nav">
       <div class="dropdown">
         <button class="nav-btn" aria-haspopup="true" aria-expanded="false">All Tools <span aria-hidden="true">▾</span></button>
@@ -51,13 +53,21 @@
     <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌓</button>
   </div>
 </header>
+<nav class="zone-nav" aria-label="Everyday Utilities">
+  <div class="container">
+    <a class="zone-nav-home on" href="/utility-tools"><span aria-hidden="true">🧰</span> Everyday Utilities</a>
+    <div class="zone-nav-links"><a href="/qr-code-generator"><span aria-hidden="true">🔳</span>QR Code</a><a href="/qr-code-scanner"><span aria-hidden="true">📷</span>QR Code Scanner</a><a href="/barcode-generator"><span aria-hidden="true">║</span>Barcode</a><a href="/password-generator"><span aria-hidden="true">🔑</span>Password</a><a href="/password-strength-checker"><span aria-hidden="true">🛡️</span>Password Strength Checker</a><a href="/spin-the-wheel"><span aria-hidden="true">🎡</span>Spin the Wheel</a><a href="/coin-flip"><span aria-hidden="true">🟡</span>Flip a Coin</a><a href="/dice-roller"><span aria-hidden="true">🎲</span>Dice Roller</a><a href="/signature-generator"><span aria-hidden="true">✍️</span>Signature</a><a href="/invoice-generator"><span aria-hidden="true">🧾</span>Invoice</a><a href="/todo-list"><span aria-hidden="true">✅</span>To-Do List</a><a href="/tally-counter"><span aria-hidden="true">🔢</span>Tally Counter</a><a href="/vcf-converter"><span aria-hidden="true">📇</span>VCF Converter (Contacts)</a><a href="/gpx-kml-converter"><span aria-hidden="true">🗺️</span>GPX to KML</a><a href="/instagram-unfollowers-tracker"><span aria-hidden="true">📸</span>Instagram Unfollowers Tracker</a><a href="/sun-moon-rising-calculator"><span aria-hidden="true">✨</span>Sun, Moon &amp; Rising Sign</a><a href="/qibla-direction"><span aria-hidden="true">🕋</span>Qibla Direction Finder</a></div>
+  </div>
+</nav>
 <main class="container page">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><span>Everyday Utilities</span></nav>
-  <div class="tool-head">
-    <span class="tool-icon lg" style="--c:#84cc16">🧰</span>
-    <div><h1>Everyday Utilities</h1><p class="lead">QR codes, barcodes, passwords, signature maker, invoice generator, to-do list and random pickers.</p></div>
-  </div>
-  <div class="tool-grid"><a class="tool-card-link" href="/qr-code-generator" data-slug="qr-code-generator">
+<section class="zone-hero" data-zone="utility">
+    <p class="zone-kicker">🧰 Small tools for everyday jobs</p>
+    <h1>Everyday Utilities</h1>
+    <p class="lead">QR codes, barcodes, passwords, signature maker, invoice generator, to-do list and random pickers.</p>
+    <div class="chips"><a class="chip" href="/qr-code-generator">🔳 QR Code Generator</a><a class="chip" href="/password-generator">🔑 Password Generator</a><a class="chip" href="/spin-the-wheel">🎡 Spin the Wheel</a><a class="chip" href="/qr-code-scanner">📷 QR Code Scanner</a></div>
+  </section>
+  <section class="home-section"><div class="section-head"><h2>All 26 Everyday Utilities</h2></div><div class="tool-grid"><a class="tool-card-link" href="/qr-code-generator" data-slug="qr-code-generator">
   <span class="tool-icon" style="--c:#84cc16">🔳</span>
   <span class="tool-card-body"><strong>QR Code Generator</strong><span>Create QR codes for links, text, WiFi, email, phone, SMS and contacts (vCard). Custom colors and logo; download PNG or SVG.</span></span>
 </a><a class="tool-card-link" href="/qr-code-scanner" data-slug="qr-code-scanner">
@@ -76,7 +86,7 @@
   <span class="tool-icon" style="--c:#84cc16">🎡</span>
   <span class="tool-card-body"><strong>Spin the Wheel</strong><span>Random name picker wheel. Add names or options, spin the wheel and pick a random winner.</span></span>
 </a><a class="tool-card-link" href="/coin-flip" data-slug="coin-flip">
-  <span class="tool-icon" style="--c:#84cc16">🪙</span>
+  <span class="tool-icon" style="--c:#84cc16">🟡</span>
   <span class="tool-card-body"><strong>Flip a Coin</strong><span>Flip a virtual coin online for heads or tails, and keep track of your results.</span></span>
 </a><a class="tool-card-link" href="/dice-roller" data-slug="dice-roller">
   <span class="tool-icon" style="--c:#84cc16">🎲</span>
@@ -135,14 +145,14 @@
 </a><a class="tool-card-link" href="/qibla-direction" data-slug="qibla-direction">
   <span class="tool-icon" style="--c:#84cc16">🕋</span>
   <span class="tool-card-body"><strong>Qibla Direction Finder</strong><span>Find the Qibla direction from anywhere in the world in degrees from north, with a compass, the distance to the Kaaba and a live compass on your phone.</span></span>
-</a></div>
-  <section class="cat-strip"><h2>Explore other categories</h2><div class="chips"><a class="chip" href="/pdf-tools">📄 PDF Tools</a><a class="chip" href="/image-tools">🖼️ Image Tools</a><a class="chip" href="/video-audio-tools">🎬 Video &amp; Audio</a><a class="chip" href="/student-tools">🎓 Student &amp; Career</a><a class="chip" href="/finance-calculators">💰 Finance Calculators</a><a class="chip" href="/health-calculators">❤️ Health &amp; Fitness</a><a class="chip" href="/pet-calculators">🐾 Pet Calculators</a><a class="chip" href="/math-tools">🧮 Math &amp; Converters</a><a class="chip" href="/date-time-tools">⏰ Date &amp; Time</a><a class="chip" href="/text-tools">✍️ Text Tools</a><a class="chip" href="/developer-tools">💻 Developer Tools</a><a class="chip" href="/web-tools">🌐 Web &amp; Device</a></div></section>
+</a></div></section>
+  <p class="small muted center-text" style="margin-top:32px">Looking for something else? <a href="/">Browse all 180+ free tools</a></p>
 </main>
 <footer class="site-footer">
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <a class="logo" href="/"><img class="logo-mark" src="/assets/img/favicon.svg?v=2" alt="" width="30" height="30">WebToolNest</a>
+        <a class="logo" href="/"><img class="logo-mark" src="/assets/img/favicon.svg?v=3" alt="" width="30" height="30">WebToolNest</a>
         <p>Free online tools for everyday tasks. 180+ free tools that run right in your browser — no sign-up, no uploads, no limits.</p>
       </div>
       <div class="footer-links"><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/sitemap.xml">Sitemap</a><a href="https://wa.me/923444594523?text=Hi%2C%20I'm%20messaging%20from%20WebToolNest" rel="noopener" target="_blank">💬 WhatsApp</a></div>
@@ -151,9 +161,9 @@
     <p class="copyright">© 2026 WebToolNest. All rights reserved.</p>
   </div>
 </footer>
-<script src="/assets/js/registry.js?v=mx7ddor4"></script>
-<script src="/assets/js/core.js?v=mx7ddor4"></script>
+<script src="/assets/js/registry.js?v=mx7h6qhn"></script>
+<script src="/assets/js/core.js?v=mx7h6qhn"></script>
 
-<script src="/assets/js/assistant.js?v=mx7ddor4" defer></script>
+<script>/* Assistant loads after the page is idle (or at once if someone asks), keeping first load fast on phones. */(function(){var s,src="/assets/js/assistant.js?v=mx7h6qhn";function load(cb){if(!s){s=document.createElement("script");s.src=src;document.body.appendChild(s)}if(cb){if(window.Assistant)cb();else s.addEventListener("load",cb)}}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ask]");if(!b||window.Assistant)return;e.preventDefault();e.stopImmediatePropagation();var id=b.getAttribute("data-ask"),el=id&&document.getElementById(id),q=el&&el.value?el.value.trim():"";load(function(){Assistant.open(q)})},true);addEventListener("load",function(){(window.requestIdleCallback||function(f){setTimeout(f,1200)})(function(){load()},{timeout:3000})})})();</script>
 </body>
 </html>

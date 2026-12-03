@@ -15,13 +15,15 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#c2410c">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon.svg?v=3" type="image/svg+xml">
 <link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/style.css?v=mx7ddor4">
+<link rel="stylesheet" href="/assets/css/style.css?v=mx7h6qhn">
+<link rel="stylesheet" href="/assets/css/fx.css?v=mx7h6qhn">
+<script src="/assets/js/fx.js?v=mx7h6qhn" defer></script>
 <script>window.BASE="/";try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SEZ8T8ZK6B"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-SEZ8T8ZK6B');</script>
@@ -30,10 +32,10 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"JWT Decoder","url":"https://www.webtoolnest.com/jwt-decoder","description":"Decode JSON Web Tokens to read the header, payload, issued and expiry times. Runs locally — tokens are never sent anywhere.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Abdur Rehman","url":"https://www.webtoolnest.com/about","sameAs":["https://abdurrehman629.github.io","https://github.com/ABDURREHMAN629/case-studies","https://www.linkedin.com/in/abdur-rehman-ar03247440629","https://github.com/ABDURREHMAN629"]}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.webtoolnest.com/"},{"@type":"ListItem","position":2,"name":"Developer Tools","item":"https://www.webtoolnest.com/developer-tools"},{"@type":"ListItem","position":3,"name":"JWT Decoder","item":"https://www.webtoolnest.com/jwt-decoder"}]}</script>
 </head>
-<body>
+<body class="zone">
 <header class="site-header">
   <div class="container header-inner">
-    <a class="logo" href="/" aria-label="WebToolNest home"><img class="logo-mark" src="/assets/img/favicon.svg?v=2" alt="" width="30" height="30">WebToolNest</a>
+    <a class="logo" href="/" aria-label="WebToolNest home"><img class="logo-mark" src="/assets/img/favicon.svg?v=3" alt="" width="30" height="30">WebToolNest</a>
     <nav class="main-nav">
       <div class="dropdown">
         <button class="nav-btn" aria-haspopup="true" aria-expanded="false">All Tools <span aria-hidden="true">▾</span></button>
@@ -52,16 +54,22 @@
     <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌓</button>
   </div>
 </header>
+<nav class="zone-nav" aria-label="Developer Tools">
+  <div class="container">
+    <a class="zone-nav-home" href="/developer-tools"><span aria-hidden="true">💻</span> Developer Tools</a>
+    <div class="zone-nav-links"><a href="/json-formatter"><span aria-hidden="true">🧾</span>JSON Formatter &amp; Validator</a><a href="/base64-encode-decode"><span aria-hidden="true">🔐</span>Base64 Encode / Decode</a><a href="/url-encode-decode"><span aria-hidden="true">🔗</span>URL Encode / Decode</a><a href="/html-entity-encoder"><span aria-hidden="true">🏷️</span>HTML Encoder / Decoder</a><a href="/uuid-generator"><span aria-hidden="true">🆔</span>UUID</a><a href="/hash-generator"><span aria-hidden="true">🔒</span>Hash</a><a href="/jwt-decoder" class="on" aria-current="page"><span aria-hidden="true">🎫</span>JWT Decoder</a><a href="/regex-tester"><span aria-hidden="true">🧪</span>Regex Tester</a><a href="/color-picker"><span aria-hidden="true">🎨</span>Color Picker &amp;</a><a href="/color-palette-generator"><span aria-hidden="true">🌈</span>Color Palette</a><a href="/css-gradient-generator"><span aria-hidden="true">🌅</span>CSS Gradient</a><a href="/box-shadow-generator"><span aria-hidden="true">🔲</span>CSS Box Shadow</a><a href="/code-minifier"><span aria-hidden="true">📦</span>HTML / CSS / JS Minifier</a><a href="/unix-timestamp-converter"><span aria-hidden="true">🕰️</span>Unix Timestamp</a><a href="/markdown-to-html"><span aria-hidden="true">⬇️</span>Markdown to HTML</a><a href="/csv-to-json"><span aria-hidden="true">🔄</span>CSV to JSON</a><a href="/number-base-converter"><span aria-hidden="true">🔟</span>Number Base</a><a href="/sql-formatter"><span aria-hidden="true">🗃️</span>SQL Formatter</a></div>
+  </div>
+</nav>
 <main class="container page">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/developer-tools">Developer Tools</a><span>›</span><span>JWT Decoder</span></nav>
-  <div class="tool-head">
+  <div class="zone-hero mini" data-zone="dev"><div class="tool-head">
     <span class="tool-icon lg" style="--c:#64748b">🎫</span>
     <div>
       <h1>JWT Decoder</h1>
       <p class="lead">Decode JSON Web Tokens to read the header, payload, issued and expiry times. Runs locally — tokens are never sent anywhere.</p>
       <p class="small muted" style="margin:6px 0 0">Built and maintained by <a href="/about">Abdur Rehman</a> · Free, no sign-up</p>
     </div>
-  </div>
+  </div></div>
   <section id="tool" class="tool-app" data-tool="jwt-decoder" aria-label="JWT Decoder tool">
     <div class="tool-loading">Loading JWT Decoder…</div>
     <noscript><p class="notice error">Please enable JavaScript to use this tool.</p></noscript>
@@ -92,18 +100,30 @@
     </article>
     <aside class="sidebar">
       <h3>More Developer Tools</h3>
-      <ul class="side-list"><li><a href="/json-formatter"><span>🧾</span>JSON Formatter &amp; Validator</a></li><li><a href="/base64-encode-decode"><span>🔐</span>Base64 Encode / Decode</a></li><li><a href="/url-encode-decode"><span>🔗</span>URL Encode / Decode</a></li><li><a href="/html-entity-encoder"><span>🏷️</span>HTML Encoder / Decoder</a></li><li><a href="/uuid-generator"><span>🆔</span>UUID Generator</a></li><li><a href="/hash-generator"><span>🔒</span>Hash Generator</a></li><li><a href="/regex-tester"><span>🧪</span>Regex Tester</a></li><li><a href="/color-picker"><span>🎨</span>Color Picker &amp; Converter</a></li></ul>
+      <ul class="side-list"><li><a href="/json-formatter"><span>🧾</span>JSON Formatter &amp; Validator</a></li><li><a href="/base64-encode-decode"><span>🔐</span>Base64 Encode / Decode</a></li><li><a href="/url-encode-decode"><span>🔗</span>URL Encode / Decode</a></li><li><a href="/html-entity-encoder"><span>🏷️</span>HTML Encoder / Decoder</a></li><li><a href="/uuid-generator"><span>🆔</span>UUID Generator</a></li><li><a href="/hash-generator"><span>🔒</span>Hash Generator</a></li><li><a href="/regex-tester"><span>🧪</span>Regex Tester</a></li><li><a href="/color-picker"><span>🎨</span>Color Picker &amp; Converter</a></li><li><a href="/color-palette-generator"><span>🌈</span>Color Palette Generator</a></li><li><a href="/css-gradient-generator"><span>🌅</span>CSS Gradient Generator</a></li><li><a href="/box-shadow-generator"><span>🔲</span>CSS Box Shadow Generator</a></li><li><a href="/code-minifier"><span>📦</span>HTML / CSS / JS Minifier</a></li><li><a href="/unix-timestamp-converter"><span>🕰️</span>Unix Timestamp Converter</a></li><li><a href="/markdown-to-html"><span>⬇️</span>Markdown to HTML</a></li></ul>
       <a class="side-more" href="/developer-tools">View all Developer Tools →</a>
-      <h3>Popular tools</h3>
-      <ul class="side-list"><li><a href="/merge-pdf"><span>🔗</span>Merge PDF</a></li><li><a href="/compress-pdf"><span>🗜️</span>Compress PDF</a></li><li><a href="/pdf-to-jpg"><span>🖼️</span>PDF to JPG</a></li><li><a href="/jpg-to-pdf"><span>📑</span>JPG to PDF</a></li><li><a href="/pdf-to-word"><span>📝</span>PDF to Word</a></li><li><a href="/word-to-pdf"><span>📄</span>Word to PDF</a></li></ul>
     </aside>
   </div>
+  <section class="zone-next">
+    <div class="section-head"><h2>💻 Keep exploring Developer Tools</h2></div>
+    <div class="tool-grid"><a class="tool-card-link" href="/regex-tester" data-slug="regex-tester">
+  <span class="tool-icon" style="--c:#64748b">🧪</span>
+  <span class="tool-card-body"><strong>Regex Tester</strong><span>Test JavaScript regular expressions with live match highlighting, capture groups and a replace preview.</span></span>
+</a><a class="tool-card-link" href="/color-picker" data-slug="color-picker">
+  <span class="tool-icon" style="--c:#64748b">🎨</span>
+  <span class="tool-card-body"><strong>Color Picker &amp; Converter</strong><span>Pick a color and convert between HEX, RGB, HSL and CMYK. See tints, shades and WCAG contrast ratio.</span></span>
+</a><a class="tool-card-link" href="/color-palette-generator" data-slug="color-palette-generator">
+  <span class="tool-icon" style="--c:#64748b">🌈</span>
+  <span class="tool-card-body"><strong>Color Palette Generator</strong><span>Generate beautiful color palettes — complementary, analogous, triadic, monochrome or random — and copy the codes.</span></span>
+</a></div>
+    <p class="center-text"><a class="btn" href="/developer-tools">See all Developer Tools</a></p>
+  </section>
 </main>
 <footer class="site-footer">
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <a class="logo" href="/"><img class="logo-mark" src="/assets/img/favicon.svg?v=2" alt="" width="30" height="30">WebToolNest</a>
+        <a class="logo" href="/"><img class="logo-mark" src="/assets/img/favicon.svg?v=3" alt="" width="30" height="30">WebToolNest</a>
         <p>Free online tools for everyday tasks. 180+ free tools that run right in your browser — no sign-up, no uploads, no limits.</p>
       </div>
       <div class="footer-links"><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/sitemap.xml">Sitemap</a><a href="https://wa.me/923444594523?text=Hi%2C%20I'm%20messaging%20from%20WebToolNest" rel="noopener" target="_blank">💬 WhatsApp</a></div>
@@ -112,10 +132,10 @@
     <p class="copyright">© 2026 WebToolNest. All rights reserved.</p>
   </div>
 </footer>
-<script src="/assets/js/registry.js?v=mx7ddor4"></script>
-<script src="/assets/js/core.js?v=mx7ddor4"></script>
-<script src="/assets/js/tools/dev.js?v=mx7ddor4"></script>
+<script src="/assets/js/registry.js?v=mx7h6qhn"></script>
+<script src="/assets/js/core.js?v=mx7h6qhn"></script>
+<script src="/assets/js/tools/dev.js?v=mx7h6qhn"></script>
 <script>Tools.mount("jwt-decoder", document.getElementById('tool'), {});</script>
-<script src="/assets/js/assistant.js?v=mx7ddor4" defer></script>
+<script>/* Assistant loads after the page is idle (or at once if someone asks), keeping first load fast on phones. */(function(){var s,src="/assets/js/assistant.js?v=mx7h6qhn";function load(cb){if(!s){s=document.createElement("script");s.src=src;document.body.appendChild(s)}if(cb){if(window.Assistant)cb();else s.addEventListener("load",cb)}}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ask]");if(!b||window.Assistant)return;e.preventDefault();e.stopImmediatePropagation();var id=b.getAttribute("data-ask"),el=id&&document.getElementById(id),q=el&&el.value?el.value.trim():"";load(function(){Assistant.open(q)})},true);addEventListener("load",function(){(window.requestIdleCallback||function(f){setTimeout(f,1200)})(function(){load()},{timeout:3000})})})();</script>
 </body>
 </html>

@@ -390,3 +390,30 @@ body.embed { background: var(--bg); }
   .table-wrap { overflow: visible !important; }
   a { color: #000 !important; text-decoration: none !important; }
 }
+
+/* ---------- Pet section: its own sub-navigation and hero ---------- */
+.zone-nav { background: color-mix(in srgb, var(--card) 82%, transparent); border-bottom: 1px solid var(--border); }
+.zone-nav .container { display: flex; align-items: center; gap: 12px; padding-top: 8px; padding-bottom: 8px; }
+.zone-nav-home { flex: none; font-weight: 800; color: var(--text); padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+.zone-nav-links { position: relative; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent); mask-image: linear-gradient(90deg, #000 92%, transparent); padding-right: 24px; }
+.zone-nav-links::-webkit-scrollbar { display: none; }
+.zone-nav-links a { flex: none; display: inline-flex; gap: 6px; align-items: center; padding: 6px 12px; border-radius: 999px; font-size: .88rem; font-weight: 600; color: var(--text); background: var(--bg-soft); white-space: nowrap; }
+.zone-nav-links a:hover, .zone-nav-home:hover { text-decoration: none; background: var(--primary-soft); }
+.zone-nav-links a.on, .zone-nav-home.on { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: var(--on-primary); }
+.zone-hero { position: relative; overflow: hidden; isolation: isolate; text-align: center; border-radius: 26px; padding: 56px 24px 120px; margin: 4px 0 28px; border: 1px solid var(--border);
+  background: radial-gradient(700px 300px at 50% 0%, color-mix(in srgb, var(--primary) 16%, transparent), transparent 70%), var(--card); }
+.zone-hero > :not(.fx-stage):not(.fx-floor):not(.fx-paws) { position: relative; z-index: 2; }
+.zone-hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: .3em; }
+.zone-hero .lead { max-width: 620px; margin: 0 auto 18px; }
+.zone-hero .chips { justify-content: center; }
+.zone-kicker { font-weight: 700; color: var(--primary); margin: 0 0 8px; }
+.zone-hero.mini { text-align: left; padding: 24px 24px 78px; }
+.zone-hero.mini .tool-head { margin: 0; padding-right: 150px; }
+.zone-next { margin-top: 44px; }
+.zone-next .btn { margin-top: 18px; }
+@media (max-width: 760px) {
+  .zone-hero { padding: 104px 16px 96px; }
+  .zone-hero.mini { padding: 18px 16px 66px; }
+  .zone-hero.mini .tool-head { padding-right: 0; }
+  .zone-hero.mini .fx-stage { display: none; }
+}

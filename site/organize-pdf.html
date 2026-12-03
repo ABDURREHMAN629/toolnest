@@ -15,13 +15,15 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#c2410c">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon.svg?v=3" type="image/svg+xml">
 <link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/style.css?v=mx7ddor4">
+<link rel="stylesheet" href="/assets/css/style.css?v=mx7h6qhn">
+<link rel="stylesheet" href="/assets/css/fx.css?v=mx7h6qhn">
+<script src="/assets/js/fx.js?v=mx7h6qhn" defer></script>
 <script>window.BASE="/";try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SEZ8T8ZK6B"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-SEZ8T8ZK6B');</script>
@@ -31,10 +33,10 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.webtoolnest.com/"},{"@type":"ListItem","position":2,"name":"PDF Tools","item":"https://www.webtoolnest.com/pdf-tools"},{"@type":"ListItem","position":3,"name":"Organize PDF","item":"https://www.webtoolnest.com/organize-pdf"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I undo deleting a page?","acceptedAnswer":{"@type":"Answer","text":"Yes. Deleted pages are only marked until you save. Click ↺ on the page to bring it back."}},{"@type":"Question","name":"Does rearranging pages reduce quality?","acceptedAnswer":{"@type":"Answer","text":"No. Pages are copied into the new PDF as they are, so text, images and links stay the same."}},{"@type":"Question","name":"How do I move a page on a phone?","acceptedAnswer":{"@type":"Answer","text":"Use the ← and → buttons under each thumbnail to move a page one place at a time. Dragging works best with a mouse."}},{"@type":"Question","name":"Is there a file size limit?","acceptedAnswer":{"@type":"Answer","text":"There is no fixed limit, but very large files depend on your device's memory and speed. Files up to a few hundred MB usually work well on a modern computer."}}]}</script>
 </head>
-<body>
+<body class="zone">
 <header class="site-header">
   <div class="container header-inner">
-    <a class="logo" href="/" aria-label="WebToolNest home"><img class="logo-mark" src="/assets/img/favicon.svg?v=2" alt="" width="30" height="30">WebToolNest</a>
+    <a class="logo" href="/" aria-label="WebToolNest home"><img class="logo-mark" src="/assets/img/favicon.svg?v=3" alt="" width="30" height="30">WebToolNest</a>
     <nav class="main-nav">
       <div class="dropdown">
         <button class="nav-btn" aria-haspopup="true" aria-expanded="false">All Tools <span aria-hidden="true">▾</span></button>
@@ -53,16 +55,22 @@
     <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌓</button>
   </div>
 </header>
+<nav class="zone-nav" aria-label="PDF Tools">
+  <div class="container">
+    <a class="zone-nav-home" href="/pdf-tools"><span aria-hidden="true">📄</span> PDF Tools</a>
+    <div class="zone-nav-links"><a href="/merge-pdf"><span aria-hidden="true">🔗</span>Merge PDF</a><a href="/split-pdf"><span aria-hidden="true">✂️</span>Split PDF</a><a href="/compress-pdf"><span aria-hidden="true">🗜️</span>Compress PDF</a><a href="/pdf-to-jpg"><span aria-hidden="true">🖼️</span>PDF to JPG</a><a href="/jpg-to-pdf"><span aria-hidden="true">📑</span>JPG to PDF</a><a href="/pdf-to-word"><span aria-hidden="true">📝</span>PDF to Word</a><a href="/word-to-pdf"><span aria-hidden="true">📄</span>Word to PDF</a><a href="/rotate-pdf"><span aria-hidden="true">🔄</span>Rotate PDF</a><a href="/organize-pdf" class="on" aria-current="page"><span aria-hidden="true">🗂️</span>Organize PDF</a><a href="/delete-pdf-pages"><span aria-hidden="true">🗑️</span>Delete PDF Pages</a><a href="/add-page-numbers"><span aria-hidden="true">#️⃣</span>Add Page Numbers to PDF</a><a href="/watermark-pdf"><span aria-hidden="true">💧</span>Watermark PDF</a><a href="/pdf-to-text"><span aria-hidden="true">🔤</span>PDF to Text</a><a href="/sign-pdf"><span aria-hidden="true">✒️</span>Sign PDF</a><a href="/pdf-booklet-maker"><span aria-hidden="true">📖</span>PDF Booklet Maker</a></div>
+  </div>
+</nav>
 <main class="container page">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/pdf-tools">PDF Tools</a><span>›</span><span>Organize PDF</span></nav>
-  <div class="tool-head">
+  <div class="zone-hero mini" data-zone="pdf"><div class="tool-head">
     <span class="tool-icon lg" style="--c:#ef4444">🗂️</span>
     <div>
       <h1>Organize PDF</h1>
       <p class="lead">Reorder, rotate and delete PDF pages visually using page thumbnails, then save a new PDF.</p>
       <p class="small muted" style="margin:6px 0 0">Built and maintained by <a href="/about">Abdur Rehman</a> · Free, no sign-up</p>
     </div>
-  </div>
+  </div></div>
   <section id="tool" class="tool-app" data-tool="organize-pdf" aria-label="Organize PDF tool">
     <div class="tool-loading">Loading Organize PDF…</div>
     <noscript><p class="notice error">Please enable JavaScript to use this tool.</p></noscript>
@@ -103,18 +111,30 @@
     </article>
     <aside class="sidebar">
       <h3>More PDF Tools</h3>
-      <ul class="side-list"><li><a href="/merge-pdf"><span>🔗</span>Merge PDF</a></li><li><a href="/split-pdf"><span>✂️</span>Split PDF</a></li><li><a href="/compress-pdf"><span>🗜️</span>Compress PDF</a></li><li><a href="/pdf-to-jpg"><span>🖼️</span>PDF to JPG</a></li><li><a href="/jpg-to-pdf"><span>📑</span>JPG to PDF</a></li><li><a href="/pdf-to-word"><span>📝</span>PDF to Word</a></li><li><a href="/word-to-pdf"><span>📄</span>Word to PDF</a></li><li><a href="/rotate-pdf"><span>🔄</span>Rotate PDF</a></li></ul>
+      <ul class="side-list"><li><a href="/merge-pdf"><span>🔗</span>Merge PDF</a></li><li><a href="/split-pdf"><span>✂️</span>Split PDF</a></li><li><a href="/compress-pdf"><span>🗜️</span>Compress PDF</a></li><li><a href="/pdf-to-jpg"><span>🖼️</span>PDF to JPG</a></li><li><a href="/jpg-to-pdf"><span>📑</span>JPG to PDF</a></li><li><a href="/pdf-to-word"><span>📝</span>PDF to Word</a></li><li><a href="/word-to-pdf"><span>📄</span>Word to PDF</a></li><li><a href="/rotate-pdf"><span>🔄</span>Rotate PDF</a></li><li><a href="/delete-pdf-pages"><span>🗑️</span>Delete PDF Pages</a></li><li><a href="/add-page-numbers"><span>#️⃣</span>Add Page Numbers to PDF</a></li><li><a href="/watermark-pdf"><span>💧</span>Watermark PDF</a></li><li><a href="/pdf-to-text"><span>🔤</span>PDF to Text</a></li><li><a href="/sign-pdf"><span>✒️</span>Sign PDF</a></li><li><a href="/pdf-booklet-maker"><span>📖</span>PDF Booklet Maker</a></li></ul>
       <a class="side-more" href="/pdf-tools">View all PDF Tools →</a>
-      <h3>Popular tools</h3>
-      <ul class="side-list"><li><a href="/compress-image"><span>🗜️</span>Compress Image</a></li><li><a href="/resize-image"><span>📐</span>Resize Image</a></li><li><a href="/image-converter"><span>🔁</span>Image Converter</a></li><li><a href="/remove-background"><span>🪄</span>Background Remover</a></li><li><a href="/image-to-text"><span>🔍</span>Image to Text (OCR)</a></li><li><a href="/video-converter"><span>🎞️</span>Video Converter</a></li></ul>
     </aside>
   </div>
+  <section class="zone-next">
+    <div class="section-head"><h2>📄 Keep exploring PDF Tools</h2></div>
+    <div class="tool-grid"><a class="tool-card-link" href="/delete-pdf-pages" data-slug="delete-pdf-pages">
+  <span class="tool-icon" style="--c:#ef4444">🗑️</span>
+  <span class="tool-card-body"><strong>Delete PDF Pages</strong><span>Remove unwanted pages from a PDF by entering page numbers or ranges, and download the cleaned file.</span></span>
+</a><a class="tool-card-link" href="/add-page-numbers" data-slug="add-page-numbers">
+  <span class="tool-icon" style="--c:#ef4444">#️⃣</span>
+  <span class="tool-card-body"><strong>Add Page Numbers to PDF</strong><span>Insert page numbers into a PDF. Choose the position, format (1, Page 1, 1 of N), font size and starting number.</span></span>
+</a><a class="tool-card-link" href="/watermark-pdf" data-slug="watermark-pdf">
+  <span class="tool-icon" style="--c:#ef4444">💧</span>
+  <span class="tool-card-body"><strong>Watermark PDF</strong><span>Stamp a text watermark such as CONFIDENTIAL or DRAFT on every page of a PDF with your own opacity, size, color and angle.</span></span>
+</a></div>
+    <p class="center-text"><a class="btn" href="/pdf-tools">See all PDF Tools</a></p>
+  </section>
 </main>
 <footer class="site-footer">
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <a class="logo" href="/"><img class="logo-mark" src="/assets/img/favicon.svg?v=2" alt="" width="30" height="30">WebToolNest</a>
+        <a class="logo" href="/"><img class="logo-mark" src="/assets/img/favicon.svg?v=3" alt="" width="30" height="30">WebToolNest</a>
         <p>Free online tools for everyday tasks. 180+ free tools that run right in your browser — no sign-up, no uploads, no limits.</p>
       </div>
       <div class="footer-links"><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/sitemap.xml">Sitemap</a><a href="https://wa.me/923444594523?text=Hi%2C%20I'm%20messaging%20from%20WebToolNest" rel="noopener" target="_blank">💬 WhatsApp</a></div>
@@ -123,10 +143,10 @@
     <p class="copyright">© 2026 WebToolNest. All rights reserved.</p>
   </div>
 </footer>
-<script src="/assets/js/registry.js?v=mx7ddor4"></script>
-<script src="/assets/js/core.js?v=mx7ddor4"></script>
-<script src="/assets/js/tools/pdf.js?v=mx7ddor4"></script>
+<script src="/assets/js/registry.js?v=mx7h6qhn"></script>
+<script src="/assets/js/core.js?v=mx7h6qhn"></script>
+<script src="/assets/js/tools/pdf.js?v=mx7h6qhn"></script>
 <script>Tools.mount("organize-pdf", document.getElementById('tool'), {});</script>
-<script src="/assets/js/assistant.js?v=mx7ddor4" defer></script>
+<script>/* Assistant loads after the page is idle (or at once if someone asks), keeping first load fast on phones. */(function(){var s,src="/assets/js/assistant.js?v=mx7h6qhn";function load(cb){if(!s){s=document.createElement("script");s.src=src;document.body.appendChild(s)}if(cb){if(window.Assistant)cb();else s.addEventListener("load",cb)}}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ask]");if(!b||window.Assistant)return;e.preventDefault();e.stopImmediatePropagation();var id=b.getAttribute("data-ask"),el=id&&document.getElementById(id),q=el&&el.value?el.value.trim():"";load(function(){Assistant.open(q)})},true);addEventListener("load",function(){(window.requestIdleCallback||function(f){setTimeout(f,1200)})(function(){load()},{timeout:3000})})})();</script>
 </body>
 </html>

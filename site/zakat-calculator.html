@@ -15,13 +15,15 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#c2410c">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon.svg?v=3" type="image/svg+xml">
 <link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/style.css?v=mx7ddor4">
+<link rel="stylesheet" href="/assets/css/style.css?v=mx7h6qhn">
+<link rel="stylesheet" href="/assets/css/fx.css?v=mx7h6qhn">
+<script src="/assets/js/fx.js?v=mx7h6qhn" defer></script>
 <script>window.BASE="/";try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SEZ8T8ZK6B"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-SEZ8T8ZK6B');</script>
@@ -31,10 +33,10 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.webtoolnest.com/"},{"@type":"ListItem","position":2,"name":"Finance Calculators","item":"https://www.webtoolnest.com/finance-calculators"},{"@type":"ListItem","position":3,"name":"Zakat Calculator","item":"https://www.webtoolnest.com/zakat-calculator"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How accurate is the Zakat Calculator?","acceptedAnswer":{"@type":"Answer","text":"Zakat Calculator uses standard, widely accepted formulas and calculates instantly as you type. Results are for general information — for important financial decisions, please confirm with a qualified professional or your institution."}}]}</script>
 </head>
-<body>
+<body class="zone">
 <header class="site-header">
   <div class="container header-inner">
-    <a class="logo" href="/" aria-label="WebToolNest home"><img class="logo-mark" src="/assets/img/favicon.svg?v=2" alt="" width="30" height="30">WebToolNest</a>
+    <a class="logo" href="/" aria-label="WebToolNest home"><img class="logo-mark" src="/assets/img/favicon.svg?v=3" alt="" width="30" height="30">WebToolNest</a>
     <nav class="main-nav">
       <div class="dropdown">
         <button class="nav-btn" aria-haspopup="true" aria-expanded="false">All Tools <span aria-hidden="true">▾</span></button>
@@ -53,16 +55,22 @@
     <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌓</button>
   </div>
 </header>
+<nav class="zone-nav" aria-label="Finance Calculators">
+  <div class="container">
+    <a class="zone-nav-home" href="/finance-calculators"><span aria-hidden="true">💰</span> Finance Calculators</a>
+    <div class="zone-nav-links"><a href="/loan-calculator"><span aria-hidden="true">🏦</span>Loan EMI</a><a href="/mortgage-calculator"><span aria-hidden="true">🏠</span>Mortgage</a><a href="/compound-interest-calculator"><span aria-hidden="true">📈</span>Compound Interest</a><a href="/simple-interest-calculator"><span aria-hidden="true">💵</span>Simple Interest</a><a href="/sip-calculator"><span aria-hidden="true">📊</span>SIP</a><a href="/discount-calculator"><span aria-hidden="true">🏷️</span>Discount</a><a href="/tip-calculator"><span aria-hidden="true">🧾</span>Tip</a><a href="/gst-calculator"><span aria-hidden="true">🧮</span>GST / VAT</a><a href="/profit-margin-calculator"><span aria-hidden="true">💹</span>Profit Margin</a><a href="/salary-calculator"><span aria-hidden="true">💼</span>Salary</a><a href="/currency-converter"><span aria-hidden="true">💱</span>Currency</a><a href="/zakat-calculator" class="on" aria-current="page"><span aria-hidden="true">🌙</span>Zakat</a><a href="/fuel-cost-calculator"><span aria-hidden="true">⛽</span>Fuel Cost</a></div>
+  </div>
+</nav>
 <main class="container page">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/finance-calculators">Finance Calculators</a><span>›</span><span>Zakat Calculator</span></nav>
-  <div class="tool-head">
+  <div class="zone-hero mini" data-zone="finance"><div class="tool-head">
     <span class="tool-icon lg" style="--c:#10b981">🌙</span>
     <div>
       <h1>Zakat Calculator</h1>
       <p class="lead">Calculate the zakat you owe on cash, gold, silver, investments and business assets using the nisab threshold.</p>
       <p class="small muted" style="margin:6px 0 0">Built and maintained by <a href="/about">Abdur Rehman</a> · Free, no sign-up</p>
     </div>
-  </div>
+  </div></div>
   <section id="tool" class="tool-app" data-tool="zakat-calculator" aria-label="Zakat Calculator tool">
     <div class="tool-loading">Loading Zakat Calculator…</div>
     <noscript><p class="notice error">Please enable JavaScript to use this tool.</p></noscript>
@@ -98,18 +106,30 @@
     </article>
     <aside class="sidebar">
       <h3>More Finance Calculators</h3>
-      <ul class="side-list"><li><a href="/loan-calculator"><span>🏦</span>Loan EMI Calculator</a></li><li><a href="/mortgage-calculator"><span>🏠</span>Mortgage Calculator</a></li><li><a href="/compound-interest-calculator"><span>📈</span>Compound Interest Calculator</a></li><li><a href="/simple-interest-calculator"><span>💵</span>Simple Interest Calculator</a></li><li><a href="/sip-calculator"><span>📊</span>SIP Calculator</a></li><li><a href="/discount-calculator"><span>🏷️</span>Discount Calculator</a></li><li><a href="/tip-calculator"><span>🧾</span>Tip Calculator</a></li><li><a href="/gst-calculator"><span>🧮</span>GST / VAT Calculator</a></li></ul>
+      <ul class="side-list"><li><a href="/loan-calculator"><span>🏦</span>Loan EMI Calculator</a></li><li><a href="/mortgage-calculator"><span>🏠</span>Mortgage Calculator</a></li><li><a href="/compound-interest-calculator"><span>📈</span>Compound Interest Calculator</a></li><li><a href="/simple-interest-calculator"><span>💵</span>Simple Interest Calculator</a></li><li><a href="/sip-calculator"><span>📊</span>SIP Calculator</a></li><li><a href="/discount-calculator"><span>🏷️</span>Discount Calculator</a></li><li><a href="/tip-calculator"><span>🧾</span>Tip Calculator</a></li><li><a href="/gst-calculator"><span>🧮</span>GST / VAT Calculator</a></li><li><a href="/profit-margin-calculator"><span>💹</span>Profit Margin Calculator</a></li><li><a href="/salary-calculator"><span>💼</span>Salary Calculator</a></li><li><a href="/currency-converter"><span>💱</span>Currency Converter</a></li><li><a href="/fuel-cost-calculator"><span>⛽</span>Fuel Cost Calculator</a></li></ul>
       <a class="side-more" href="/finance-calculators">View all Finance Calculators →</a>
-      <h3>Popular tools</h3>
-      <ul class="side-list"><li><a href="/merge-pdf"><span>🔗</span>Merge PDF</a></li><li><a href="/compress-pdf"><span>🗜️</span>Compress PDF</a></li><li><a href="/pdf-to-jpg"><span>🖼️</span>PDF to JPG</a></li><li><a href="/jpg-to-pdf"><span>📑</span>JPG to PDF</a></li><li><a href="/pdf-to-word"><span>📝</span>PDF to Word</a></li><li><a href="/word-to-pdf"><span>📄</span>Word to PDF</a></li></ul>
     </aside>
   </div>
+  <section class="zone-next">
+    <div class="section-head"><h2>💰 Keep exploring Finance Calculators</h2></div>
+    <div class="tool-grid"><a class="tool-card-link" href="/fuel-cost-calculator" data-slug="fuel-cost-calculator">
+  <span class="tool-icon" style="--c:#10b981">⛽</span>
+  <span class="tool-card-body"><strong>Fuel Cost Calculator</strong><span>Calculate the fuel cost of a trip from distance, fuel efficiency and fuel price, and split it between passengers.</span></span>
+</a><a class="tool-card-link" href="/loan-calculator" data-slug="loan-calculator">
+  <span class="tool-icon" style="--c:#10b981">🏦</span>
+  <span class="tool-card-body"><strong>Loan EMI Calculator</strong><span>Calculate your monthly loan EMI, total interest and total payment, with a full amortization schedule.</span></span>
+</a><a class="tool-card-link" href="/mortgage-calculator" data-slug="mortgage-calculator">
+  <span class="tool-icon" style="--c:#10b981">🏠</span>
+  <span class="tool-card-body"><strong>Mortgage Calculator</strong><span>Estimate your monthly mortgage payment including property tax, insurance and HOA, plus total interest over the term.</span></span>
+</a></div>
+    <p class="center-text"><a class="btn" href="/finance-calculators">See all Finance Calculators</a></p>
+  </section>
 </main>
 <footer class="site-footer">
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <a class="logo" href="/"><img class="logo-mark" src="/assets/img/favicon.svg?v=2" alt="" width="30" height="30">WebToolNest</a>
+        <a class="logo" href="/"><img class="logo-mark" src="/assets/img/favicon.svg?v=3" alt="" width="30" height="30">WebToolNest</a>
         <p>Free online tools for everyday tasks. 180+ free tools that run right in your browser — no sign-up, no uploads, no limits.</p>
       </div>
       <div class="footer-links"><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/sitemap.xml">Sitemap</a><a href="https://wa.me/923444594523?text=Hi%2C%20I'm%20messaging%20from%20WebToolNest" rel="noopener" target="_blank">💬 WhatsApp</a></div>
@@ -118,10 +138,10 @@
     <p class="copyright">© 2026 WebToolNest. All rights reserved.</p>
   </div>
 </footer>
-<script src="/assets/js/registry.js?v=mx7ddor4"></script>
-<script src="/assets/js/core.js?v=mx7ddor4"></script>
-<script src="/assets/js/tools/finance.js?v=mx7ddor4"></script>
+<script src="/assets/js/registry.js?v=mx7h6qhn"></script>
+<script src="/assets/js/core.js?v=mx7h6qhn"></script>
+<script src="/assets/js/tools/finance.js?v=mx7h6qhn"></script>
 <script>Tools.mount("zakat-calculator", document.getElementById('tool'), {});</script>
-<script src="/assets/js/assistant.js?v=mx7ddor4" defer></script>
+<script>/* Assistant loads after the page is idle (or at once if someone asks), keeping first load fast on phones. */(function(){var s,src="/assets/js/assistant.js?v=mx7h6qhn";function load(cb){if(!s){s=document.createElement("script");s.src=src;document.body.appendChild(s)}if(cb){if(window.Assistant)cb();else s.addEventListener("load",cb)}}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ask]");if(!b||window.Assistant)return;e.preventDefault();e.stopImmediatePropagation();var id=b.getAttribute("data-ask"),el=id&&document.getElementById(id),q=el&&el.value?el.value.trim():"";load(function(){Assistant.open(q)})},true);addEventListener("load",function(){(window.requestIdleCallback||function(f){setTimeout(f,1200)})(function(){load()},{timeout:3000})})})();</script>
 </body>
 </html>

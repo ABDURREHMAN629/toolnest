@@ -15,13 +15,15 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#c2410c">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon.svg?v=3" type="image/svg+xml">
 <link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/style.css?v=mx7ddor4">
+<link rel="stylesheet" href="/assets/css/style.css?v=mx7h6qhn">
+<link rel="stylesheet" href="/assets/css/fx.css?v=mx7h6qhn">
+<script src="/assets/js/fx.js?v=mx7h6qhn" defer></script>
 <script>window.BASE="/";try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SEZ8T8ZK6B"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-SEZ8T8ZK6B');</script>
@@ -31,10 +33,10 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.webtoolnest.com/"},{"@type":"ListItem","position":2,"name":"Video & Audio","item":"https://www.webtoolnest.com/video-audio-tools"},{"@type":"ListItem","position":3,"name":"Audio Converter","item":"https://www.webtoolnest.com/audio-converter"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there a file size limit?","acceptedAnswer":{"@type":"Answer","text":"There is no fixed limit, but very large files depend on your device's memory and speed. Files up to a few hundred MB usually work well on a modern computer."}}]}</script>
 </head>
-<body>
+<body class="zone">
 <header class="site-header">
   <div class="container header-inner">
-    <a class="logo" href="/" aria-label="WebToolNest home"><img class="logo-mark" src="/assets/img/favicon.svg?v=2" alt="" width="30" height="30">WebToolNest</a>
+    <a class="logo" href="/" aria-label="WebToolNest home"><img class="logo-mark" src="/assets/img/favicon.svg?v=3" alt="" width="30" height="30">WebToolNest</a>
     <nav class="main-nav">
       <div class="dropdown">
         <button class="nav-btn" aria-haspopup="true" aria-expanded="false">All Tools <span aria-hidden="true">▾</span></button>
@@ -53,16 +55,22 @@
     <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌓</button>
   </div>
 </header>
+<nav class="zone-nav" aria-label="Video &amp; Audio">
+  <div class="container">
+    <a class="zone-nav-home" href="/video-audio-tools"><span aria-hidden="true">🎬</span> Video &amp; Audio</a>
+    <div class="zone-nav-links"><a href="/video-converter"><span aria-hidden="true">🎞️</span>Video</a><a href="/video-compressor"><span aria-hidden="true">📉</span>Video Compressor</a><a href="/video-to-mp3"><span aria-hidden="true">🎵</span>Video to MP3</a><a href="/video-trimmer"><span aria-hidden="true">✂️</span>Video Trimmer</a><a href="/video-to-gif"><span aria-hidden="true">🎬</span>Video to GIF</a><a href="/audio-converter" class="on" aria-current="page"><span aria-hidden="true">🎧</span>Audio</a><a href="/mp3-cutter"><span aria-hidden="true">🎼</span>MP3 Cutter</a><a href="/mute-video"><span aria-hidden="true">🔇</span>Mute Video</a><a href="/screen-recorder"><span aria-hidden="true">🖥️</span>Screen Recorder</a><a href="/voice-recorder"><span aria-hidden="true">🎙️</span>Voice Recorder</a><a href="/webcam-test"><span aria-hidden="true">📷</span>Webcam Test</a><a href="/mic-test"><span aria-hidden="true">🎤</span>Mic Test</a><a href="/text-to-speech"><span aria-hidden="true">🗣️</span>Text to Speech</a><a href="/speech-to-text"><span aria-hidden="true">⌨️</span>Speech to Text</a></div>
+  </div>
+</nav>
 <main class="container page">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/video-audio-tools">Video &amp; Audio</a><span>›</span><span>Audio Converter</span></nav>
-  <div class="tool-head">
+  <div class="zone-hero mini" data-zone="media"><div class="tool-head">
     <span class="tool-icon lg" style="--c:#f97316">🎧</span>
     <div>
       <h1>Audio Converter</h1>
       <p class="lead">Convert audio files between MP3, WAV, OGG, M4A, AAC and FLAC formats.</p>
       <p class="small muted" style="margin:6px 0 0">Built and maintained by <a href="/about">Abdur Rehman</a> · Free, no sign-up</p>
     </div>
-  </div>
+  </div></div>
   <section id="tool" class="tool-app" data-tool="audio-converter" aria-label="Audio Converter tool">
     <div class="tool-loading">Loading Audio Converter…</div>
     <noscript><p class="notice error">Please enable JavaScript to use this tool.</p></noscript>
@@ -91,18 +99,30 @@
     </article>
     <aside class="sidebar">
       <h3>More Video &amp; Audio</h3>
-      <ul class="side-list"><li><a href="/video-converter"><span>🎞️</span>Video Converter</a></li><li><a href="/video-compressor"><span>📉</span>Video Compressor</a></li><li><a href="/video-to-mp3"><span>🎵</span>Video to MP3</a></li><li><a href="/video-trimmer"><span>✂️</span>Video Trimmer</a></li><li><a href="/video-to-gif"><span>🎬</span>Video to GIF</a></li><li><a href="/mp3-cutter"><span>🎼</span>MP3 Cutter</a></li><li><a href="/mute-video"><span>🔇</span>Mute Video</a></li><li><a href="/screen-recorder"><span>🖥️</span>Screen Recorder</a></li></ul>
+      <ul class="side-list"><li><a href="/video-converter"><span>🎞️</span>Video Converter</a></li><li><a href="/video-compressor"><span>📉</span>Video Compressor</a></li><li><a href="/video-to-mp3"><span>🎵</span>Video to MP3</a></li><li><a href="/video-trimmer"><span>✂️</span>Video Trimmer</a></li><li><a href="/video-to-gif"><span>🎬</span>Video to GIF</a></li><li><a href="/mp3-cutter"><span>🎼</span>MP3 Cutter</a></li><li><a href="/mute-video"><span>🔇</span>Mute Video</a></li><li><a href="/screen-recorder"><span>🖥️</span>Screen Recorder</a></li><li><a href="/voice-recorder"><span>🎙️</span>Voice Recorder</a></li><li><a href="/webcam-test"><span>📷</span>Webcam Test</a></li><li><a href="/mic-test"><span>🎤</span>Mic Test</a></li><li><a href="/text-to-speech"><span>🗣️</span>Text to Speech</a></li><li><a href="/speech-to-text"><span>⌨️</span>Speech to Text</a></li></ul>
       <a class="side-more" href="/video-audio-tools">View all Video &amp; Audio →</a>
-      <h3>Popular tools</h3>
-      <ul class="side-list"><li><a href="/merge-pdf"><span>🔗</span>Merge PDF</a></li><li><a href="/compress-pdf"><span>🗜️</span>Compress PDF</a></li><li><a href="/pdf-to-jpg"><span>🖼️</span>PDF to JPG</a></li><li><a href="/jpg-to-pdf"><span>📑</span>JPG to PDF</a></li><li><a href="/pdf-to-word"><span>📝</span>PDF to Word</a></li><li><a href="/word-to-pdf"><span>📄</span>Word to PDF</a></li></ul>
     </aside>
   </div>
+  <section class="zone-next">
+    <div class="section-head"><h2>🎬 Keep exploring Video &amp; Audio</h2></div>
+    <div class="tool-grid"><a class="tool-card-link" href="/mp3-cutter" data-slug="mp3-cutter">
+  <span class="tool-icon" style="--c:#f97316">🎼</span>
+  <span class="tool-card-body"><strong>MP3 Cutter</strong><span>Cut MP3 and other audio files to make ringtones or clips, with optional fade in and fade out.</span></span>
+</a><a class="tool-card-link" href="/mute-video" data-slug="mute-video">
+  <span class="tool-icon" style="--c:#f97316">🔇</span>
+  <span class="tool-card-body"><strong>Mute Video</strong><span>Remove the audio track from a video file without re-encoding the picture, so quality stays the same.</span></span>
+</a><a class="tool-card-link" href="/screen-recorder" data-slug="screen-recorder">
+  <span class="tool-icon" style="--c:#f97316">🖥️</span>
+  <span class="tool-card-body"><strong>Screen Recorder</strong><span>Record your screen, an app window or a browser tab with system audio and microphone. No install and no watermark.</span></span>
+</a></div>
+    <p class="center-text"><a class="btn" href="/video-audio-tools">See all Video &amp; Audio</a></p>
+  </section>
 </main>
 <footer class="site-footer">
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <a class="logo" href="/"><img class="logo-mark" src="/assets/img/favicon.svg?v=2" alt="" width="30" height="30">WebToolNest</a>
+        <a class="logo" href="/"><img class="logo-mark" src="/assets/img/favicon.svg?v=3" alt="" width="30" height="30">WebToolNest</a>
         <p>Free online tools for everyday tasks. 180+ free tools that run right in your browser — no sign-up, no uploads, no limits.</p>
       </div>
       <div class="footer-links"><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/sitemap.xml">Sitemap</a><a href="https://wa.me/923444594523?text=Hi%2C%20I'm%20messaging%20from%20WebToolNest" rel="noopener" target="_blank">💬 WhatsApp</a></div>
@@ -111,10 +131,10 @@
     <p class="copyright">© 2026 WebToolNest. All rights reserved.</p>
   </div>
 </footer>
-<script src="/assets/js/registry.js?v=mx7ddor4"></script>
-<script src="/assets/js/core.js?v=mx7ddor4"></script>
-<script src="/assets/js/tools/media.js?v=mx7ddor4"></script>
+<script src="/assets/js/registry.js?v=mx7h6qhn"></script>
+<script src="/assets/js/core.js?v=mx7h6qhn"></script>
+<script src="/assets/js/tools/media.js?v=mx7h6qhn"></script>
 <script>Tools.mount("audio-converter", document.getElementById('tool'), {});</script>
-<script src="/assets/js/assistant.js?v=mx7ddor4" defer></script>
+<script>/* Assistant loads after the page is idle (or at once if someone asks), keeping first load fast on phones. */(function(){var s,src="/assets/js/assistant.js?v=mx7h6qhn";function load(cb){if(!s){s=document.createElement("script");s.src=src;document.body.appendChild(s)}if(cb){if(window.Assistant)cb();else s.addEventListener("load",cb)}}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ask]");if(!b||window.Assistant)return;e.preventDefault();e.stopImmediatePropagation();var id=b.getAttribute("data-ask"),el=id&&document.getElementById(id),q=el&&el.value?el.value.trim():"";load(function(){Assistant.open(q)})},true);addEventListener("load",function(){(window.requestIdleCallback||function(f){setTimeout(f,1200)})(function(){load()},{timeout:3000})})})();</script>
 </body>
 </html>

@@ -29,7 +29,7 @@ const BRAND_ALT = [`${config.name}.com`, config.name.replace(/([a-z])([A-Z])/g, 
 const owner = config.owner || {};
 const waLink = config.whatsapp ? `https://wa.me/${config.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(`Hi, I'm messaging from ${config.name}`)}` : '';
 
-function head({ title, desc, file, extraHead = '', jsonld = [], noindex = false, ogType = 'website' }) {
+function head({ title, desc, file, extraHead = '', jsonld = [], noindex = false, ogType = 'website', bodyClass = '', subnav = '' }) {
   const ga = config.gaId ? `
 <script async src="https://www.googletagmanager.com/gtag/js?id=${esc(config.gaId)}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${esc(config.gaId)}');</script>` : '';
@@ -55,25 +55,49 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta name="twitter:card" content="summary_large_image">${config.googleVerification ? `
 <meta name="google-site-verification" content="${esc(config.googleVerification)}">` : ''}${config.bingVerification ? `
 <meta name="msvalidate.01" content="${esc(config.bingVerification)}">` : ''}
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#c2410c">
 <link rel="icon" href="${BASE}favicon.ico" sizes="48x48">
-<link rel="icon" href="${BASE}assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="${BASE}assets/img/favicon.svg?v=3" type="image/svg+xml">
 <link rel="icon" href="${BASE}assets/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="${BASE}apple-touch-icon.png">
 <link rel="manifest" href="${BASE}site.webmanifest">
 <link rel="stylesheet" href="${BASE}assets/css/style.css?v=${VERSION}">
+<link rel="stylesheet" href="${BASE}assets/css/fx.css?v=${VERSION}">
+<script src="${BASE}assets/js/fx.js?v=${VERSION}" defer></script>
 <script>window.BASE=${JSON.stringify(BASE)};try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>${ga}${ads}
 ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}${extraHead}
 </head>
-<body>
-${header()}`;
+<body${bodyClass ? ` class="${bodyClass}"` : ''}>
+${header()}${subnav}`;
 }
+
+// Category zones: every category works like a small site of its own — a hero, a menu bar of its
+// tools, and in-category links — so visitors move between related tools without leaving the section.
+const PET = 'pet';
+const ZONE_KICKER = {
+  pdf: '📄 Work with PDFs right in your browser', image: '🖼️ Edit, convert and compress images', media: '🎬 Convert, trim and record video and audio',
+  student: '🎓 For students and job seekers', finance: '💰 Money maths made simple', health: '❤️ Health and fitness numbers in seconds', pet: '🐾 For dog and cat owners',
+  math: '🧮 Calculators and converters for everyday maths', time: '⏰ Dates, timers and time zones', text: '✍️ Count, convert and clean up text',
+  dev: '💻 Handy tools for developers and designers', web: '🌐 Test your connection, screen and keyboard', utility: '🧰 Small tools for everyday jobs',
+};
+const zoneTools = id => TOOLS.filter(t => t.cat === id && !t.of);
+const zoneShort = t => t.name.replace(/ (Calculator|Generator|Converter)$/, '').replace(/^Dog Chocolate Toxicity$/, 'Chocolate Toxicity');
+function zoneNav(c, current) {
+  return `
+<nav class="zone-nav" aria-label="${esc(c.name)}">
+  <div class="container">
+    <a class="zone-nav-home${current ? '' : ' on'}" href="${BASE}${c.slug}"><span aria-hidden="true">${c.icon}</span> ${esc(c.name)}</a>
+    <div class="zone-nav-links">${zoneTools(c.id).map(t => `<a href="${BASE}${t.slug}"${t.slug === current ? ' class="on" aria-current="page"' : ''}><span aria-hidden="true">${t.icon}</span>${esc(zoneShort(t))}</a>`).join('')}</div>
+  </div>
+</nav>`;
+}
+const isDogTool = t => /^(dog|puppy)/.test(t.slug);
 
 function header() {
   const cats = CATEGORIES.map(c => `<a href="${BASE}${c.slug}"><span>${c.icon}</span>${esc(c.name)}</a>`).join('') + (POSTS.length ? `<a href="${BASE}blog"><span>📝</span>Blog &amp; guides</a>` : '');
   return `<header class="site-header">
   <div class="container header-inner">
-    <a class="logo" href="${BASE}" aria-label="${esc(config.name)} home"><img class="logo-mark" src="${BASE}assets/img/favicon.svg?v=2" alt="" width="30" height="30">${esc(config.name)}</a>
+    <a class="logo" href="${BASE}" aria-label="${esc(config.name)} home"><img class="logo-mark" src="${BASE}assets/img/favicon.svg?v=3" alt="" width="30" height="30">${esc(config.name)}</a>
     <nav class="main-nav">
       <div class="dropdown">
         <button class="nav-btn" aria-haspopup="true" aria-expanded="false">All Tools <span aria-hidden="true">▾</span></button>
@@ -104,7 +128,7 @@ function footer(scripts = '') {
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <a class="logo" href="${BASE}"><img class="logo-mark" src="${BASE}assets/img/favicon.svg?v=2" alt="" width="30" height="30">${esc(config.name)}</a>
+        <a class="logo" href="${BASE}"><img class="logo-mark" src="${BASE}assets/img/favicon.svg?v=3" alt="" width="30" height="30">${esc(config.name)}</a>
         <p>${esc(config.tagline)}. ${COUNT}+ free tools that run right in your browser — no sign-up, no uploads, no limits.</p>
       </div>
       <div class="footer-links">${POSTS.length ? `<a href="${BASE}blog">Blog</a>` : ''}<a href="${BASE}about">About</a><a href="${BASE}contact">Contact</a><a href="${BASE}privacy-policy">Privacy Policy</a><a href="${BASE}terms">Terms of Use</a><a href="${BASE}sitemap.xml">Sitemap</a>${waLink ? `<a href="${waLink}" rel="noopener" target="_blank">💬 WhatsApp</a>` : ''}</div>
@@ -116,7 +140,7 @@ function footer(scripts = '') {
 <script src="${BASE}assets/js/registry.js?v=${VERSION}"></script>
 <script src="${BASE}assets/js/core.js?v=${VERSION}"></script>
 ${scripts}
-<script src="${BASE}assets/js/assistant.js?v=${VERSION}" defer></script>
+<script>/* Assistant loads after the page is idle (or at once if someone asks), keeping first load fast on phones. */(function(){var s,src="${BASE}assets/js/assistant.js?v=${VERSION}";function load(cb){if(!s){s=document.createElement("script");s.src=src;document.body.appendChild(s)}if(cb){if(window.Assistant)cb();else s.addEventListener("load",cb)}}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ask]");if(!b||window.Assistant)return;e.preventDefault();e.stopImmediatePropagation();var id=b.getAttribute("data-ask"),el=id&&document.getElementById(id),q=el&&el.value?el.value.trim():"";load(function(){Assistant.open(q)})},true);addEventListener("load",function(){(window.requestIdleCallback||function(f){setTimeout(f,1200)})(function(){load()},{timeout:3000})})})();</script>
 </body>
 </html>
 `;
@@ -186,25 +210,25 @@ for (const t of TOOLS) {
   const kwTitle = t.title || TITLES[t.slug];
   const title = kwTitle ? (kwTitle.length + config.name.length + 3 <= 60 ? `${kwTitle} | ${config.name}` : kwTitle) : `${t.name} – Free Online ${/calculator/i.test(t.name) ? 'Calculator' : 'Tool'} | ${config.name}`;
   const fq = faqs(t);
-  const related = TOOLS.filter(x => x.cat === t.cat && x.slug !== t.slug && !x.of).slice(0, 8);
-  const more = TOOLS.filter(x => x.popular && x.cat !== t.cat).slice(0, 6);
+  const related = TOOLS.filter(x => x.cat === t.cat && x.slug !== t.slug && !x.of).slice(0, 14);
+  const next = (l => { const i = Math.max(0, l.findIndex(x => x.slug === base.slug)); return l.length > 1 ? [1, 2, 3].map(k => l[(i + k) % l.length]).filter((x, k, a) => x.slug !== base.slug && a.indexOf(x) === k) : []; })(zoneTools(t.cat));
   const jsonld = [
     { '@context': 'https://schema.org', '@type': 'WebApplication', name: t.name, url: abs(file), description: t.desc, applicationCategory: c.id === 'dev' ? 'DeveloperApplication' : 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, ...(owner.name ? { author: { '@type': 'Person', name: owner.name, url: abs('about.html'), sameAs: (owner.links || []).map(l => l[1]) } } : {}) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: abs('index.html') }, { '@type': 'ListItem', position: 2, name: c.name, item: abs(c.slug + '.html') }, { '@type': 'ListItem', position: 3, name: t.name, item: abs(file) }] },
     ...(fq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: fq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []),
   ];
   const preset = t.preset ? JSON.stringify(t.preset).replace(/</g, '\\u003c') : '{}';
-  write(file, head({ title, desc: t.desc, file, jsonld, noindex: NOINDEX.has(t.slug) }) + `
+  write(file, head({ title, desc: t.desc, file, jsonld, noindex: NOINDEX.has(t.slug), bodyClass: 'zone', subnav: zoneNav(c, t.of ? t.of : t.slug) }) + `
 <main class="container page">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="${BASE}">Home</a><span>›</span><a href="${BASE}${c.slug}">${esc(c.name)}</a><span>›</span><span>${esc(t.name)}</span></nav>
-  <div class="tool-head">
+  <div class="zone-hero mini" data-zone="${c.id}"><div class="tool-head">
     <span class="tool-icon lg" style="--c:${c.color}">${t.icon}</span>
     <div>
       <h1>${esc(t.name)}</h1>
       <p class="lead">${esc(t.desc)}</p>
       ${owner.name ? `<p class="small muted" style="margin:6px 0 0">Built and maintained by <a href="${BASE}about">${esc(owner.name)}</a> · Free, no sign-up</p>` : ''}
     </div>
-  </div>
+  </div></div>
   <section id="tool" class="tool-app" data-tool="${base.slug}" aria-label="${esc(t.name)} tool">
     <div class="tool-loading">Loading ${esc(t.name)}…</div>
     <noscript><p class="notice error">Please enable JavaScript to use this tool.</p></noscript>
@@ -231,10 +255,13 @@ ${fq.length ? `      <h2>Frequently asked questions</h2>
       <h3>More ${esc(c.name)}</h3>
       <ul class="side-list">${related.map(r => `<li><a href="${BASE}${r.slug}"><span>${r.icon}</span>${esc(r.name)}</a></li>`).join('')}</ul>
       <a class="side-more" href="${BASE}${c.slug}">View all ${esc(c.name)} →</a>
-      <h3>Popular tools</h3>
-      <ul class="side-list">${more.map(r => `<li><a href="${BASE}${r.slug}"><span>${r.icon}</span>${esc(r.name)}</a></li>`).join('')}</ul>
     </aside>
-  </div>
+  </div>${next.length ? `
+  <section class="zone-next">
+    <div class="section-head"><h2>${c.icon} Keep exploring ${esc(c.name)}</h2></div>
+    <div class="tool-grid">${next.map(card).join('')}</div>
+    <p class="center-text"><a class="btn" href="${BASE}${c.slug}">See all ${esc(c.name)}</a></p>
+  </section>` : ''}
 </main>
 ` + footer(`<script src="${BASE}assets/js/tools/${catById[base.cat].id}.js?v=${VERSION}"></script>
 <script>Tools.mount(${JSON.stringify(base.slug)}, document.getElementById('tool'), ${preset});</script>`));
@@ -253,7 +280,7 @@ for (const t of TOOLS.filter(embeddable)) {
 <title>${esc(t.name)} | ${esc(config.name)}</title>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="${esc(abs(t.slug + '.html'))}">
-<link rel="icon" href="${BASE}assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="${BASE}assets/img/favicon.svg?v=3" type="image/svg+xml">
 <link rel="stylesheet" href="${BASE}assets/css/style.css?v=${VERSION}">
 <script>window.BASE=${JSON.stringify(BASE)};try{var t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
@@ -277,18 +304,24 @@ for (const t of TOOLS.filter(embeddable)) {
 for (const c of CATEGORIES) {
   const list = TOOLS.filter(t => t.cat === c.id);
   const file = `${c.slug}.html`;
-  write(file, head({
+  const pet = c.id === PET;
+  const top = zoneTools(c.id).filter(t => t.popular).concat(zoneTools(c.id)).filter((t, i, a) => a.indexOf(t) === i).slice(0, 4);
+  write(file, head({ bodyClass: 'zone', subnav: zoneNav(c, ''),
     title: `${c.name} – ${list.length} Free Online ${c.name} | ${config.name}`, desc: c.desc, file,
     jsonld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: c.name, description: c.desc, url: abs(file) }],
   }) + `
 <main class="container page">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="${BASE}">Home</a><span>›</span><span>${esc(c.name)}</span></nav>
-  <div class="tool-head">
-    <span class="tool-icon lg" style="--c:${c.color}">${c.icon}</span>
-    <div><h1>${esc(c.name)}</h1><p class="lead">${esc(c.desc)}</p></div>
-  </div>
-  <div class="tool-grid">${list.map(card).join('')}</div>
-  <section class="cat-strip"><h2>Explore other categories</h2><div class="chips">${CATEGORIES.filter(x => x.id !== c.id).map(x => `<a class="chip" href="${BASE}${x.slug}">${x.icon} ${esc(x.name)}</a>`).join('')}</div></section>
+<section class="zone-hero" data-zone="${c.id}">
+    <p class="zone-kicker">${ZONE_KICKER[c.id] || c.icon}</p>
+    <h1>${esc(c.name)}</h1>
+    <p class="lead">${esc(c.desc)}</p>
+    <div class="chips">${pet ? '<a class="chip" href="#dogs">🐶 Dog tools</a><a class="chip" href="#cats">🐱 Cat tools</a>' : top.map(t => `<a class="chip" href="${BASE}${t.slug}">${t.icon} ${esc(t.name)}</a>`).join('')}</div>
+  </section>
+${pet ? `  <section class="home-section" id="dogs"><div class="section-head"><h2>🐶 For your dog</h2></div><div class="tool-grid">${list.filter(isDogTool).map(card).join('')}</div></section>
+  <section class="home-section" id="cats"><div class="section-head"><h2>🐱 For your cat</h2></div><div class="tool-grid">${list.filter(t => !isDogTool(t)).map(card).join('')}</div></section>`
+  : `  <section class="home-section"><div class="section-head"><h2>All ${list.length} ${esc(c.name)}</h2></div><div class="tool-grid">${list.map(card).join('')}</div></section>`}
+  <p class="small muted center-text" style="margin-top:32px">Looking for something else? <a href="${BASE}">Browse all ${COUNT}+ free tools</a></p>
 </main>
 ` + footer());
 }
@@ -426,7 +459,7 @@ if (POSTS.length) {
       ${body}
       ${p.faq ? `<h2 id="faq">Frequently asked questions</h2>
       <div class="faq">${p.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>` : ''}
-      <div class="author-box"><img src="${BASE}assets/img/favicon.svg?v=2" alt="" width="48" height="48"><div><strong>Written by ${esc(author.name)}</strong><p>${esc(owner.role ? `${owner.role[0].toUpperCase()}${owner.role.slice(1)} who builds and maintains every tool on ${config.name}.` : `The ${config.name} team.`)} <a href="${BASE}about">More about me</a>.</p></div></div>
+      <div class="author-box"><img src="${BASE}assets/img/favicon.svg?v=3" alt="" width="48" height="48"><div><strong>Written by ${esc(author.name)}</strong><p>${esc(owner.role ? `${owner.role[0].toUpperCase()}${owner.role.slice(1)} who builds and maintains every tool on ${config.name}.` : `The ${config.name} team.`)} <a href="${BASE}about">More about me</a>.</p></div></div>
     </article>
     <aside class="sidebar">
       <h3>Tools in this article</h3>
@@ -482,6 +515,9 @@ if (config.adsenseClient) fs.writeFileSync(path.join(OUT, 'ads.txt'), `google.co
 // AI search and assistant crawlers are welcomed by name so ChatGPT, Claude, Perplexity, Gemini, Copilot etc. can read and cite the tools.
 const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Amazonbot', 'meta-externalagent', 'DuckAssistBot', 'CCBot'];
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\n${AI_BOTS.map(b => `User-agent: ${b}`).join('\n')}\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+
+// Guide list for the on-site assistant (fetched only when a visitor opens it).
+fs.writeFileSync(path.join(OUT, 'assets/js/guides.json'), JSON.stringify(POSTS.map(p => ({ slug: p.slug, title: p.title, tools: p.tools }))));
 
 // llms.txt (https://llmstxt.org): a plain-Markdown map of the site for AI assistants.
 fs.writeFileSync(path.join(OUT, 'llms.txt'), `# ${config.name}

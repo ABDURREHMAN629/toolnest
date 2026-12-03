@@ -3,7 +3,7 @@ const path = require('path');
 const config = require('./site.config');
 const { CATEGORIES, TOOLS } = require('./site/assets/js/registry.js');
 const CONTENT = require('./content.js');
-const { TITLES, FAQ } = require('./seo.js');
+const { TITLES, FAQ, NOINDEX } = require('./seo.js');
 // Blog articles: one module per post in ./blog — the file name is the URL slug (blog/<slug>.js → /blog/<slug>).
 const BLOG_DIR = path.join(__dirname, 'blog');
 const POSTS = (fs.existsSync(BLOG_DIR) ? fs.readdirSync(BLOG_DIR).filter(f => f.endsWith('.js')) : [])
@@ -194,7 +194,7 @@ for (const t of TOOLS) {
     ...(fq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: fq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []),
   ];
   const preset = t.preset ? JSON.stringify(t.preset).replace(/</g, '\\u003c') : '{}';
-  write(file, head({ title, desc: t.desc, file, jsonld }) + `
+  write(file, head({ title, desc: t.desc, file, jsonld, noindex: NOINDEX.has(t.slug) }) + `
 <main class="container page">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="${BASE}">Home</a><span>›</span><a href="${BASE}${c.slug}">${esc(c.name)}</a><span>›</span><span>${esc(t.name)}</span></nav>
   <div class="tool-head">
@@ -469,7 +469,8 @@ write('404.html', head({ title: `Page not found | ${config.name}`, desc: 'Page n
 </main>
 ` + footer());
 
-const urls = pages.filter(p => p !== '404.html');
+// Hidden (noindex) tool pages stay out of the sitemap.
+const urls = pages.filter(p => p !== '404.html' && !NOINDEX.has(p.replace(/.html$/, '')));
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(p => `  <url><loc>${esc(abs(p))}</loc><lastmod>${lastmod[p] || today}</lastmod></url>`).join('\n')}

@@ -1,6 +1,6 @@
 # WebToolNest
 
-> 170+ free online tools that run entirely in the browser: PDF, image, video and audio converters, calculators, student, developer and everyday utilities. No sign-up, no watermarks, no limits, and files are processed on the visitor's own device instead of being uploaded.
+> 180+ free online tools that run entirely in the browser: PDF, image, video and audio converters, calculators, student, developer and everyday utilities. No sign-up, no watermarks, no limits, and files are processed on the visitor's own device instead of being uploaded.
 
 - Website: https://www.webtoolnest.com/
 - Contact: contact@webtoolnest.com
@@ -126,6 +126,21 @@ BMI, calorie, BMR, body fat, ideal weight, pregnancy, ovulation and sleep calcul
 - [Ovulation Calculator](https://www.webtoolnest.com/ovulation-calculator): Predict your fertile window and ovulation dates for the next six cycles.
 - [Water Intake Calculator](https://www.webtoolnest.com/water-intake-calculator): Find out how much water you should drink every day based on your weight, activity and climate.
 - [Sleep Calculator](https://www.webtoolnest.com/sleep-calculator): Find the best time to go to bed or wake up based on 90-minute sleep cycles.
+
+## Pet Calculators
+
+Dog and cat calculators: how much to feed, age in human years, pregnancy due dates, chocolate toxicity, puppy adult weight, ideal weight and water intake.
+
+- [Dog Food Calculator](https://www.webtoolnest.com/dog-food-calculator): Work out how much to feed your dog each day — calories, cups or grams per meal — from weight, age and activity, using the vet RER formula.
+- [Cat Food Calculator](https://www.webtoolnest.com/cat-food-calculator): Find how much wet and dry food your cat needs each day, in cans and cups, from its weight and life stage.
+- [Dog Age Calculator](https://www.webtoolnest.com/dog-age-calculator): Convert your dog’s age to human years by size — small, medium, large or giant — with a full dog years chart and the new DNA-based formula.
+- [Cat Age Calculator](https://www.webtoolnest.com/cat-age-calculator): Convert your cat’s age to human years with the vet-approved chart, from kitten to super senior.
+- [Dog Pregnancy Calculator](https://www.webtoolnest.com/dog-pregnancy-calculator): Find your dog’s due date from the mating or ovulation date, with a week-by-week whelping timeline.
+- [Cat Pregnancy Calculator](https://www.webtoolnest.com/cat-pregnancy-calculator): Find your cat’s due date from the mating date, with the normal range and a pregnancy timeline.
+- [Dog Chocolate Toxicity Calculator](https://www.webtoolnest.com/dog-chocolate-toxicity-calculator): My dog ate chocolate — is it dangerous? Estimate the toxic dose from your dog’s weight, the type of chocolate and the amount eaten.
+- [Puppy Weight Calculator](https://www.webtoolnest.com/puppy-weight-calculator): Estimate how big your puppy will get: predicted adult weight from age, current weight and breed size, with a growth chart.
+- [Dog Ideal Weight Calculator](https://www.webtoolnest.com/dog-ideal-weight-calculator): Find your dog’s ideal weight from its body condition score, plus a safe weight-loss plan with daily calories.
+- [Dog Water Intake Calculator](https://www.webtoolnest.com/dog-water-intake-calculator): How much water should your dog drink a day? Get a daily range and check whether your dog is drinking too much.
 
 ## Math & Converters
 

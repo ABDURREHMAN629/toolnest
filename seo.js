@@ -191,6 +191,17 @@ const TITLES = {
   'instagram-not-following-back': 'Who Doesn’t Follow Me Back on Instagram? (No Login)',
   'rising-sign-calculator': 'Rising Sign Calculator – What Is My Ascendant?',
   'moon-sign-calculator': 'Moon Sign Calculator – What Is My Moon Sign?',
+  // Pets
+  'dog-food-calculator': "Dog Food Calculator – How Much Should I Feed My Dog?",
+  'cat-food-calculator': "Cat Food Calculator – How Much Wet & Dry Food a Day",
+  'dog-age-calculator': "Dog Age Calculator – Dog Years to Human Years by Size",
+  'cat-age-calculator': "Cat Age Calculator – Cat Years to Human Years Chart",
+  'dog-pregnancy-calculator': "Dog Pregnancy Calculator – Due Date & Whelping Timeline",
+  'cat-pregnancy-calculator': "Cat Pregnancy Calculator – Due Date & Gestation Timeline",
+  'dog-chocolate-toxicity-calculator': "Dog Ate Chocolate? Chocolate Toxicity Calculator",
+  'puppy-weight-calculator': "Puppy Weight Calculator – How Big Will My Puppy Get?",
+  'dog-ideal-weight-calculator': "Dog Ideal Weight Calculator – Is My Dog Overweight?",
+  'dog-water-intake-calculator': "How Much Water Should a Dog Drink? Calculator",
 };
 
 const FAQ = {
@@ -308,6 +319,56 @@ const FAQ = {
     ["Can I undo deleting a page?", "Yes. Deleted pages are only marked until you save. Click ↺ on the page to bring it back."],
     ["Does rearranging pages reduce quality?", "No. Pages are copied into the new PDF as they are, so text, images and links stay the same."],
     ["How do I move a page on a phone?", "Use the ← and → buttons under each thumbnail to move a page one place at a time. Dragging works best with a mouse."],
+  ],
+  'dog-food-calculator': [
+    ["How many cups of food should a dog eat a day?","It depends on the dog’s weight, activity and the calories in the food. As a rough guide with a 380 kcal/cup food, a 10 lb neutered adult needs about 0.9 cups a day, a 30 lb dog about 2 cups, a 50 lb dog about 3 cups and a 70 lb dog about 4 cups. Enter your own dog’s details for a closer figure."],
+    ["Should I feed my dog once or twice a day?","Most vets recommend two meals a day for adult dogs, and three or four for puppies under 6 months. Splitting the food keeps dogs less hungry and lowers the risk of bloat in large, deep-chested breeds."],
+    ["Should I use my dog’s current weight or ideal weight?","If your dog is at a healthy weight, use the current weight. If it is overweight, use its ideal weight and choose “needs to lose weight” — otherwise you would be feeding it to stay heavy."],
+  ],
+  'cat-food-calculator': [
+    ["How much wet food should a cat eat a day?","A typical 10 lb (4.5 kg) adult indoor cat needs about 220–260 kcal a day. On wet food only that is about two and a half to three 3 oz cans, or one and a half 5.5 oz cans, depending on the brand’s calories."],
+    ["How much dry food should I feed my cat?","Usually less than people expect: a 10 lb adult cat on dry food only needs about half to two-thirds of a cup a day, split into several meals. Check the kcal per cup on the bag and enter it for an exact amount."],
+    ["Is it OK to mix wet and dry cat food?","Yes. Many vets recommend a mix — wet food adds water and keeps cats full, dry food is convenient. Just make sure the total calories stay the same, which the calculator does for you."],
+  ],
+  'dog-age-calculator': [
+    ["How old is a 1-year-old dog in human years?","About 15 human years. Dogs reach adulthood in their first year, so the first year counts much more than 7 years."],
+    ["Is 1 dog year really 7 human years?","No. That rule is too low for young dogs and too high for older small dogs. A 2-year-old dog is about 24 in human years, and after that each year adds about 4–7 years depending on size."],
+    ["How old is a 10-year-old dog in human years?","About 56 for a small dog, 64 for a medium dog, 72 for a large dog and 80 for a giant breed."],
+  ],
+  'cat-age-calculator': [
+    ["How old is a 1-year-old cat in human years?","About 15 human years. A 2-year-old cat is about 24, and each year after that adds about 4 human years."],
+    ["How old is a 15-year-old cat in human years?","About 76 human years — a senior cat that should see a vet every 6 months."],
+    ["At what age is a cat considered a senior?","Vets usually treat cats as seniors from about 10–11 years old, which is roughly 56–60 in human years."],
+  ],
+  'dog-pregnancy-calculator': [
+    ["How long is a dog pregnant?","About 63 days, or 9 weeks. Counted from the mating date it can be anywhere from 58 to 68 days; counted from ovulation it is very close to 63 days."],
+    ["How can I tell if my dog is pregnant?","Early on there are few signs. A vet can confirm pregnancy by ultrasound from about day 25, by feeling the belly around days 28–35, or with a relaxin blood test from about day 28."],
+    ["How do I know when my dog is about to give birth?","Her rectal temperature drops below 99 °F (37.2 °C) about 12–24 hours before labour. She may also stop eating, pant, shiver, dig and nest."],
+  ],
+  'cat-pregnancy-calculator': [
+    ["How long is a cat pregnant?","About 63–67 days, or roughly 9 weeks. Anything from 61 to 72 days can be normal."],
+    ["How soon can you tell a cat is pregnant?","The nipples usually turn pink and swell around days 15–18. A vet can confirm the pregnancy by ultrasound from about day 20."],
+    ["How many kittens do cats usually have?","Most litters have 4–6 kittens. First-time and young mothers often have smaller litters. An X-ray after about day 45 can count them."],
+  ],
+  'dog-chocolate-toxicity-calculator': [
+    ["How much chocolate can kill a dog?","Severe, life-threatening poisoning starts at about 60 mg of theobromine per kg. For a 20 lb dog that is roughly 2 oz of 70% dark chocolate or just over 1 oz of baking chocolate — but much smaller amounts can make a dog ill, so call a vet whatever the amount."],
+    ["My dog ate chocolate but seems fine. Should I wait?","No. Signs often take 6–12 hours to appear, and treatment such as making the dog vomit only works in the first hours. Call your vet or a pet poison helpline as soon as you know."],
+    ["Is white chocolate safe for dogs?","It contains almost no theobromine, so poisoning is very unlikely. But the fat and sugar can still cause vomiting, diarrhoea or pancreatitis, so it is not a safe treat."],
+  ],
+  'puppy-weight-calculator': [
+    ["How accurate is a puppy weight calculator?","Usually within 10–15% for purebred puppies. Mixed breeds and puppies from unusually large or small parents can end up outside the range."],
+    ["At what age is a puppy half its adult weight?","Small breeds reach half their adult weight at about 3 months, medium breeds at about 4 months, large breeds at about 4–5 months and giant breeds at about 5 months."],
+    ["Do big paws mean a big dog?","Not reliably. Paw size gives a hint in some breeds but many puppies grow into their feet. The parents’ size and the growth curve are better guides."],
+  ],
+  'dog-ideal-weight-calculator': [
+    ["How do I know if my dog is overweight?","You should be able to feel the ribs easily under a thin layer of fat and see a waist from above. If you have to press to find the ribs or there is no waist, your dog is probably overweight."],
+    ["How fast should a dog lose weight?","About 1–2% of body weight per week. For a 60 lb dog that is 0.6–1.2 lb a week, so losing 10 lb takes roughly 2–4 months."],
+    ["How many calories should my dog eat to lose weight?","A common starting point is the resting energy requirement at the ideal weight: 70 × (ideal weight in kg)^0.75. The calculator works this out for you."],
+  ],
+  'dog-water-intake-calculator': [
+    ["How much water should a dog drink a day?","About 1 fluid ounce per pound of body weight (50–60 ml per kg) for a dog on dry food. A 50 lb dog drinks about 50 fl oz, a little over 6 cups."],
+    ["How much water is too much for a dog?","More than about 100 ml per kg a day — roughly 1.5 fl oz per pound — is considered excessive and is worth a vet check."],
+    ["Why is my dog drinking so much water?","Heat, exercise and salty food are common harmless reasons. If it continues, it can be a sign of diabetes, kidney disease, Cushing’s disease or infection, so see your vet."],
   ],
 };
 

@@ -120,7 +120,7 @@
   const CAT_WORDS = {
     pdf: ['pdf'], image: ['image', 'photo', 'picture', 'pic'], media: ['video', 'videos', 'audio', 'media', 'music'],
     student: ['student', 'students', 'career', 'study', 'college', 'university', 'school', 'academic'], finance: ['finance', 'financial', 'money', 'business'],
-    health: ['health', 'fitness', 'medical'], math: ['math', 'maths', 'mathematics'], time: ['date', 'time', 'dates'], text: ['text', 'writing', 'writer'],
+    health: ['health', 'fitness', 'medical'], pet: ['pet', 'pets', 'dog', 'dogs', 'cat', 'cats', 'puppy', 'kitten'], math: ['math', 'maths', 'mathematics'], time: ['date', 'time', 'dates'], text: ['text', 'writing', 'writer'],
     dev: ['developer', 'developers', 'dev', 'coding', 'programming', 'programmer', 'code'], web: ['web', 'device', 'seo', 'network'], utility: ['utility', 'utilities', 'everyday', 'misc'],
   };
   const CAT_FILLER = new Set(['tool', 'tools', 'calculator', 'calculators', 'converter', 'converters', 'generator', 'generators', 'stuff', 'category', 'section']);

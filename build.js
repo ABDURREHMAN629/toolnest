@@ -81,7 +81,7 @@ function header() {
       </div>
       <a class="nav-link hide-sm" href="${BASE}pdf-tools">PDF</a>
       <a class="nav-link hide-sm" href="${BASE}image-tools">Image</a>
-      <a class="nav-link hide-sm" href="${BASE}video-audio-tools">Video</a>
+      <a class="nav-link hide-sm" href="${BASE}pet-calculators">Pets</a>
       <a class="nav-link hide-sm" href="${BASE}student-tools">Student</a>${POSTS.length ? `
       <a class="nav-link hide-sm" href="${BASE}blog">Blog</a>` : ''}
     </nav>
@@ -138,8 +138,8 @@ function faqs(t) {
   const list = [...(FAQ[t.slug] || [])];
   if (['pdf', 'image', 'media'].includes(c.id)) {
     list.push([`Is there a file size limit?`, `There is no fixed limit, but very large files depend on your device's memory and speed. Files up to a few hundred MB usually work well on a modern computer.`]);
-  } else if (['finance', 'health', 'math', 'student'].includes(c.id)) {
-    list.push([`How accurate is the ${n}?`, `${n} uses standard, widely accepted formulas and calculates instantly as you type. Results are for general information — for important ${c.id === 'health' ? 'medical' : c.id === 'finance' ? 'financial' : 'academic'} decisions, please confirm with a qualified professional or your institution.`]);
+  } else if (['finance', 'health', 'pet', 'math', 'student'].includes(c.id)) {
+    list.push([`How accurate is the ${n}?`, `${n} uses standard, widely accepted formulas and calculates instantly as you type. Results are for general information — for important ${c.id === 'health' ? 'medical' : c.id === 'pet' ? 'veterinary' : c.id === 'finance' ? 'financial' : 'academic'} decisions, please confirm with a qualified professional or your institution.`]);
   }
   return list;
 }
@@ -165,7 +165,7 @@ for (const [target, [anchor, sources]] of Object.entries(BOOST)) for (const s of
 
 // Calculators other sites may embed in an iframe (/embed/<slug>). The visible credit link under the
 // iframe in the copied code is what earns the backlink. Embed pages are noindex and kept out of the sitemap.
-const EMBED_CATS = ['student', 'finance', 'health', 'math', 'time', 'text'];
+const EMBED_CATS = ['student', 'finance', 'health', 'pet', 'math', 'time', 'text'];
 const NO_EMBED = ['resume-builder', 'ats-resume-checker', 'text-to-handwriting', 'online-notepad'];
 const embeddable = t => !t.of && EMBED_CATS.includes(t.cat) && !NO_EMBED.includes(t.slug);
 const embedCode = t => `<iframe src="${SITE}/embed/${t.slug}" title="${esc(t.name)}" width="100%" height="620" style="border:1px solid #e5e7eb;border-radius:12px;max-width:760px" loading="lazy"></iframe>

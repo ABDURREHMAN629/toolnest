@@ -3628,4 +3628,237 @@ Sitemap: https://example.com/wp-sitemap.xml</pre>
         <li>Inventory — count by 6s or 12s with the step setting.</li>
       </ul>
       <p>A metal hand clicker or finger-ring counter works without a screen; this page is a free alternative on your phone, with multiple counters and a saved total.</p>`,
+
+  'dog-food-calculator': `
+      <h2>How much should I feed my dog?</h2>
+      <p>Enter your dog's weight, pick its life stage and activity level, then type the calories from the food bag. You get the daily calories, the amount of food in cups (or grams) per day and per meal, and a limit for treats.</p>
+      <h2>The formula vets use</h2>
+      <p>The calculator starts from the <strong>resting energy requirement (RER)</strong>: 70 × body weight in kg raised to the power 0.75. That is the energy a dog uses lying still. It then multiplies by a factor for the dog's life stage:</p>
+      <ul>
+        <li><strong>Neutered adult</strong>: RER × 1.6 &nbsp;·&nbsp; <strong>intact adult</strong>: × 1.8</li>
+        <li><strong>Inactive or weight-prone adult</strong>: × 1.2–1.4 &nbsp;·&nbsp; <strong>weight loss</strong>: × 1.0 at the ideal weight</li>
+        <li><strong>Active dog</strong>: × 2 &nbsp;·&nbsp; <strong>working dog</strong>: × 2–5 depending on the work</li>
+        <li><strong>Puppy under 4 months</strong>: × 3 &nbsp;·&nbsp; <strong>puppy 4 months to adult</strong>: × 2</li>
+      </ul>
+      <p>Example: a 30 lb (13.6 kg) neutered adult has an RER of 70 × 13.6<sup>0.75</sup> ≈ 496 kcal, so it needs about 496 × 1.6 = <strong>794 kcal a day</strong>. With a food of 380 kcal per cup that is just over <strong>2 cups a day</strong>, or about 1 cup per meal.</p>
+      <h2>Where to find the calories on the bag</h2>
+      <p>In the US and Canada the label shows a line called <em>Calorie content (calculated)</em> with two numbers: kcal/kg and kcal/cup. In the UK and Europe you usually get kcal per 100 g — multiply by 10 to get kcal/kg and choose that option. Most dry dog foods have 330–450 kcal per cup; wet food is listed per can.</p>
+      <h2>Why the bag's feeding chart often gives more</h2>
+      <p>Feeding guides on the packet are written for young, active, intact dogs, and they round up. Most pet dogs are neutered and walk less, so they can gain weight on the label amount. Over half of dogs in the US and UK are overweight, and extra weight shortens their lives by up to two years.</p>
+      <h2>Check and adjust</h2>
+      <ul>
+        <li>Weigh your dog every 2–4 weeks. If the weight goes up, cut the food by about 10%; if it drops, add 10%.</li>
+        <li>You should feel the ribs easily under a thin layer of fat and see a waist from above.</li>
+        <li>Count treats, chews and table scraps — keep them under 10% of the daily calories.</li>
+        <li>Use a measuring cup or a kitchen scale. A heaped "cup" can be 20% more than a level one.</li>
+      </ul>
+      <p class="small muted">For general information only. Ask your vet about puppies, pregnant or nursing dogs, and dogs with kidney, liver or other medical conditions.</p>`,
+
+  'cat-food-calculator': `
+      <h2>How much should I feed my cat?</h2>
+      <p>Enter your cat's weight and life stage, choose how much of its diet is wet food, and type the calories of the cans and the dry food. The calculator shows the daily calories, how many cans and cups that is, and a treat limit.</p>
+      <h2>How it is calculated</h2>
+      <p>Like the dog version, it uses the <strong>resting energy requirement</strong> (RER = 70 × weight in kg<sup>0.75</sup>) multiplied by a factor:</p>
+      <ul>
+        <li><strong>Neutered adult</strong>: × 1.2 &nbsp;·&nbsp; <strong>intact adult</strong>: × 1.4</li>
+        <li><strong>Indoor, inactive or weight-prone</strong>: × 1.0 &nbsp;·&nbsp; <strong>weight loss</strong>: × 0.8 at the ideal weight</li>
+        <li><strong>Kitten</strong>: × 2.5 &nbsp;·&nbsp; <strong>senior</strong>: × 1.1 (some older cats lose weight and need more)</li>
+      </ul>
+      <p>Example: a 10 lb (4.5 kg) neutered indoor cat has an RER of about 217 kcal, so it needs around <strong>220–260 kcal a day</strong>. That is roughly one 3 oz can plus a third of a cup of dry food.</p>
+      <h2>Wet, dry or both?</h2>
+      <p>Wet food is about 75–80% water, so it helps cats that drink little — useful for cats with urinary or kidney problems — and it is filling for fewer calories. Dry food is convenient and cheaper per calorie. Many vets suggest a mix. Whatever you choose, look for a "complete and balanced" label (AAFCO in the US, FEDIAF in Europe).</p>
+      <h2>Typical calories</h2>
+      <ul>
+        <li>3 oz (85 g) can or pouch: 70–100 kcal</li>
+        <li>5.5 oz (156 g) can: 150–200 kcal</li>
+        <li>1 cup of dry food: 350–500 kcal — so even a quarter cup is a lot for a cat</li>
+      </ul>
+      <h2>Feeding tips</h2>
+      <ul>
+        <li>Split food into 2–4 small meals; puzzle feeders slow fast eaters and keep indoor cats busy.</li>
+        <li>Weigh your cat monthly. A 1 lb gain on a 10 lb cat is like 15 lb on a person.</li>
+        <li>Never put a cat on a crash diet. A cat that stops eating for 2–3 days can develop fatty liver disease, which is life-threatening.</li>
+      </ul>
+      <p class="small muted">For general information only. Kittens, pregnant or nursing cats and cats with medical conditions should be fed as your vet advises.</p>`,
+
+  'dog-age-calculator': `
+      <h2>Dog years to human years</h2>
+      <p>Enter your dog's age and choose its adult size. The calculator shows its age in human years, its life stage, a chart for every size, and the newer DNA-based estimate for comparison.</p>
+      <h2>Why "1 year = 7 years" is wrong</h2>
+      <p>Dogs grow up much faster than the 7× rule suggests: a 1-year-old dog can have puppies and is fully grown, so it is closer to a 15-year-old person. After the second year the pace slows. Size matters too — big dogs age faster and have shorter lives, so a 10-year-old Great Dane is far older in human terms than a 10-year-old Chihuahua.</p>
+      <h2>How this calculator works</h2>
+      <ul>
+        <li><strong>First year</strong> = 15 human years.</li>
+        <li><strong>Second year</strong> = 9 more (24 at age 2).</li>
+        <li><strong>Each year after</strong>: about 4 years for small dogs, 5 for medium, 6 for large and 7 for giant breeds.</li>
+      </ul>
+      <p>This is the rule of thumb used by the American Veterinary Medical Association and in most vet charts. Example: a 7-year-old medium dog is about 24 + 5 × 5 = <strong>49 human years</strong>, while a large dog of the same age is about 54.</p>
+      <h2>The DNA formula</h2>
+      <p>In 2019 researchers at UC San Diego compared DNA changes in Labradors and people and proposed <strong>human age = 16 × ln(dog age) + 31</strong>. It shows how quickly dogs mature early on — a 2-year-old dog comes out at about 42. It was based on one breed, so it is shown as a second opinion rather than the main answer.</p>
+      <h2>When is a dog a senior?</h2>
+      <ul>
+        <li>Small dogs: around 10–12 years</li>
+        <li>Medium dogs: around 8–10 years</li>
+        <li>Large dogs: around 7–8 years</li>
+        <li>Giant breeds: from about 5–6 years</li>
+      </ul>
+      <p>Senior dogs benefit from vet checks every 6 months, blood tests, softer exercise and a diet suited to their age.</p>`,
+
+  'cat-age-calculator': `
+      <h2>Cat years to human years</h2>
+      <p>Enter your cat's age in years and months to see its age in human years, its life stage, and a full chart from a 1-month-old kitten to a 25-year-old cat.</p>
+      <h2>How cat years are counted</h2>
+      <ul>
+        <li><strong>1 year</strong> = 15 human years — a cat is grown and can have kittens before its first birthday.</li>
+        <li><strong>2 years</strong> = 24 human years.</li>
+        <li><strong>Each year after that</strong> = about 4 human years.</li>
+      </ul>
+      <p>So a 10-year-old cat is about 24 + 8 × 4 = <strong>56 human years</strong>, and a 15-year-old cat about 76. Unlike dogs, cats vary little in size, so one chart fits almost all breeds. This is the scale used by the American Animal Hospital Association (AAHA) and the American Association of Feline Practitioners (AAFP).</p>
+      <h2>Cat life stages</h2>
+      <ul>
+        <li><strong>Kitten</strong>: birth to 1 year — fast growth, vaccines, neutering.</li>
+        <li><strong>Young adult</strong>: 1–6 years — yearly check-ups, keep weight in check.</li>
+        <li><strong>Mature adult</strong>: 7–10 years — the age when weight gain and dental disease often appear.</li>
+        <li><strong>Senior</strong>: over 10 years — vet visits every 6 months, blood and blood pressure checks for kidney and thyroid disease.</li>
+      </ul>
+      <h2>How long do cats live?</h2>
+      <p>Indoor cats commonly live 13–17 years and many reach 20. Outdoor cats tend to live shorter lives because of traffic, fights and disease. The oldest cat on record, Creme Puff, lived to 38.</p>
+      <h2>Signs of ageing to watch for</h2>
+      <p>Drinking or peeing more, weight loss with a good appetite, less jumping, changes in grooming and night-time yowling are all worth a vet visit — many causes are treatable when caught early.</p>`,
+
+  'dog-pregnancy-calculator': `
+      <h2>Find your dog's due date</h2>
+      <p>Choose whether you know the mating date or the ovulation date (from a progesterone blood test), pick the date, and the calculator gives the estimated whelping date, the normal range, how far along your dog is, and a timeline of what happens when.</p>
+      <h2>How long are dogs pregnant?</h2>
+      <p>About <strong>63 days</strong> (9 weeks). Counted from <strong>ovulation</strong> the date is very reliable — most dogs whelp 62–64 days later. Counted from <strong>mating</strong> the range is wider, <strong>58–68 days</strong>, because sperm can live in the female for up to a week and eggs need a couple of days to mature after ovulation. If there were several matings, use the first one.</p>
+      <h2>Pregnancy week by week</h2>
+      <ul>
+        <li><strong>Weeks 1–3</strong>: few outward signs. Embryos implant around day 18.</li>
+        <li><strong>Week 4</strong>: an ultrasound from about day 25 can confirm the pregnancy; a vet may feel the puppies on days 28–35.</li>
+        <li><strong>Weeks 5–6</strong>: belly and nipples grow, appetite increases. Start raising food by about 10% a week from week 6.</li>
+        <li><strong>Week 7</strong>: puppies can be felt moving. An X-ray after day 45 (best after day 55) counts the puppies, so you know when whelping is finished.</li>
+        <li><strong>Weeks 8–9</strong>: set up the whelping box, start taking her temperature twice a day.</li>
+      </ul>
+      <h2>Signs labour is close</h2>
+      <p>Rectal temperature drops below 99 °F (37.2 °C) — normally 101–102.5 °F — usually 12–24 hours before labour. Restlessness, nesting, panting, shivering and refusing food are common in the last day.</p>
+      <h2>When to call the vet</h2>
+      <ul>
+        <li>Strong straining for 30–60 minutes without a puppy.</li>
+        <li>More than 2–4 hours between puppies when you know more are inside.</li>
+        <li>Green or black discharge before the first puppy, or heavy bleeding.</li>
+        <li>No signs of labour by day 68 after mating (or day 65 after ovulation).</li>
+      </ul>
+      <p class="small muted">For general information only — your vet can confirm the pregnancy and plan a safe whelping.</p>`,
+
+  'cat-pregnancy-calculator': `
+      <h2>Find your cat's due date</h2>
+      <p>Enter the date your cat mated and the calculator gives the estimated birth date, the normal range, how many days pregnant she is and a timeline of the pregnancy.</p>
+      <h2>How long are cats pregnant?</h2>
+      <p>The average is <strong>63–67 days</strong> (about 9 weeks), and anything from <strong>61 to 72 days</strong> can be normal. Cats ovulate only after mating, so the mating date is a good starting point; if your cat mated over several days, use the first day and expect kittens towards the later end.</p>
+      <h2>Is my cat pregnant?</h2>
+      <ul>
+        <li><strong>Pinking up</strong> — around days 15–18 the nipples turn pink and become larger. This is often the first sign.</li>
+        <li><strong>Ultrasound</strong> from about day 20 can confirm the pregnancy and show heartbeats a few days later.</li>
+        <li><strong>Palpation</strong>: a vet can often feel the kittens between days 17 and 25. Don't press on her belly yourself.</li>
+        <li><strong>Weight gain and a rounder belly</strong> from about week 5; appetite increases.</li>
+        <li><strong>X-ray</strong> after about day 45 shows the kittens' skeletons, so the vet can count them.</li>
+      </ul>
+      <h2>Caring for a pregnant cat</h2>
+      <p>Switch gradually to kitten food from the second half of the pregnancy — it has the extra calories and nutrients she needs — and let her eat little and often. In the last 2 weeks offer a quiet, warm nesting box lined with towels in a calm room.</p>
+      <h2>Signs of labour and when to get help</h2>
+      <p>In the last day she may become restless, stop eating, groom her belly and go to the nest. Kittens usually arrive 10–60 minutes apart. Call a vet if she strains hard for 20–30 minutes with no kitten, more than 2 hours pass between kittens when more are expected, there is green or bloody discharge before the first kitten, or she is past day 72.</p>
+      <p class="small muted">For general information only. If you are not planning a litter, ask your vet about spaying after this pregnancy.</p>`,
+
+  'dog-chocolate-toxicity-calculator': `
+      <h2>My dog ate chocolate — what now?</h2>
+      <p>Enter your dog's weight, the type of chocolate and how much was eaten. The calculator estimates the toxic dose in milligrams per kilogram of body weight and tells you the likely risk. <strong>If in doubt, call your vet straight away</strong> — treatment works best in the first few hours, before signs appear.</p>
+      <h2>Why chocolate is poisonous to dogs</h2>
+      <p>Chocolate contains <strong>theobromine</strong> and <strong>caffeine</strong>. People clear them quickly, but dogs take many hours, so the chemicals build up and overstimulate the heart and nervous system. The darker and more bitter the chocolate, the more theobromine it contains.</p>
+      <h2>Toxic doses</h2>
+      <ul>
+        <li><strong>Around 20 mg/kg</strong>: mild signs — vomiting, diarrhoea, thirst, restlessness.</li>
+        <li><strong>40–50 mg/kg</strong>: heart effects — racing or irregular heartbeat, high blood pressure.</li>
+        <li><strong>Over 60 mg/kg</strong>: tremors and seizures; can be fatal.</li>
+      </ul>
+      <h2>How much theobromine is in chocolate?</h2>
+      <p>The calculator uses typical upper values (theobromine plus caffeine) so it errs on the side of caution:</p>
+      <ul>
+        <li>White chocolate: almost none — but the fat and sugar can still cause an upset stomach or pancreatitis.</li>
+        <li>Milk chocolate: about 2.4 mg per gram (70 mg per ounce).</li>
+        <li>Semi-sweet and ordinary dark chocolate: about 5.6 mg per gram.</li>
+        <li>Dark chocolate 60–85%: about 9 mg per gram.</li>
+        <li>Unsweetened baking chocolate: about 16 mg per gram.</li>
+        <li>Cocoa powder: up to 26 mg per gram — the most dangerous.</li>
+      </ul>
+      <p>Example: a 25 lb (11 kg) dog that eats a 1.5 oz (43 g) milk chocolate bar gets about 9 mg/kg — usually only an upset stomach. The same dog eating the same weight of 70% dark chocolate gets about 34 mg/kg, which needs a vet.</p>
+      <h2>Signs and timing</h2>
+      <p>Signs usually start <strong>6–12 hours</strong> after eating and can last up to 72 hours: vomiting, diarrhoea, drinking and peeing a lot, panting, hyperactivity, a fast heartbeat, tremors and seizures.</p>
+      <h2>What the vet may do</h2>
+      <p>If the chocolate was eaten in the last couple of hours, the vet may make your dog vomit and give activated charcoal to stop more being absorbed, then fluids and heart monitoring if needed. Do not try to make your dog sick at home unless a vet tells you to — salt and hydrogen peroxide can cause harm of their own.</p>
+      <p class="small muted">This calculator gives an estimate only and is not a substitute for veterinary advice. Watch out for other dangers in sweets: xylitol (in sugar-free products), raisins and macadamia nuts are also toxic to dogs.</p>`,
+
+  'puppy-weight-calculator': `
+      <h2>How big will my puppy get?</h2>
+      <p>Enter your puppy's age in weeks, its current weight and its breed size. The calculator estimates its adult weight, a likely range, how much it has grown so far and the weight to expect at each age until it is fully grown.</p>
+      <h2>How the estimate works</h2>
+      <p>Puppies of the same size group follow similar growth curves. Small breeds grow fastest and are at about 80% of their adult weight by 6 months; giant breeds are only around 60% at 6 months and keep growing until 18–24 months. The calculator finds where your puppy is on the curve for its size and scales the current weight up.</p>
+      <p>Example: a 12-week-old medium puppy weighing 12 lb is at about 34% of its adult weight, so it should grow to about <strong>35 lb</strong>.</p>
+      <h2>When do dogs stop growing?</h2>
+      <ul>
+        <li><strong>Toy and small breeds</strong>: 9–12 months</li>
+        <li><strong>Medium breeds</strong>: 12–14 months</li>
+        <li><strong>Large breeds</strong>: 12–15 months</li>
+        <li><strong>Giant breeds</strong>: 18–24 months — and they keep filling out after that</li>
+      </ul>
+      <h2>Other ways to guess adult size</h2>
+      <ul>
+        <li><strong>The parents</strong>: the best guide for a purebred puppy. Males usually end up near the father's size, females near the mother's.</li>
+        <li><strong>A DNA test</strong> can predict size in mixed breeds by identifying the breeds involved.</li>
+        <li><strong>Paw size</strong>: popular but unreliable — some puppies just have big feet.</li>
+        <li><strong>Simple rules</strong> such as "double the weight at 4 months" are rough versions of the same growth curves used here.</li>
+      </ul>
+      <h2>Healthy growth</h2>
+      <p>Large and giant breed puppies should grow slowly and steadily on a food made for large-breed puppies; growing too fast increases the risk of hip and elbow problems. Keep puppies lean — you should be able to feel the ribs easily — and ask your vet if growth suddenly stalls.</p>`,
+
+  'dog-ideal-weight-calculator': `
+      <h2>Is my dog overweight?</h2>
+      <p>Enter your dog's current weight and choose its body condition score. The calculator estimates its ideal weight, how much it needs to lose or gain, a safe time frame, and the daily calories for weight loss.</p>
+      <h2>How to score your dog's body condition</h2>
+      <p>Vets use a 9-point body condition score (BCS). Run your hands along your dog's sides and look from above and from the side:</p>
+      <ul>
+        <li><strong>4–5, ideal</strong>: ribs easy to feel under a thin layer of fat, a visible waist behind the ribs, belly tucked up from the side.</li>
+        <li><strong>6–7, overweight</strong>: ribs harder to feel, the waist is faint or gone.</li>
+        <li><strong>8–9, obese</strong>: ribs can't be felt, the belly sags, fat on the back and base of the tail.</li>
+        <li><strong>1–3, too thin</strong>: ribs, spine and hip bones easy to see.</li>
+      </ul>
+      <h2>How the ideal weight is calculated</h2>
+      <p>Each point above 5 means about <strong>10% extra body weight</strong>. So a dog weighing 60 lb with a score of 7 is about 20% overweight and its ideal weight is 60 ÷ 1.2 = <strong>50 lb</strong>. This method is widely used by vets when a dog's healthy weight isn't on record.</p>
+      <h2>A safe weight-loss plan</h2>
+      <ul>
+        <li>Aim to lose <strong>1–2% of body weight a week</strong>. Faster loss burns muscle and is hard to keep up.</li>
+        <li>Feed the calories for the <em>ideal</em> weight, not the current one (the resting energy requirement at the ideal weight).</li>
+        <li>Measure every meal and count treats — or take them out of the daily food.</li>
+        <li>Add a little more walking, and weigh your dog every 2 weeks. If the loss stops, cut about 10% more.</li>
+      </ul>
+      <h2>Why it matters</h2>
+      <p>A large study of Labradors found that dogs kept lean lived about <strong>two years longer</strong> than their overweight littermates and developed arthritis later. Extra weight also raises the risk of diabetes, breathing problems and ligament injuries.</p>
+      <p class="small muted">For general information only. See your vet before a diet, especially if your dog is very overweight, very thin, or losing weight without trying.</p>`,
+
+  'dog-water-intake-calculator': `
+      <h2>How much water should my dog drink?</h2>
+      <p>Enter your dog's weight, the type of food it eats, and whether it is very active or the weather is hot. The calculator gives a daily range of water from the bowl. Add how much your dog actually drank to check whether it is normal.</p>
+      <h2>The rule of thumb</h2>
+      <p>A healthy dog on dry food drinks about <strong>1 fluid ounce per pound</strong> of body weight a day — <strong>50–60 ml per kg</strong>. A 40 lb dog drinks roughly 40 fl oz, about 5 cups. The calculator then adjusts for:</p>
+      <ul>
+        <li><strong>Food</strong>: wet and raw food are 70–80% water, so dogs on them drink less from the bowl.</li>
+        <li><strong>Exercise and heat</strong>: panting loses water — allow 20–25% more on active or hot days.</li>
+        <li><strong>Life stage</strong>: puppies and nursing mothers drink more.</li>
+      </ul>
+      <h2>How to measure what your dog drinks</h2>
+      <p>Fill the bowl with a measured amount in the morning, top it up with measured amounts during the day, and measure what is left 24 hours later. Use the same bowl and keep other dogs away from it during the test.</p>
+      <h2>Drinking too much</h2>
+      <p>More than about <strong>100 ml per kg a day</strong> (about 1.5 fl oz per lb) is called polydipsia. Common causes include diabetes, kidney disease, Cushing's disease, liver disease, a womb infection (pyometra) in unspayed females, and medicines such as steroids. If your dog is suddenly drinking and peeing much more, book a vet visit and bring a urine sample if you can.</p>
+      <h2>Drinking too little</h2>
+      <p>Signs of dehydration include dry or sticky gums, sunken eyes, tiredness and skin that stays tented when you gently pinch it over the shoulders. Encourage drinking with a fountain, extra bowls, ice cubes or water added to food. If your dog won't drink and seems unwell, especially with vomiting or diarrhoea, call your vet.</p>
+      <p class="small muted">For general information only — needs vary with health, food and climate.</p>`,
 };

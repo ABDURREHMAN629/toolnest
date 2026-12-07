@@ -154,6 +154,7 @@ function footer(scripts = '') {
       <div class="footer-brand">
         <a class="logo" href="${BASE}"><img class="logo-mark" src="${BASE}assets/img/favicon.svg?v=3" alt="" width="30" height="30">${esc(config.name)}</a>
         <p>${esc(config.tagline)}. ${COUNT}+ free tools that run right in your browser — no sign-up, no uploads, no limits.</p>
+        <a class="footer-badge" href="https://fazier.com" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=launched&amp;theme=neutral" alt="Launched on Fazier" width="103" height="44" loading="lazy"></a>
       </div>
       <div class="footer-links">${POSTS.length ? `<a href="${BASE}blog">Blog</a>` : ''}<a href="${BASE}about">About</a><a href="${BASE}contact">Contact</a><a href="${BASE}privacy-policy">Privacy Policy</a><a href="${BASE}terms">Terms of Use</a><a href="${BASE}sitemap.xml">Sitemap</a>${waLink ? `<a href="${waLink}" rel="noopener" target="_blank">💬 WhatsApp</a>` : ''}</div>
     </div>

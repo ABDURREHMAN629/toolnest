@@ -156,6 +156,7 @@ p { margin: 0 0 1em; }
 .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; margin-bottom: 26px; }
 .footer-brand { max-width: 460px; }
 .footer-brand p { color: var(--muted); font-size: .92rem; margin-top: 10px; }
+.footer-badge { display: inline-block; margin-top: 12px; line-height: 0; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: flex-start; }
 .footer-links a { color: var(--muted); font-size: .92rem; }
 .footer-cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 22px; }

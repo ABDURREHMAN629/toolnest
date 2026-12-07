@@ -1,6 +1,6 @@
 # WebToolNest
 
-> 180+ free online tools that run entirely in the browser: PDF, image, video and audio converters, calculators, student, developer and everyday utilities. No sign-up, no watermarks, no limits, and files are processed on the visitor's own device instead of being uploaded.
+> 190+ free online tools that run entirely in the browser: PDF, image, video and audio converters, calculators, student, developer and everyday utilities. No sign-up, no watermarks, no limits, and files are processed on the visitor's own device instead of being uploaded.
 
 - Website: https://www.webtoolnest.com/
 - Contact: contact@webtoolnest.com
@@ -140,7 +140,20 @@ Dog and cat calculators: how much to feed, age in human years, pregnancy due dat
 - [Dog Chocolate Toxicity Calculator](https://www.webtoolnest.com/dog-chocolate-toxicity-calculator): My dog ate chocolate — is it dangerous? Estimate the toxic dose from your dog’s weight, the type of chocolate and the amount eaten.
 - [Puppy Weight Calculator](https://www.webtoolnest.com/puppy-weight-calculator): Estimate how big your puppy will get: predicted adult weight from age, current weight and breed size, with a growth chart.
 - [Dog Ideal Weight Calculator](https://www.webtoolnest.com/dog-ideal-weight-calculator): Find your dog’s ideal weight from its body condition score, plus a safe weight-loss plan with daily calories.
+- [Cat Water Intake Calculator](https://www.webtoolnest.com/cat-water-intake-calculator): How much water should your cat drink a day? Get a bowl target that accounts for wet and dry food, and check for excessive thirst.
+- [Dog Heat Cycle Calculator](https://www.webtoolnest.com/dog-heat-cycle-calculator): Track your dog’s heat: today’s stage, the most fertile days and when the next heat is due, by breed size.
+- [Raw Dog Food Calculator](https://www.webtoolnest.com/raw-dog-food-calculator): How much raw food to feed your dog or puppy each day, with a prey model (80/10/5/5) or BARF breakdown of meat, bone and organ.
+- [Kitten Weight Calculator](https://www.webtoolnest.com/kitten-weight-calculator): Is my kitten a healthy weight? Compare it with typical weights by age and estimate how big it will get as an adult.
 - [Dog Water Intake Calculator](https://www.webtoolnest.com/dog-water-intake-calculator): How much water should your dog drink a day? Get a daily range and check whether your dog is drinking too much.
+
+## Home Repair Calculators
+
+Estimate home repair costs before you call a contractor: crawl space encapsulation, mold remediation and foundation repair, plus a vapor barrier materials calculator.
+
+- [Crawl Space Encapsulation Cost Calculator](https://www.webtoolnest.com/crawl-space-encapsulation-cost-calculator): Estimate what crawl space encapsulation costs for your home: vapor barrier, sealing, dehumidifier, insulation and drainage, with a line-by-line breakdown.
+- [Mold Remediation Cost Calculator](https://www.webtoolnest.com/mold-remediation-cost-calculator): Estimate mold removal costs by area, location and severity — bathroom, basement, attic, crawl space or inside walls — plus testing and repairs.
+- [Foundation Repair Cost Calculator](https://www.webtoolnest.com/foundation-repair-cost-calculator): Estimate foundation repair costs: crack sealing, piers, carbon fiber straps or wall anchors for bowing walls, and slab lifting.
+- [Vapor Barrier Calculator](https://www.webtoolnest.com/vapor-barrier-calculator): Work out how much vapor barrier, how many rolls and how much seam tape you need for a crawl space or under a concrete slab.
 
 ## Math & Converters
 

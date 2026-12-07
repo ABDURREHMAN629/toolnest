@@ -202,6 +202,14 @@ const TITLES = {
   'puppy-weight-calculator': "Puppy Weight Calculator – How Big Will My Puppy Get?",
   'dog-ideal-weight-calculator': "Dog Ideal Weight Calculator – Is My Dog Overweight?",
   'dog-water-intake-calculator': "How Much Water Should a Dog Drink? Calculator",
+  'cat-water-intake-calculator': "Cat Water Intake Calculator – How Much Should a Cat Drink?",
+  'dog-heat-cycle-calculator': "Dog Heat Cycle Calculator – Fertile Days & Next Heat",
+  'raw-dog-food-calculator': "Raw Dog Food Calculator – How Much Raw to Feed (PMR & BARF)",
+  'kitten-weight-calculator': "Kitten Weight Calculator – Weight by Age & Adult Size",
+  'crawl-space-encapsulation-cost-calculator': "Crawl Space Encapsulation Cost Calculator (2025 Prices)",
+  'mold-remediation-cost-calculator': "Mold Remediation Cost Calculator – Removal Cost by Area",
+  'foundation-repair-cost-calculator': "Foundation Repair Cost Calculator – Piers, Cracks & Walls",
+  'vapor-barrier-calculator': "Vapor Barrier Calculator – Crawl Space & Slab Rolls Needed",
 };
 
 const FAQ = {
@@ -369,6 +377,73 @@ const FAQ = {
     ["How much water should a dog drink a day?","About 1 fluid ounce per pound of body weight (50–60 ml per kg) for a dog on dry food. A 50 lb dog drinks about 50 fl oz, a little over 6 cups."],
     ["How much water is too much for a dog?","More than about 100 ml per kg a day — roughly 1.5 fl oz per pound — is considered excessive and is worth a vet check."],
     ["Why is my dog drinking so much water?","Heat, exercise and salty food are common harmless reasons. If it continues, it can be a sign of diabetes, kidney disease, Cushing’s disease or infection, so see your vet."],
+  ],
+  'cat-water-intake-calculator': [
+    ["How much water should a cat drink a day?","In total about 40–60 ml per kg of body weight — roughly 6–9 fl oz (180–270 ml) for a 10 lb cat. Wet food supplies much of that, so a cat on canned food may drink only a little from the bowl."],
+    ["How much water is too much for a cat?","More than about 100 ml per kg a day, counting the water in food, is called polydipsia. It is a common sign of kidney disease, hyperthyroidism or diabetes and is worth a vet visit."],
+    ["How can I get my cat to drink more water?","Feed more wet food, add a little water to meals, try a cat fountain, and put several wide, shallow bowls away from the food and litter box."],
+  ],
+  'dog-heat-cycle-calculator': [
+    ["How long is a dog in heat?","Usually 2–3 weeks. Proestrus (bleeding and swelling) lasts about 9 days, then estrus — when she will accept a male — lasts about another 9 days, but both vary from a few days to about 3 weeks."],
+    ["How often do dogs go into heat?","Most dogs come into heat about every 6–7 months. Small breeds may cycle three times a year, while giant breeds may cycle only once every 12–18 months."],
+    ["When is a dog most fertile during heat?","On average around days 10–14 after bleeding starts, but some dogs ovulate much earlier or later. Breeders use progesterone blood tests to pin down the right days."],
+  ],
+  'raw-dog-food-calculator': [
+    ["How much raw food should I feed my dog?","Most adult dogs eat 2–3% of their ideal body weight in raw food a day: about 1–1.5 lb for a 50 lb dog. Less active dogs sit at the low end, very active dogs at the high end."],
+    ["How much raw food does a puppy need?","Puppies eat more for their size: roughly 8–10% of current body weight a day at 2–3 months, 6–8% at 4–6 months and 4–6% from 7 to 12 months, split into 3–4 meals."],
+    ["What is the 80/10/10 raw feeding ratio?","The prey model ratio is 80% muscle meat, 10% raw edible bone and 10% organ, half of which is liver. BARF diets swap a little meat for vegetables, fruit and seeds."],
+  ],
+  'kitten-weight-calculator': [
+    ["How much should a kitten weigh by age?","A rough rule is about 1 lb per month from 2 to 6 months: about 2 lb at 8 weeks, 3 lb at 12 weeks and 6 lb at 6 months, for a typical domestic kitten."],
+    ["How much weight should a newborn kitten gain a day?","About 10–15 g (⅓–½ oz) a day in the first weeks. Most kittens double their birth weight in 7–10 days."],
+    ["When do cats stop growing?","Most domestic cats reach adult size around 12 months. Large breeds such as Maine Coons and Ragdolls keep growing until 3–4 years old."],
+  ],
+  'crawl-space-encapsulation-cost-calculator': [
+    ["How much does crawl space encapsulation cost?","A basic job usually costs about $3–$7 per square foot of floor — roughly $3,000–$7,000 for a 1,000 sq ft crawl space — plus about $1,200–$3,000 if you add a dehumidifier. Wet crawl spaces that need drainage and a sump pump cost more."],
+    ["Is crawl space encapsulation worth it?","In humid climates it usually is: it stops ground moisture, musty smells and mold, protects floor joists, and can make floors warmer and the house more comfortable."],
+    ["Can I encapsulate a crawl space myself?","Yes, if the space is dry and accessible. Materials for a typical crawl space cost a few hundred to a couple of thousand dollars; a dehumidifier and any drainage work are best left to a pro."],
+  ],
+  'mold-remediation-cost-calculator': [
+    ["How much does mold remediation cost?","The average job costs about $2,200, with professionals charging around $10–$25 per square foot. Whole-house remediation can reach $10,000–$30,000."],
+    ["Can I remove mold myself?","The US EPA says areas under about 10 square feet can usually be cleaned by the homeowner with detergent and water and protective gear. Larger areas, mold inside walls or in HVAC ducts need a professional."],
+    ["Does insurance cover mold removal?","Homeowners insurance often covers mold caused by a sudden covered event such as a burst pipe, but usually not mold from long-term leaks, humidity or poor maintenance."],
+  ],
+  'foundation-repair-cost-calculator': [
+    ["How much does foundation repair cost?","The national average is about $5,000, and most repairs fall between $2,200 and $8,100. Small crack repairs can be a few hundred dollars; major piering jobs can exceed $20,000."],
+    ["How much does a foundation pier cost?","Usually $1,000–$3,000 per pier installed, depending on the type (concrete, steel push or helical) and the soil."],
+    ["When is a foundation crack serious?","Hairline cracks that are not growing are usually cosmetic. Cracks wider than 1/4 in, stair-step cracks in block walls, horizontal cracks, or cracks with sticking doors and sloping floors need a professional look."],
+  ],
+  'vapor-barrier-calculator': [
+    ["How much vapor barrier do I need for my crawl space?","Floor area plus the walls you cover, plus 10–15% for overlaps and waste. A 40 × 28 ft crawl space with the liner run 2 ft up the walls has about 1,390 sq ft to cover, or about 1,530 sq ft with 10% extra."],
+    ["What thickness vapor barrier is best for a crawl space?","12–20 mil reinforced liners are the usual choice because they resist tears. 6 mil plastic meets minimum code as a ground cover but punctures easily."],
+    ["How much should vapor barrier seams overlap?","Lap seams at least 6 in under concrete slabs and about 12 in in crawl spaces, then seal them with seam tape."],
+  ],
+  // Added 2026-12-07 after the competitor-gap audit: these pages had the fewest questions answered.
+  'percentage-calculator': [
+    ["How do I calculate a percentage of a number?","Multiply the number by the percentage and divide by 100. For example, 15% of 80 is 80 × 15 ÷ 100 = 12. In the calculator, use the first row: enter 15 and 80."],
+    ["How do I work out percentage increase or decrease?","Subtract the old value from the new value, divide by the old value and multiply by 100. Going from 50 to 65 is (65 − 50) ÷ 50 × 100 = a 30% increase; a negative result means a decrease."],
+    ["How do I find what percent one number is of another?","Divide the part by the whole and multiply by 100. For example, 18 out of 24 is 18 ÷ 24 × 100 = 75%. This is how test scores and marks are turned into percentages."],
+  ],
+  'pregnancy-calculator': [
+    ["Can my due date change?","Yes. The first estimate comes from your last period, but an early ultrasound (ideally before 14 weeks) measures the baby and is more accurate. If the two differ by more than about a week, your doctor or midwife will usually go by the scan."],
+    ["How many weeks pregnant am I?","Pregnancy is counted from the first day of your last period, not from conception, so at conception you are already about 2 weeks pregnant. Enter that date and the calculator shows your current week and trimester."],
+    ["How accurate is a due date?","It is an estimate. Only about 4–5% of babies arrive on their due date; most are born within two weeks either side of it. A full-term pregnancy is anywhere from 37 to 42 weeks."],
+  ],
+  'favicon-generator': [
+    ["What size should a favicon be?","Use several sizes: favicon.ico with 16, 32 and 48 px inside it for browsers, 180×180 for Apple touch icons, and 192×192 and 512×512 for Android and web apps. The ZIP package here includes all of them plus a site.webmanifest file."],
+    ["How do I add a favicon to my website?","Upload the files to the root folder of your site, then paste the link tags shown under the generator into the head section of your pages. On WordPress, Shopify or Blogger, upload the 512 px PNG in the site icon setting instead."],
+    ["Why is my favicon not showing?","Browsers cache favicons for a long time. Hard-refresh the page (Ctrl+F5), open it in a private window, or add a version to the link, such as favicon.ico?v=2. In Google search results a new favicon can take a few days to appear."],
+    ["Does a favicon help SEO?","Not directly as a ranking factor, but Google shows it next to your result in search. A clear, recognisable icon makes your listing stand out and can bring more clicks."],
+  ],
+  'text-to-speech': [
+    ["Can I download the speech as an MP3?","Not here. The voices are your browser's built-in system voices, which play aloud but cannot be saved as a file by a web page. To keep the audio, record it with a screen or audio recorder while it plays."],
+    ["Is there a word or character limit?","No. Long text is split into short parts and read one after another, so you can paste a whole article or chapter. Pause and Resume work at any point."],
+    ["Why do I only see a few voices?","The voices come from your device and browser. Chrome adds Google voices, Edge offers natural Microsoft voices, and on Windows or Android you can install extra language packs in the system settings to get more."],
+  ],
+  'slug-generator': [
+    ["What is a good URL slug?","Short, lowercase and descriptive, with words separated by hyphens — usually 3 to 6 words that include the main keyword. Example: best-free-pdf-tools rather than post-12345 or Best_Free_PDF_Tools."],
+    ["Should I use hyphens or underscores in URLs?","Hyphens. Google treats a hyphen as a space between words, while underscores join words together, so hyphens are clearer for search engines and easier for people to read."],
+    ["Does the slug affect SEO?","A little. A clear slug with the main keyword helps users and search engines understand the page, and it shows in search results. It matters far less than the content, so do not change old slugs just for SEO without a 301 redirect."],
   ],
 };
 

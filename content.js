@@ -1486,7 +1486,7 @@ module.exports = {
 
   'photo-filters': `
       <h2>Adjust and filter your photos</h2>
-      <p>Change <strong>brightness</strong>, <strong>contrast</strong> and <strong>saturation</strong>, add <strong>blur</strong>, rotate the hue, and apply classic effects — <strong>greyscale</strong> (black &amp; white), <strong>sepia</strong> (vintage) and <strong>invert</strong>. Changes preview instantly, and <strong>Original</strong> or <strong>Reset</strong> takes you back at any time.</p>
+      <p>Apply photo filters online, right in your browser — nothing is uploaded. Change <strong>brightness</strong>, <strong>contrast</strong> and <strong>saturation</strong>, add <strong>blur</strong>, rotate the hue, and apply classic effects — <strong>greyscale</strong> (black &amp; white), <strong>sepia</strong> (vintage) and <strong>invert</strong>. Changes preview instantly, and <strong>Original</strong> or <strong>Reset</strong> takes you back at any time.</p>
       <h2>Quick recipes</h2>
       <ul>
         <li><strong>Vintage</strong> — sepia, slightly lower saturation, a touch more contrast.</li>
@@ -2043,7 +2043,7 @@ module.exports = {
 
   'gst-calculator': `
       <h2>Add tax or take it out</h2>
-      <p>Choose <strong>Add tax</strong> to get the price including GST or VAT, or <strong>Remove tax</strong> to split a tax-inclusive price into its net amount and the tax. Ready-made rates include 5% (GST India, VAT UAE), 12%, 18% and 28% (GST India), 15% (VAT Saudi Arabia), 17% and 18% (GST Pakistan) and 20% (VAT UK), plus any custom rate.</p>
+      <p>This online GST calculator works both ways. Choose <strong>Add tax</strong> to get the price including GST or VAT, or <strong>Remove tax</strong> to split a tax-inclusive price into its net amount and the tax. Ready-made rates include 5% (GST India, VAT UAE), 12%, 18% and 28% (GST India), 15% (VAT Saudi Arabia), 17% and 18% (GST Pakistan) and 20% (VAT UK), plus any custom rate.</p>
       <h2>The formulas</h2>
       <ul>
         <li><strong>Add tax:</strong> total = amount × (1 + rate). 1,000 + 18% = <strong>1,180</strong>.</li>
@@ -2307,7 +2307,7 @@ module.exports = {
 
   'average-calculator': `
       <h2>Mean, median, mode and more</h2>
-      <p>Paste or type your numbers, separated by commas, spaces or new lines, to get the <strong>average (mean)</strong>, <strong>median</strong>, <strong>mode</strong>, <strong>range</strong>, sum, count, minimum and maximum, plus the <strong>standard deviation</strong> (population and sample), variance and geometric mean.</p>
+      <p>This online average calculator works out more than the mean. Paste or type your numbers, separated by commas, spaces or new lines, to get the <strong>average (mean)</strong>, <strong>median</strong>, <strong>mode</strong>, <strong>range</strong>, sum, count, minimum and maximum, plus the <strong>standard deviation</strong> (population and sample), variance and geometric mean.</p>
       <h2>The formula</h2>
       <p>Mean = sum ÷ count. For 70, 85, 90 and 95: 340 ÷ 4 = <strong>85</strong>. The median is the middle value once the numbers are sorted (87.5 here), and the mode is the value that appears most often.</p>
       <h2>Grades and percentages</h2>
@@ -2787,7 +2787,7 @@ module.exports = {
 
   'keyword-density-checker': `
       <h2>Your most-used words and phrases</h2>
-      <p>Paste an article or page and see your most-used <strong>single words</strong>, <strong>2-word phrases</strong> and <strong>3-word phrases</strong>, each with its count and density, plus the total and unique word count. Tick “Ignore common words” to hide words like “the” and “and”, and set a minimum word length.</p>
+      <p>This keyword density calculator counts every word for you. Paste an article or page and see your most-used <strong>single words</strong>, <strong>2-word phrases</strong> and <strong>3-word phrases</strong>, each with its count and density, plus the total and unique word count. Tick “Ignore common words” to hide words like “the” and “and”, and set a minimum word length.</p>
       <h2>What is keyword density?</h2>
       <p>It is the share of your words taken up by a word or phrase: count ÷ total words × 100. In a 1,000-word article, a phrase used 10 times has a density of 1%.</p>
       <h2>Is there an ideal density?</h2>
@@ -3861,4 +3861,171 @@ Sitemap: https://example.com/wp-sitemap.xml</pre>
       <h2>Drinking too little</h2>
       <p>Signs of dehydration include dry or sticky gums, sunken eyes, tiredness and skin that stays tented when you gently pinch it over the shoulders. Encourage drinking with a fountain, extra bowls, ice cubes or water added to food. If your dog won't drink and seems unwell, especially with vomiting or diarrhoea, call your vet.</p>
       <p class="small muted">For general information only — needs vary with health, food and climate.</p>`,
+  'cat-water-intake-calculator': `
+      <h2>How much water should my cat drink?</h2>
+      <p>Enter your cat's weight and roughly how much wet and dry food it eats in a day. The calculator works out the total water a cat needs, subtracts the water already in its food, and tells you how much should come from the bowl. If you have measured what your cat actually drinks, add it to see whether that is normal.</p>
+      <h2>The numbers behind it</h2>
+      <p>A healthy adult cat needs about <strong>40–60 ml of water per kg</strong> of body weight a day — around 6–9 fl oz for a 10 lb cat. Food counts towards that total:</p>
+      <ul>
+        <li><strong>Wet food</strong> is about 75–80% water, so a 3 oz can provides more than 2 fl oz.</li>
+        <li><strong>Dry food</strong> is only about 10% water, so dry-fed cats must drink most of their water.</li>
+      </ul>
+      <p>That is why a cat on wet food may hardly touch its bowl — and that can be perfectly normal.</p>
+      <h2>Example</h2>
+      <p>A 10 lb (4.5 kg) cat needs about 180–270 ml a day. If it eats one 3 oz can of wet food (about 66 ml of water) and 1 oz of kibble (about 3 ml), the bowl only needs to supply roughly 110–200 ml, or 4–7 fl oz.</p>
+      <h2>When to worry</h2>
+      <p>Total intake above about <strong>100 ml per kg a day</strong> counts as excessive thirst. In cats the usual causes are kidney disease, an overactive thyroid and diabetes, all of which are much easier to manage when caught early. Watch for bigger clumps in the litter box too. Drinking too little matters as well: cats that eat only dry food and drink little are more prone to bladder crystals and urinary problems.</p>
+      <h2>Ways to help a cat drink more</h2>
+      <ul>
+        <li>Feed some wet food every day, or add a spoonful of water to meals.</li>
+        <li>Try a pet fountain — many cats prefer moving water.</li>
+        <li>Use wide, shallow bowls and place them away from the food and litter tray.</li>
+      </ul>
+      <p class="small muted">For general information only. Ask your vet if your cat's drinking changes suddenly.</p>`,
+  'dog-heat-cycle-calculator': `
+      <h2>Track your dog's heat cycle</h2>
+      <p>Enter the first day you noticed bleeding or swelling and choose your dog's size. The calculator shows which stage of the cycle she is in today, the days she is most likely to be fertile, and when the next heat is due. If you know how many months usually pass between her heats, enter it — her own pattern is more accurate than the breed average.</p>
+      <h2>The four stages</h2>
+      <ul>
+        <li><strong>Proestrus</strong> — about 9 days (anywhere from 3 to 17). Bloody discharge and a swollen vulva. Males are interested, but she won't accept them.</li>
+        <li><strong>Estrus</strong> — about 9 days. The discharge turns lighter, she may flag her tail and stand for a male. This is the fertile stage.</li>
+        <li><strong>Diestrus</strong> — about 60 days, whether or not she is pregnant. Some dogs show signs of false pregnancy.</li>
+        <li><strong>Anestrus</strong> — the resting stage, usually 4–6 months, until the next heat.</li>
+      </ul>
+      <h2>How often dogs come into heat</h2>
+      <p>Most dogs cycle about twice a year, every 6–7 months. Small breeds can cycle three times a year, while large and giant breeds may go 8–12 months or more between heats. The first heat usually comes between 6 and 15 months of age — earlier in small dogs, later in giant breeds. The calculator uses about 5, 6, 7 and 10 months for small, medium, large and giant breeds.</p>
+      <h2>Fertile days</h2>
+      <p>On average a dog is most fertile around days 10–15 after the heat begins, but this varies a lot: some ovulate before day 7, others after day 20. That is why breeders rely on progesterone blood tests rather than the calendar. Equally, if you don't want puppies, treat the whole heat as risky and keep her away from intact males until it is completely over.</p>
+      <p class="small muted">An estimate based on averages. Talk to your vet about breeding or spaying.</p>`,
+  'raw-dog-food-calculator': `
+      <h2>How much raw food to feed</h2>
+      <p>Enter your dog's weight and whether it is an adult or a puppy. For adults, pick an activity level; for puppies, pick an age band. Then choose a raw diet model to see the daily amount, the amount per meal, a weekly total for batch prep, and how much of each ingredient to use.</p>
+      <h2>Adults: 2–3% of body weight</h2>
+      <p>Most adult dogs eat about <strong>2–3% of their ideal body weight</strong> in raw food a day. The calculator uses 2% for dogs that need to lose weight, 2.25% for low activity or seniors, 2.5% for normal activity, 3% for very active dogs and 3.5% for working dogs. A 50 lb dog at 2.5% eats about 1¼ lb a day.</p>
+      <h2>Puppies: a share of current weight</h2>
+      <p>Puppies grow fast and need much more for their size: roughly <strong>8–10%</strong> of current weight at 2–3 months, <strong>6–8%</strong> at 4–6 months and <strong>4–6%</strong> at 7–12 months. Because these figures follow the puppy's current weight, the amount rises as it grows. Feed puppies 3–4 meals a day.</p>
+      <h2>Prey model vs BARF</h2>
+      <ul>
+        <li><strong>Prey model (PMR)</strong>: 80% muscle meat, 10% raw edible bone, 5% liver and 5% other secreting organ such as kidney or spleen.</li>
+        <li><strong>BARF</strong>: 70% muscle meat, 10% raw edible bone, 7% vegetables, 5% liver, 5% other organ, 2% seeds or nuts and 1% fruit.</li>
+      </ul>
+      <p>Bone supplies calcium, so too little bone causes deficiencies and too much causes constipation — chalky white stools are a sign to cut back.</p>
+      <h2>Adjusting the amount</h2>
+      <p>Food weight is only a starting point, because fatty meats carry far more calories than lean ones. Weigh your dog every two weeks: if it is gaining, reduce by about 10%; if it is losing or looks ribby, increase by 10%. Raw diets for puppies in particular should be checked with a vet or veterinary nutritionist.</p>
+      <p class="small muted">For general information only. Handle and store raw meat as carefully as your own food.</p>`,
+  'kitten-weight-calculator': `
+      <h2>Is my kitten a healthy weight?</h2>
+      <p>Enter your kitten's age in weeks and its current weight, and choose the breed type. For typical domestic kittens the calculator shows the usual weight range at that age, how your kitten compares, and an estimate of its adult weight. For large breeds such as Maine Coons and Ragdolls it estimates the adult size from a slower growth curve.</p>
+      <h2>The 1 lb a month rule</h2>
+      <p>A handy guide for domestic kittens is that they weigh about <strong>1 lb per month of age</strong> from 2 to 6 months:</p>
+      <ul>
+        <li>8 weeks: about 2 lb (0.9 kg)</li>
+        <li>12 weeks: about 3 lb (1.35 kg)</li>
+        <li>16 weeks: about 4 lb (1.8 kg)</li>
+        <li>6 months: about 6 lb (2.7 kg)</li>
+        <li>12 months: about 8½ lb (3.9 kg)</li>
+      </ul>
+      <p>Most domestic cats reach close to their adult weight by their first birthday. Large breeds keep filling out until they are 3–4 years old.</p>
+      <h2>Newborn kittens</h2>
+      <p>Newborns usually weigh 3–4 oz (85–115 g) and should gain about <strong>10–15 g a day</strong>, doubling their birth weight within 7–10 days. If you are caring for very young kittens, weigh them every day at the same time on a kitchen scale. A kitten that loses weight, or stays the same for a day, needs attention quickly.</p>
+      <h2>If your kitten is small</h2>
+      <p>Kittens vary, and a small but steadily growing kitten is usually fine. Being well under the typical range can be a sign of worms, fleas, an infection or not getting enough food — your vet can check. Steady gain from week to week matters more than matching a chart exactly.</p>
+      <p class="small muted">For general information only. The adult estimate has a margin of about 15% either way.</p>`,
+  'crawl-space-encapsulation-cost-calculator': `
+      <h2>What will encapsulating my crawl space cost?</h2>
+      <p>Enter the length and width of your crawl space and the height of its walls, choose a vapor barrier and describe the current condition. Then tick the extras you need — a dehumidifier, wall insulation, debris removal, mold treatment or a sump pump. The calculator gives a cost range, the price per square foot of floor, a line-by-line breakdown and a materials-only figure if you plan to do it yourself.</p>
+      <h2>How the estimate is built</h2>
+      <p>The prices are US national averages from 2024–2025 home cost guides, for installed work (labour and materials):</p>
+      <ul>
+        <li><strong>Vapor barrier</strong>: about $1.50–$2.50 per sq ft installed for 6–10 mil plastic, $2–$3.50 for a 12–15 mil reinforced liner and $2.75–$4.50 for 20 mil, covering the floor and walls plus 10% for overlaps. Damp and wet crawl spaces cost 10% and 25% more.</li>
+        <li><strong>Sealing</strong> vents, rim joists and the access door: about $300–$900.</li>
+        <li><strong>Dehumidifier</strong>: about $1,200–$3,000 installed.</li>
+        <li><strong>Rigid foam wall insulation</strong>: about $1.50–$3 per sq ft of wall.</li>
+        <li><strong>Debris and old insulation removal</strong>: about $1–$2 per sq ft of floor.</li>
+        <li><strong>Mold treatment</strong>: about $500–$2,000. <strong>Sump pump and drainage</strong>: about $1,000–$3,000.</li>
+      </ul>
+      <h2>Example</h2>
+      <p>A 50 × 30 ft crawl space with 3 ft walls has 1,500 sq ft of floor and 480 sq ft of wall. With a 12 mil liner, a damp starting condition and a dehumidifier, the estimate comes to roughly $6,300–$12,300 — about $4.20–$8.20 per square foot of floor.</p>
+      <h2>Encapsulation vs a simple vapor barrier</h2>
+      <p>A basic ground cover just lays plastic on the dirt. Full encapsulation also runs the liner up the walls, seals the vents and air leaks, and controls humidity with a dehumidifier — that is what stops musty smells, condensation and mold on the floor joists. If your crawl space floods, fix the water first with drainage and a sump pump, or the liner will trap water underneath.</p>
+      <h2>Getting quotes</h2>
+      <p>Ask at least two or three contractors for written quotes that list the liner thickness, how far up the walls it goes, how seams are sealed and whether a dehumidifier and warranty are included. Prices vary by region, access and how much clean-up is needed. If you want to do the liner yourself, the <a href="/vapor-barrier-calculator">Vapor Barrier Calculator</a> works out the rolls and tape you need.</p>
+      <p class="small muted">Estimates only — not a quote. Local prices can be 20–30% higher or lower.</p>`,
+  'mold-remediation-cost-calculator': `
+      <h2>How much will mold removal cost?</h2>
+      <p>Enter the size of the moldy area, where it is and how bad it is. Add a professional inspection, HVAC duct cleaning or the cost of replacing drywall and insulation if you need them. The calculator gives a total range, a typical figure and a breakdown of each part of the job.</p>
+      <h2>How the estimate works</h2>
+      <p>Professional remediation usually costs about <strong>$10–$25 per square foot</strong> of affected area, and the average job is about $2,200. The calculator adjusts for:</p>
+      <ul>
+        <li><strong>Location</strong>: attics and mold inside walls take more work and access, so they cost about 15–20% more. Every job also has a minimum — around $500 for a bathroom, basement or crawl space and around $1,000 for an attic.</li>
+        <li><strong>Severity</strong>: surface mold on hard surfaces costs less; heavy growth where wood, insulation and drywall must be removed costs about 30% more.</li>
+        <li><strong>Extras</strong>: inspection and air testing about $300–$900, duct cleaning about $600–$2,000, and replacing drywall and insulation about $2.50–$6 per sq ft.</li>
+      </ul>
+      <h2>Typical costs by location</h2>
+      <ul>
+        <li>Bathroom: about $500–$1,000 (more if mold is behind tiles or fixtures)</li>
+        <li>Crawl space: about $500–$2,000</li>
+        <li>Basement: about $500–$3,000</li>
+        <li>Attic: about $1,000–$4,000 or more</li>
+        <li>Whole house: about $10,000–$30,000</li>
+      </ul>
+      <h2>When you can do it yourself</h2>
+      <p>The US EPA advises that mold covering less than about 10 square feet can usually be cleaned by the homeowner. Scrub hard surfaces with detergent and water, dry them completely, and wear gloves, goggles and an N95 mask. Porous items such as ceiling tiles, carpet and drywall that are moldy usually need to be thrown away. Call a professional for larger areas, mold inside walls or ducts, after sewage or flood water, or if anyone in the home has asthma or a weakened immune system.</p>
+      <h2>Fix the moisture first</h2>
+      <p>Mold always comes back if the cause stays. Repair leaks, vent bathrooms and dryers outdoors, keep indoor humidity under about 50–60%, and deal with damp crawl spaces — the <a href="/crawl-space-encapsulation-cost-calculator">Crawl Space Encapsulation Cost Calculator</a> can help you budget for that.</p>
+      <p class="small muted">Estimates only — not a quote. Prices are US national averages from 2024–2025 cost guides.</p>`,
+  'foundation-repair-cost-calculator': `
+      <h2>Estimate your foundation repair</h2>
+      <p>Enter the repairs you have been quoted or expect to need: the number of cracks to seal, the number of piers, the length of any bowing basement wall, and the area of a sunken slab. Tick the engineer's report if you want one. The calculator adds up a cost range for each item and the total.</p>
+      <h2>What each repair costs</h2>
+      <p>These are US national averages for installed work from 2024–2025 cost guides:</p>
+      <ul>
+        <li><strong>Crack sealing</strong> (epoxy or polyurethane injection): about $250–$800 per crack.</li>
+        <li><strong>Piers</strong> to lift and support a sinking foundation: about $1,000–$3,000 each, depending on the type — concrete, steel push or helical — and the soil.</li>
+        <li><strong>Carbon fiber straps</strong> for walls bowed less than about 2 inches: about $350–$1,000 each, usually one every 4–6 ft.</li>
+        <li><strong>Wall anchors</strong> for more serious bowing: about $500–$1,500 each, usually one every 5–7 ft.</li>
+        <li><strong>Slab lifting</strong> (mudjacking or foam): about $3–$6 per sq ft, with a minimum of around $500.</li>
+        <li><strong>Structural engineer's report</strong>: about $300–$1,000.</li>
+      </ul>
+      <p>The national average foundation repair is about $5,000, and most fall between about $2,200 and $8,100.</p>
+      <h2>Example</h2>
+      <p>Two cracks sealed, 24 ft of bowing wall fixed with carbon fiber straps and an engineer's report come to about $2,550–$7,600: $500–$1,600 for the cracks, $1,750–$5,000 for five straps and $300–$1,000 for the report.</p>
+      <h2>Signs you need a professional</h2>
+      <ul>
+        <li>Cracks wider than about 1/4 in, or cracks that are growing</li>
+        <li>Horizontal cracks or stair-step cracks in block walls</li>
+        <li>Walls bowing inward, doors and windows sticking, sloping floors</li>
+        <li>Gaps between walls and the ceiling or floor</li>
+      </ul>
+      <p>Thin hairline cracks that are not growing are common in concrete and are usually cosmetic.</p>
+      <h2>Before you sign</h2>
+      <p>For big jobs, an independent structural engineer's report is worth the cost: it tells you what is actually needed, and you can ask several contractors to quote against the same plan. Check what the warranty covers and whether it transfers to a future buyer.</p>
+      <p class="small muted">Estimates only — not a quote. Soil, access, permits and region all change the price.</p>`,
+  'vapor-barrier-calculator': `
+      <h2>How much vapor barrier do I need?</h2>
+      <p>Choose whether the barrier goes in a crawl space or under a concrete slab, then enter the length and width. For a crawl space, also enter how far up the walls the liner will run. Set the seam overlap, an allowance for piers and waste, the roll size and the thickness. The calculator shows the square footage to buy, how many rolls, how much seam tape and the approximate material cost.</p>
+      <h2>How it is calculated</h2>
+      <ul>
+        <li><strong>Area</strong> = floor + walls (perimeter × wall height), plus your waste allowance.</li>
+        <li><strong>Strips</strong> run along the longest side. Each strip covers the roll width minus the overlap, so the calculator works out how many strips fit across and checks that the total covers every strip in full.</li>
+        <li><strong>Seam tape</strong> covers every lap between strips, plus 10%, in 180 ft rolls.</li>
+        <li><strong>Wall attachment</strong>: the perimeter length, for butyl tape and termination bar.</li>
+      </ul>
+      <h2>Example</h2>
+      <p>A 40 × 28 ft crawl space with the liner run 2 ft up the walls has 1,120 sq ft of floor and 272 sq ft of wall. With 12 in overlaps and 10% extra, you need about 1,530 sq ft — two 12 × 100 ft rolls — and one roll of seam tape.</p>
+      <h2>Which thickness?</h2>
+      <ul>
+        <li><strong>6 mil</strong>: the minimum ground cover and under-slab barrier in many codes, but it tears easily.</li>
+        <li><strong>10–12 mil</strong>: a common choice for crawl spaces you rarely enter.</li>
+        <li><strong>15–20 mil</strong> reinforced: best where people crawl, store things or service equipment. Under slabs, 15 mil products that meet ASTM E1745 Class A are popular.</li>
+      </ul>
+      <h2>Installation tips</h2>
+      <ul>
+        <li>Lap seams at least 6 in under slabs and about 12 in in crawl spaces, and tape every seam.</li>
+        <li>Wrap piers and seal around pipes with tape or boots.</li>
+        <li>Fasten the top edge to the wall with butyl tape and a termination bar.</li>
+        <li>Fix standing water and drainage problems before covering the ground.</li>
+      </ul>
+      <p>Hiring the job out instead? The <a href="/crawl-space-encapsulation-cost-calculator">Crawl Space Encapsulation Cost Calculator</a> estimates the installed price.</p>
+      <p class="small muted">Material prices are typical US retail ranges and change often.</p>`,
 };

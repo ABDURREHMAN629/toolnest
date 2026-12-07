@@ -233,4 +233,123 @@
       },
     });
   });
+  // ---------- Cat water ----------
+  Tools.define('cat-water-intake-calculator', root => {
+    UI.calc(root, {
+      fields: [sysField, { id: 'w', label: 'Cat’s weight', type: 'number', value: 10 },
+        { id: 'wet', label: 'Wet food eaten per day', type: 'number', value: 3, hint: 'Weight of canned or pouch food (oz or g). A small can is 3 oz / 85 g. Enter 0 if none.' },
+        { id: 'dry', label: 'Dry food eaten per day', type: 'number', value: 1, hint: 'Weight of kibble (oz or g). ¼ cup of kibble is roughly 1 oz / 30 g. Enter 0 if none.' },
+        { id: 'drank', label: 'Measured drinking (optional)', type: 'number', value: '', hint: 'What your cat drank from the bowl in 24 hours, in fl oz or ml' }],
+      compute(v) {
+        if (!(v.w > 0)) return null;
+        const kg = kgOf(v, v.w), g = x => (x > 0 ? x : 0) * (v.sys === 'us' ? 28.3495 : 1);
+        const lo = 40 * kg, hi = 60 * kg, food = g(v.wet) * 0.78 + g(v.dry) * 0.1;
+        const bLo = Math.max(0, lo - food), bHi = Math.max(0, hi - food);
+        const res = [{ k: 'Water from the bowl per day', v: bHi <= 0 ? 'Very little — food covers it' : `${ml(bLo, v.sys)} – ${ml(bHi, v.sys)}`, main: true, s: 'after the water already in the food' },
+          { k: 'Total water needed', v: `${ml(lo, v.sys)} – ${ml(hi, v.sys)}`, s: '40–60 ml per kg of body weight a day' },
+          { k: 'Water already in the food', v: ml(food, v.sys), s: 'wet food ≈ 78% water, dry ≈ 10%' }];
+        let html = '';
+        if (v.drank > 0) {
+          const d = v.sys === 'us' ? v.drank * 29.5735 : v.drank, perKg = (d + food) / kg;
+          res.push({ k: 'Your cat’s total intake', v: `${fmt(perKg, 0)} ml per kg`, s: 'bowl plus food, over 24 hours' });
+          html = perKg > 100 ? '<div class="notice error mt">More than 100 ml per kg a day is excessive thirst (polydipsia). In cats it is often a sign of kidney disease, an overactive thyroid or diabetes — book a vet visit.</div>'
+            : perKg < 30 ? '<div class="notice warn mt">This is on the low side. Cats are prone to bladder and kidney problems when they drink too little — try a water fountain, more wet food or water added to meals.</div>' : '<div class="notice success mt">This is in the normal range.</div>';
+        }
+        return { results: res, html, note: 'Cats evolved to get most of their water from prey, so many drink very little from a bowl — especially on wet food. A sudden rise in drinking or peeing is worth a vet check, even if the cat seems well.' };
+      },
+    });
+  });
+
+  // ---------- Heat cycle ----------
+  const HEAT_SIZES = [['small', 'Small breed (up to 20 lb / 9 kg)', 5], ['medium', 'Medium breed (21–50 lb)', 6], ['large', 'Large breed (51–90 lb)', 7], ['giant', 'Giant breed (over 90 lb)', 10]];
+  Tools.define('dog-heat-cycle-calculator', root => {
+    UI.calc(root, {
+      fields: [{ id: 'date', label: 'First day of the last heat', type: 'date', value: iso(addDays(today(), -5)), hint: 'The first day you saw bleeding or a swollen vulva' },
+        { id: 'size', label: 'Breed size', type: 'select', value: 'medium', options: HEAT_SIZES.map(s => [s[0], s[1]]), full: true },
+        { id: 'gap', label: 'Months between heats (optional)', type: 'number', value: '', min: 3, max: 18, hint: 'If you know your dog’s own pattern, it beats the breed average' }],
+      compute(v) {
+        if (!v.date) return null;
+        const start = new Date(v.date + 'T00:00'), day = Math.floor((today() - start) / 864e5) + 1;
+        if (day < 1) return '<div class="notice error">The date is in the future.</div>';
+        const s = HEAT_SIZES.find(x => x[0] === v.size), months = v.gap >= 3 ? +v.gap : s[2], gapDays = Math.round(months * 30.44);
+        if (day > gapDays * 3) return '<div class="notice warn">That heat was a long time ago. Enter the most recent heat for a useful prediction.</div>';
+        const phase = day <= 9 ? ['Proestrus', 'Bleeding and swelling; males are interested but she will not accept them yet.']
+          : day <= 18 ? ['Estrus (in standing heat)', 'Discharge turns lighter; she may accept a male. This is the fertile stage.']
+          : day <= 80 ? ['Diestrus', 'The heat is over; pregnancy or a false pregnancy can follow.'] : ['Anestrus (resting)', 'The quiet phase before the next heat.'];
+        const n = Math.max(1, Math.ceil((day - 1) / gapDays)), next = k => addDays(start, gapDays * (n + k - 1));
+        const short = d => dayFmt(d).replace(/^\w+, /, '');
+        const rows = [['Proestrus starts', 0], ['Estrus and most fertile days begin', 9], ['Most fertile days end', 14], ['Heat usually over', 21]]
+          .map(([l, d]) => ({ c: [`${day > d ? '✅ ' : ''}${l}`, `Day ${d + 1}`, dayFmt(addDays(start, d))] }));
+        return { results: [{ k: 'Today', v: day <= 21 ? `Day ${day} of heat` : phase[0], main: true, s: phase[1] },
+          { k: 'Most fertile window', v: `${short(addDays(start, 9))} – ${short(addDays(start, 14))}`, s: 'days 10–15 on average; varies a lot between dogs' },
+          { k: 'Next heat expected', v: dayFmt(next(1)), s: `about every ${months} months` },
+          { k: 'The one after', v: dayFmt(next(2)) }],
+          html: table(['This heat', 'Day', 'Date'], rows), note: 'An average-based estimate. A heat lasts about 2–3 weeks, but the fertile days can come earlier or later than average — for breeding, ask your vet about progesterone tests. Keep an unspayed female away from intact males for the whole heat, and talk to your vet about spaying if you do not plan to breed.' };
+      },
+    });
+  });
+
+  // ---------- Raw food ----------
+  const RAW_ADULT = [['loss', 'Needs to lose weight', 2], ['low', 'Low activity or senior', 2.25], ['normal', 'Normal activity', 2.5], ['active', 'Very active', 3], ['working', 'Working or sport dog', 3.5]];
+  const RAW_PUP = [['p1', '2–3 months', 8, 10], ['p2', '4–6 months', 6, 8], ['p3', '7–12 months', 4, 6]];
+  const RAW_MODELS = { pmr: [['Muscle meat', 80], ['Raw edible bone', 10], ['Liver', 5], ['Other organ (kidney, spleen)', 5]],
+    barf: [['Muscle meat', 70], ['Raw edible bone', 10], ['Vegetables', 7], ['Liver', 5], ['Other organ (kidney, spleen)', 5], ['Seeds or nuts', 2], ['Fruit', 1]] };
+  Tools.define('raw-dog-food-calculator', root => {
+    UI.calc(root, {
+      fields: [sysField, { id: 'w', label: 'Dog’s weight', type: 'number', value: 50, hint: 'For adults, use the ideal weight' },
+        { id: 'age', label: 'Age', type: 'seg', value: 'adult', options: [['adult', 'Adult'], ['puppy', 'Puppy']] },
+        { id: 'act', label: 'Activity', type: 'select', value: 'normal', options: RAW_ADULT.map(a => [a[0], `${a[1]} (${a[2]}%)`]), show: v => v.age === 'adult' },
+        { id: 'pup', label: 'Puppy’s age', type: 'select', value: 'p2', options: RAW_PUP.map(p => [p[0], `${p[1]} (${p[2]}–${p[3]}% of current weight)`]), show: v => v.age === 'puppy' },
+        { id: 'model', label: 'Raw diet model', type: 'seg', value: 'pmr', options: [['pmr', 'Prey model (80/10/5/5)'], ['barf', 'BARF (with veg)']], full: true },
+        { id: 'meals', label: 'Meals per day', type: 'number', value: 2, min: 1, max: 5 }],
+      compute(v) {
+        if (!(v.w > 0)) return null;
+        const kg = kgOf(v, v.w), meals = Math.max(1, Math.round(v.meals || 2));
+        let pct, lo, hi, label;
+        if (v.age === 'puppy') { const p = RAW_PUP.find(x => x[0] === v.pup); lo = p[2]; hi = p[3]; pct = (lo + hi) / 2; label = `puppy ${p[1]}: ${lo}–${hi}% of current weight`; }
+        else { const a = RAW_ADULT.find(x => x[0] === v.act); pct = a[2]; lo = 2; hi = 3; label = `${a[1].toLowerCase()}: ${pct}% of body weight`; }
+        const g = kg * 1000 * pct / 100;
+        const amt = gr => v.sys === 'us' ? (gr >= 448 ? `${fmt(gr / 453.592, 2)} lb` : `${fmt(gr / 28.3495, 1)} oz`) : (gr >= 1000 ? `${fmt(gr / 1000, 2)} kg` : `${fmt(gr, 0)} g`);
+        const rows = RAW_MODELS[v.model].map(([n, p]) => ({ c: [n, `${p}%`, amt(g * p / 100), amt(g * p / 100 * 7)] }));
+        return { results: [{ k: 'Raw food per day', v: amt(g), main: true, s: label }, { k: 'Per meal', v: amt(g / meals), s: `${meals} meal${meals > 1 ? 's' : ''} a day` },
+          { k: 'Per week', v: amt(g * 7), s: 'handy for batch prep' }, { k: v.age === 'puppy' ? 'Normal range' : 'Adult range', v: `${amt(kg * 10 * lo)} – ${amt(kg * 10 * hi)}`, s: `${lo}–${hi}% of body weight` }],
+          html: table(['Ingredient', 'Share', 'Per day', 'Per week'], rows),
+          note: 'Feeding by weight is a starting point: lean meats and fatty meats have very different calories. Weigh your dog every 2 weeks and adjust by about 10%. Raw diets must be balanced — especially calcium for puppies — so check the plan with your vet or a veterinary nutritionist, and handle raw meat with the same hygiene as your own food.' };
+      },
+    });
+  });
+
+  // ---------- Kitten weight ----------
+  // Typical domestic (non-pedigree) kitten weights in kg by age in weeks; about 1 lb per month from 2 to 6 months.
+  const KIT = [[0, 0.1], [1, 0.17], [2, 0.25], [3, 0.33], [4, 0.42], [5, 0.5], [6, 0.6], [8, 0.9], [10, 1.1], [12, 1.35], [16, 1.8], [20, 2.25], [26, 2.7], [39, 3.4], [52, 3.9], [78, 4.0]];
+  const KIT_LARGE = [[8, 0.16], [12, 0.24], [16, 0.33], [26, 0.55], [39, 0.68], [52, 0.78], [78, 0.9], [104, 0.96], [156, 1]];
+  Tools.define('kitten-weight-calculator', root => {
+    UI.calc(root, {
+      fields: [sysField, { id: 'age', label: 'Kitten’s age', type: 'number', value: 12, min: 0, unit: 'weeks' }, { id: 'w', label: 'Current weight', type: 'number', value: 3, hint: 'In lb or kg — for very young kittens, use decimals (0.5 lb = 8 oz)' },
+        { id: 'breed', label: 'Breed type', type: 'select', value: 'dom', full: true, options: [['dom', 'Domestic shorthair / longhair or most breeds'], ['large', 'Large breed (Maine Coon, Ragdoll, Norwegian Forest, Savannah)']] }],
+      compute(v) {
+        if (!(v.w > 0) || !(v.age >= 0)) return null;
+        const kg = kgOf(v, v.w), wk = v.age;
+        if (wk > 156) return '<div class="notice warn">That is an adult cat. Try the Cat Food Calculator to keep it at a healthy weight.</div>';
+        const res = [];
+        let html = '';
+        if (v.breed === 'dom') {
+          const typ = lerp(KIT, wk), frac = typ / 4.0, ratio = kg / typ;
+          res.push({ k: 'Typical weight at this age', v: `${wt(typ * 0.85, v.sys, 1)} – ${wt(typ * 1.15, v.sys, 1)}`, main: true, s: `for a ${fmt(wk, 0)}-week-old domestic kitten` });
+          if (wk >= 8 && frac < 0.97) res.push({ k: 'Estimated adult weight', v: wt(kg / frac, v.sys), s: `likely ${wt(kg / frac * 0.85, v.sys)} – ${wt(kg / frac * 1.15, v.sys)}` });
+          res.push({ k: 'Your kitten vs typical', v: `${fmt(ratio * 100, 0)}%`, s: ratio < 0.75 ? 'below the usual range' : ratio > 1.3 ? 'above the usual range' : 'within the normal spread' });
+          html = ratio < 0.75 ? '<div class="notice warn mt">Your kitten is well under the typical weight for its age. Small kittens can be healthy, but ask your vet — worms, fleas, poor appetite or illness are common causes.</div>' : '';
+        } else {
+          const frac = lerp(KIT_LARGE, Math.max(8, wk));
+          if (wk < 8) return '<div class="notice warn">Large-breed predictions need a kitten of at least 8 weeks. Until then, check that it gains weight every day.</div>';
+          res.push({ k: 'Estimated adult weight', v: wt(kg / frac, v.sys), main: true, s: `likely ${wt(kg / frac * 0.85, v.sys)} – ${wt(kg / frac * 1.15, v.sys)}` }, { k: 'Grown so far', v: `${fmt(frac * 100, 0)}%`, s: 'large breeds keep growing until 3–4 years' });
+        }
+        if (wk < 8) html += '<div class="notice warn mt">Young kittens should gain about 10–15 g (⅓–½ oz) every day. Weigh daily on a kitchen scale at the same time — a kitten that loses weight or stops gaining for a day needs a vet.</div>';
+        const ages = [4, 8, 12, 16, 20, 26, 39, 52].filter(a => a > wk);
+        const rows = ages.map(a => ({ c: [a < 26 ? `${a} weeks` : `${Math.round(a / 4.345)} months`, v.breed === 'dom' ? wt(lerp(KIT, a), v.sys) : wt(kg / lerp(KIT_LARGE, Math.max(8, wk)) * lerp(KIT_LARGE, Math.max(8, a)), v.sys)] }));
+        return { results: res, html: html + (rows.length ? table(['Age', v.breed === 'dom' ? 'Typical weight' : 'Expected weight'], rows) : ''),
+          note: 'A handy rule: healthy domestic kittens gain about 1 lb (450 g) a month from 2 to 6 months and reach most of their adult size by 12 months. Steady weekly gain matters more than matching a chart exactly.' };
+      },
+    });
+  });
 })();

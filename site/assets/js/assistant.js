@@ -96,6 +96,8 @@
     blank: 'invisible blank', empty: 'invisible blank', hidden: 'invisible', islamic: 'hijri', arabic: 'hijri', muslim: 'hijri qibla', ramadan: 'hijri', eid: 'hijri',
     kaaba: 'qibla', makkah: 'qibla', mecca: 'qibla', namaz: 'qibla', prayer: 'qibla', salah: 'qibla', ampm: 'military', timesheet: 'decimal hours', payroll: 'decimal',
     presentation: 'speech minutes',
+    mould: 'mold', moldy: 'mold', mouldy: 'mold', mildew: 'mold', crawlspace: 'crawl space', encapsulate: 'encapsulation', encapsulating: 'encapsulation', vapour: 'vapor', underlayment: 'vapor barrier', poly: 'vapor barrier', sheeting: 'vapor barrier',
+    foundations: 'foundation', piers: 'pier foundation', piering: 'pier foundation', basement: 'foundation mold', bowing: 'foundation wall', season: 'heat cycle', estrus: 'heat cycle', barf: 'raw', thirsty: 'water', hydration: 'water',
     kitten: 'cat kitten', kittens: 'cat kitten', kitty: 'cat', puppies: 'puppy dog', pup: 'puppy dog', doggy: 'dog', doggo: 'dog', canine: 'dog', feline: 'cat',
     feed: 'food feed', feeding: 'food feed', kibble: 'food dog', chow: 'food', meals: 'food',
     whelping: 'pregnancy dog', whelp: 'pregnancy dog', gestation: 'pregnancy', litter: 'pregnancy', mating: 'pregnancy', ovulate: 'ovulation', ovulating: 'ovulation',
@@ -139,6 +141,7 @@
     student: ['student', 'students', 'career', 'study', 'college', 'university', 'school', 'academic'], finance: ['finance', 'financial', 'money', 'business'],
     health: ['health', 'fitness', 'medical'], pet: ['pet', 'pets', 'dog', 'dogs', 'cat', 'cats', 'puppy', 'kitten'], math: ['math', 'maths', 'mathematics'], time: ['date', 'time', 'dates'], text: ['text', 'writing', 'writer'],
     dev: ['developer', 'developers', 'dev', 'coding', 'programming', 'programmer', 'code'], web: ['web', 'device', 'seo', 'network'], utility: ['utility', 'utilities', 'everyday', 'misc'],
+    home: ['home', 'house', 'repair', 'contractor', 'diy'],
   };
   const PET_WORDS = new Set(['dog', 'dogs', 'puppy', 'puppies', 'pup', 'cat', 'cats', 'kitten', 'kittens', 'kitty', 'pet', 'pets', 'whelping', 'whelp', 'canine', 'feline', 'doggy', 'doggo']);
   const CAT_FILLER = new Set(['owner', 'owners', 'lovers', 'parents', 'tool', 'tools', 'calculator', 'calculators', 'converter', 'converters', 'generator', 'generators', 'stuff', 'category', 'section']);

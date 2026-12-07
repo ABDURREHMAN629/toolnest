@@ -3,6 +3,30 @@ const path = require('path');
 const config = require('./site.config');
 const { CATEGORIES, TOOLS } = require('./site/assets/js/registry.js');
 const CONTENT = require('./content.js');
+const LINKMAP = require('./linkmap.js');
+// Internal linking map → one paragraph of in-text links at the end of each guide (before the small print).
+function linkPara(slug) {
+  const src = LINKMAP[slug];
+  if (!src) return '';
+  const html = src.replace(/\[\[([a-z0-9\-\/]+)(?:\|([^\]]+))?\]\]/g, (m, target, text) => {
+    if (target === slug) throw new Error('linkmap: ' + slug + ' links to itself');
+    if (target.startsWith('blog/')) {
+      if (!fs.existsSync(path.join(__dirname, target + '.js'))) throw new Error('linkmap: missing post ' + target + ' (from ' + slug + ')');
+      return '<a href="' + BASE + target + '">' + esc(text || target) + '</a>';
+    }
+    const t = TOOLS.find(x => x.slug === target);
+    if (!t) throw new Error('linkmap: unknown tool ' + target + ' (from ' + slug + ')');
+    if (NOINDEX.has(target)) throw new Error('linkmap: ' + target + ' is noindex (from ' + slug + ')');
+    return '<a href="' + BASE + target + '">' + esc(text || t.name) + '</a>';
+  });
+  return '\n      <p class="related-links">' + html + '</p>';
+}
+const withLinks = (slug, html) => {
+  const p = linkPara(slug);
+  if (!p) return html;
+  const i = html.lastIndexOf('<p class="small muted">');
+  return i > -1 ? html.slice(0, i).replace(/\s*$/, '') + p + '\n      ' + html.slice(i) : html + p;
+};
 const { TITLES, FAQ, NOINDEX } = require('./seo.js');
 // Blog articles: one module per post in ./blog — the file name is the URL slug (blog/<slug>.js → /blog/<slug>).
 const BLOG_DIR = path.join(__dirname, 'blog');
@@ -76,7 +100,7 @@ ${header()}${subnav}`;
 const PET = 'pet';
 const ZONE_KICKER = {
   pdf: '📄 Work with PDFs right in your browser', image: '🖼️ Edit, convert and compress images', media: '🎬 Convert, trim and record video and audio',
-  student: '🎓 For students and job seekers', finance: '💰 Money maths made simple', health: '❤️ Health and fitness numbers in seconds', pet: '🐾 For dog and cat owners',
+  student: '🎓 For students and job seekers', finance: '💰 Money maths made simple', health: '❤️ Health and fitness numbers in seconds', pet: '🐾 For dog and cat owners', home: '🏠 Know the cost before you call a contractor',
   math: '🧮 Calculators and converters for everyday maths', time: '⏰ Dates, timers and time zones', text: '✍️ Count, convert and clean up text',
   dev: '💻 Handy tools for developers and designers', web: '🌐 Test your connection, screen and keyboard', utility: '🧰 Small tools for everyday jobs',
 };
@@ -91,7 +115,7 @@ function zoneNav(c, current) {
   </div>
 </nav>`;
 }
-const isDogTool = t => /^(dog|puppy)/.test(t.slug);
+const isDogTool = t => /(^|-)(dog|puppy)-/.test(t.slug);
 
 function header() {
   const cats = CATEGORIES.map(c => `<a href="${BASE}${c.slug}"><span>${c.icon}</span>${esc(c.name)}</a>`).join('') + (POSTS.length ? `<a href="${BASE}blog"><span>📝</span>Blog &amp; guides</a>` : '');
@@ -162,8 +186,8 @@ function faqs(t) {
   const list = [...(FAQ[t.slug] || [])];
   if (['pdf', 'image', 'media'].includes(c.id)) {
     list.push([`Is there a file size limit?`, `There is no fixed limit, but very large files depend on your device's memory and speed. Files up to a few hundred MB usually work well on a modern computer.`]);
-  } else if (['finance', 'health', 'pet', 'math', 'student'].includes(c.id)) {
-    list.push([`How accurate is the ${n}?`, `${n} uses standard, widely accepted formulas and calculates instantly as you type. Results are for general information — for important ${c.id === 'health' ? 'medical' : c.id === 'pet' ? 'veterinary' : c.id === 'finance' ? 'financial' : 'academic'} decisions, please confirm with a qualified professional or your institution.`]);
+  } else if (['finance', 'health', 'pet', 'home', 'math', 'student'].includes(c.id)) {
+    list.push([`How accurate is the ${n}?`, `${n} uses standard, widely accepted formulas and calculates instantly as you type. Results are for general information — for important ${c.id === 'health' ? 'medical' : c.id === 'pet' ? 'veterinary' : c.id === 'home' ? 'building or budget' : c.id === 'finance' ? 'financial' : 'academic'} decisions, please confirm with a qualified professional or your institution.`]);
   }
   return list;
 }
@@ -174,22 +198,32 @@ const BENEFITS = {
 
 // Related-tool links: target → [query it was chosen for (not shown), pages that link to it].
 // The link text is the tool's own name — exact-match keyword anchors read as manipulative.
+// Refreshed 2026-12-07 from Search Console (last 90 days): pages Google ranks ~10-30 (page 2-3),
+// linked from related tools with the search query as anchor text. Re-check positions in GSC and update.
 const BOOST = {
-  'average-calculator': ['average calculator', ['percentage-calculator', 'gpa-calculator', 'grade-calculator', 'cgpa-calculator', 'fraction-calculator', 'attendance-calculator']],
-  'grade-calculator': ['grade calculator', ['gpa-calculator', 'cgpa-calculator', 'percentage-calculator', 'average-calculator', 'attendance-calculator']],
-  'currency-converter': ['currency converter calculator', ['salary-calculator', 'tip-calculator', 'discount-calculator', 'percentage-calculator', 'loan-calculator', 'invoice-generator']],
-  'keyword-density-checker': ['keyword density calculator', ['word-counter', 'character-counter', 'meta-tag-generator', 'slug-generator', 'case-converter']],
-  'case-converter': ['online case converter', ['word-counter', 'character-counter', 'text-repeater', 'sort-lines', 'slug-generator', 'keyword-density-checker']],
-  'robots-txt-generator': ['robots.txt generator', ['meta-tag-generator', 'slug-generator', 'favicon-generator', 'utm-builder', 'code-minifier', 'keyword-density-checker']],
-  'words-to-minutes': ['words to minutes converter', ['word-counter', 'character-counter', 'text-to-speech', '5-minute-typing-test', 'keyword-density-checker']],
-  'color-picker': ['color calculator online', ['css-gradient-generator', 'image-color-picker', 'favicon-generator', 'photo-filters']],
+  'percentage-calculator': ['percentage calculator', ['fraction-calculator', 'discount-calculator', 'profit-margin-calculator']],      // 10.6
+  'photo-filters': ['photo filters online', ['collage-maker', 'watermark-image', 'crop-image']],                                     // 10.8
+  'meme-generator': ['meme generator', ['photo-filters', 'collage-maker', 'image-splitter']],                                        // 11.4
+  'sleep-calculator': ['sleep calculator', ['water-intake-calculator', 'bmr-calculator', 'alarm-clock']],                             // 12.2
+  'find-and-replace': ['find and replace text online', ['remove-duplicate-lines', 'remove-line-breaks', 'text-compare']],            // 13.2
+  'regex-tester': ['regex tester', ['json-formatter', 'code-minifier', 'sql-formatter']],                                           // 13.8
+  'grade-calculator': ['grade calculator', ['gpa-calculator', 'cgpa-calculator', 'attendance-calculator']],                         // query 14.5
+  'currency-converter': ['currency converter calculator', ['salary-calculator', 'tip-calculator', 'loan-calculator']],               // query 15.2
+  'pregnancy-calculator': ['pregnancy calculator', ['ovulation-calculator', 'ideal-weight-calculator', 'date-calculator']],          // 15.6
+  'average-calculator': ['online average calculator', ['percentage-calculator', 'scientific-calculator', 'cgpa-to-percentage']],    // 16.5
+  'favicon-generator': ['favicon generator', ['meta-tag-generator', 'image-to-base64', 'svg-to-png']],                               // 16.8
+  'slug-generator': ['url slug generator', ['url-encode-decode', 'utm-builder', 'meta-tag-generator']],                              // 16.8
+  'keyword-density-checker': ['keyword density calculator', ['word-counter', 'character-counter', 'slug-generator']],                // query 17.7
+  'text-to-speech': ['text to speech online', ['speech-to-text', 'voice-recorder', 'words-to-minutes']],                             // 17.8
+  'gst-calculator': ['online GST calculator', ['discount-calculator', 'invoice-generator', 'profit-margin-calculator']],              // 20.6
+  'case-converter': ['case converter', ['word-counter', 'fancy-text-generator', 'reverse-text']],                                    // 27.1
 };
 const boostLinks = {};
 for (const [target, [anchor, sources]] of Object.entries(BOOST)) for (const s of sources) (boostLinks[s] = boostLinks[s] || []).push([target, anchor]);
 
 // Calculators other sites may embed in an iframe (/embed/<slug>). The visible credit link under the
 // iframe in the copied code is what earns the backlink. Embed pages are noindex and kept out of the sitemap.
-const EMBED_CATS = ['student', 'finance', 'health', 'pet', 'math', 'time', 'text'];
+const EMBED_CATS = ['student', 'finance', 'health', 'pet', 'home', 'math', 'time', 'text'];
 const NO_EMBED = ['resume-builder', 'ats-resume-checker', 'text-to-handwriting', 'online-notepad'];
 const embeddable = t => !t.of && EMBED_CATS.includes(t.cat) && !NO_EMBED.includes(t.slug);
 const embedCode = t => `<iframe src="${SITE}/embed/${t.slug}" title="${esc(t.name)}" width="100%" height="620" style="border:1px solid #e5e7eb;border-radius:12px;max-width:760px" loading="lazy"></iframe>
@@ -245,9 +279,9 @@ for (const t of TOOLS) {
       <h2>How to use the ${esc(t.name)}</h2>
       <ol class="steps">${t.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
 ${CONTENT[t.slug] ? '' : `      <h2>About this tool</h2>
-      <p>${esc(t.desc)} ${esc(t.name)} is part of ${esc(config.name)}'s collection of free ${esc(c.name.toLowerCase())}.</p>`}${CONTENT[t.slug] || ''}${(g => g.length ? `
+      <p>${esc(t.desc)} ${esc(t.name)} is part of ${esc(config.name)}'s collection of free ${esc(c.name.toLowerCase())}.</p>`}${CONTENT[t.slug] ? withLinks(t.slug, CONTENT[t.slug]) : ''}${(g => g.length ? `
       <p class="related-guides">📝 <strong>Related guide${g.length > 1 ? 's' : ''}:</strong> ${g.map(p => `<a href="${BASE}blog/${p.slug}">${esc(p.title)}</a>`).join(' · ')}</p>` : '')(postsFor(t.slug, base.slug))}${boostLinks[t.slug] ? `
-      <p class="related-guides">🔗 <strong>You may also need:</strong> ${boostLinks[t.slug].map(([s]) => `<a href="${BASE}${s}">${esc(toolBySlug[s].name)}</a>`).join(' · ')}</p>` : ''}
+      <p class="related-guides">🔗 <strong>You may also need:</strong> ${boostLinks[t.slug].map(([s, a]) => `<a href="${BASE}${s}">${esc(a.charAt(0).toUpperCase() + a.slice(1))}</a>`).join(' · ')}</p>` : ''}
 ${fq.length ? `      <h2>Frequently asked questions</h2>
       <div class="faq">${fq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>` : ''}
     </article>

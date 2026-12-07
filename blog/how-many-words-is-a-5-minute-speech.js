@@ -2,8 +2,10 @@ module.exports = {
   title: 'How Many Words Is a 5-Minute Speech? (Chart for 1 to 60 Minutes)',
   desc: 'A 5-minute speech is about 650 words at an average pace of 130 words per minute. See a chart for 1–60 minute speeches, common speech lengths and how to time yours.',
   date: '2026-10-26',
+  updated: '2026-12-07',
   tools: ['words-to-minutes', 'word-counter', 'stopwatch'],
   faq: [
+    ['How many words is a 3–5 minute speech?', 'About 390 to 650 words at an average pace of 130 words per minute. If you speak slowly it is 300 to 500 words; if you speak fast, 480 to 800.'],
     ['How many words is a 3-minute speech?', 'About 390 words at an average pace of 130 words per minute — anywhere from 300 words if you speak slowly to 480 words if you speak fast.'],
     ['How many words is a 10-minute speech?', 'About 1,300 words at 130 words per minute, or 1,000 to 1,600 words depending on how fast you speak.'],
     ['How long is a 1,000-word speech?', 'About 7 minutes 40 seconds at an average pace of 130 words per minute. A fast speaker finishes in about 6 minutes 15 seconds; a slow one takes about 10 minutes.'],
@@ -35,6 +37,26 @@ module.exports = {
 </tbody></table></div>
 <p>Want an exact figure for your own script and pace? Paste your text into the converter and it counts the words for you.</p>
 {{tool:words-to-minutes}}
+
+<h2>How many words is a 3–5 minute speech?</h2>
+<p>Many assignments and events give a range rather than a single length — "speak for 3 to 5 minutes". At an average pace of 130 words per minute, that is <strong>about 390 to 650 words</strong>. A slow speaker fills the range with 300–500 words; a fast one needs 480–800.</p>
+<p>The safest target is the middle of the range: around <strong>500–550 words</strong>, which takes roughly 4 minutes at a normal pace. That leaves room to slow down, pause for reactions or add a line on the day without going over 5 minutes, and you won't finish under 3 minutes even if nerves make you speak faster.</p>
+
+<h2>How many pages is a speech?</h2>
+<p>Page counts depend on font, size and spacing, so treat them as estimates. With a standard 12-point font and normal margins, a single-spaced page holds about 500 words and a double-spaced page about 250 words. At 130 words per minute:</p>
+<div class="table-wrap"><table class="table">
+<thead><tr><th>Speech length</th><th class="num">Words</th><th class="num">Pages (single-spaced)</th><th class="num">Pages (double-spaced)</th></tr></thead>
+<tbody>
+<tr><td>1 minute</td><td class="num">130</td><td class="num">¼</td><td class="num">½</td></tr>
+<tr><td>2 minutes</td><td class="num">260</td><td class="num">½</td><td class="num">1</td></tr>
+<tr><td>3 minutes</td><td class="num">390</td><td class="num">¾</td><td class="num">1½</td></tr>
+<tr><td>4 minutes</td><td class="num">520</td><td class="num">1</td><td class="num">2</td></tr>
+<tr><td><strong>5 minutes</strong></td><td class="num">650</td><td class="num"><strong>1⅓</strong></td><td class="num"><strong>2⅔</strong></td></tr>
+<tr><td>10 minutes</td><td class="num">1,300</td><td class="num">2½</td><td class="num">5¼</td></tr>
+<tr><td>15 minutes</td><td class="num">1,950</td><td class="num">4</td><td class="num">8</td></tr>
+<tr><td>30 minutes</td><td class="num">3,900</td><td class="num">8</td><td class="num">15½</td></tr>
+</tbody></table></div>
+<p>If you print your speech to read from, a larger font (14–16 point) and double spacing make it easier to keep your place — but then each page holds fewer words, so a 5-minute speech may run to four or five pages. For converting any word count to pages, see <a href="/blog/how-many-pages-is-1000-words">how many pages is 1,000 words</a>.</p>
 
 <h2>How long is a speech of a given word count?</h2>
 <p>Going the other way, divide the number of words by your pace. At 130 words per minute:</p>

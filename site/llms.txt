@@ -129,7 +129,7 @@ BMI, calorie, BMR, body fat, ideal weight, pregnancy, ovulation and sleep calcul
 
 ## Pet Calculators
 
-Dog and cat calculators: how much to feed, age in human years, pregnancy due dates, chocolate toxicity, puppy adult weight, ideal weight and water intake.
+Dog, cat and rabbit calculators: how much to feed, age in human years, pregnancy due dates, chocolate toxicity, puppy adult weight, ideal weight and water intake.
 
 - [Dog Food Calculator](https://www.webtoolnest.com/dog-food-calculator): Work out how much to feed your dog each day — calories, cups or grams per meal — from weight, age and activity, using the vet RER formula.
 - [Cat Food Calculator](https://www.webtoolnest.com/cat-food-calculator): Find how much wet and dry food your cat needs each day, in cans and cups, from its weight and life stage.
@@ -144,16 +144,22 @@ Dog and cat calculators: how much to feed, age in human years, pregnancy due dat
 - [Dog Heat Cycle Calculator](https://www.webtoolnest.com/dog-heat-cycle-calculator): Track your dog’s heat: today’s stage, the most fertile days and when the next heat is due, by breed size.
 - [Raw Dog Food Calculator](https://www.webtoolnest.com/raw-dog-food-calculator): How much raw food to feed your dog or puppy each day, with a prey model (80/10/5/5) or BARF breakdown of meat, bone and organ.
 - [Kitten Weight Calculator](https://www.webtoolnest.com/kitten-weight-calculator): Is my kitten a healthy weight? Compare it with typical weights by age and estimate how big it will get as an adult.
+- [Rabbit Food Calculator](https://www.webtoolnest.com/rabbit-food-calculator): How much hay, pellets, leafy greens, fruit and water your rabbit needs each day, by weight and age, based on House Rabbit Society guidelines.
 - [Dog Water Intake Calculator](https://www.webtoolnest.com/dog-water-intake-calculator): How much water should your dog drink a day? Get a daily range and check whether your dog is drinking too much.
 
 ## Home Repair Calculators
 
-Estimate home repair costs before you call a contractor: crawl space encapsulation, mold remediation and foundation repair, plus a vapor barrier materials calculator.
+Estimate home repair costs before you call a contractor: basement waterproofing, French drains, sump pumps, radon mitigation, gutters, crawl space encapsulation, mold remediation and foundation repair.
 
 - [Crawl Space Encapsulation Cost Calculator](https://www.webtoolnest.com/crawl-space-encapsulation-cost-calculator): Estimate what crawl space encapsulation costs for your home: vapor barrier, sealing, dehumidifier, insulation and drainage, with a line-by-line breakdown.
 - [Mold Remediation Cost Calculator](https://www.webtoolnest.com/mold-remediation-cost-calculator): Estimate mold removal costs by area, location and severity — bathroom, basement, attic, crawl space or inside walls — plus testing and repairs.
 - [Foundation Repair Cost Calculator](https://www.webtoolnest.com/foundation-repair-cost-calculator): Estimate foundation repair costs: crack sealing, piers, carbon fiber straps or wall anchors for bowing walls, and slab lifting.
 - [Vapor Barrier Calculator](https://www.webtoolnest.com/vapor-barrier-calculator): Work out how much vapor barrier, how many rolls and how much seam tape you need for a crawl space or under a concrete slab.
+- [Basement Waterproofing Cost Calculator](https://www.webtoolnest.com/basement-waterproofing-cost-calculator): Estimate basement waterproofing costs: interior sealant, an interior drainage system with a sump pump, or exterior excavation, plus crack injection and a dehumidifier.
+- [French Drain Cost Calculator](https://www.webtoolnest.com/french-drain-cost-calculator): Estimate what a French drain costs per foot in the yard, along the foundation or inside the basement, plus the gravel, pipe and fabric you need to build one yourself.
+- [Sump Pump Installation Cost Calculator](https://www.webtoolnest.com/sump-pump-installation-cost-calculator): Estimate the cost to install a new sump pit and pump or replace an old pump, with battery or water-powered backup, and see which horsepower you need.
+- [Radon Mitigation Cost Calculator](https://www.webtoolnest.com/radon-mitigation-cost-calculator): Estimate radon mitigation costs for a basement, slab or crawl space, check your test result against the EPA action level, and see what the fan costs to run.
+- [Gutter Cost Calculator](https://www.webtoolnest.com/gutter-cost-calculator): Estimate the cost of new gutters by length, material and number of stories — vinyl, seamless aluminum, steel, zinc or copper — with downspouts and gutter guards.
 
 ## Math & Converters
 

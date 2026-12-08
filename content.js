@@ -3931,6 +3931,25 @@ Sitemap: https://example.com/wp-sitemap.xml</pre>
       <h2>If your kitten is small</h2>
       <p>Kittens vary, and a small but steadily growing kitten is usually fine. Being well under the typical range can be a sign of worms, fleas, an infection or not getting enough food — your vet can check. Steady gain from week to week matters more than matching a chart exactly.</p>
       <p class="small muted">For general information only. The adult estimate has a margin of about 15% either way.</p>`,
+  'rabbit-food-calculator': `
+      <h2>How much to feed a rabbit</h2>
+      <p>Enter your rabbit's weight, choose its age and say whether it is underweight, ideal or overweight. The calculator shows daily amounts of hay, pellets, leafy greens, fruit and water, plus weekly totals to help with shopping. The amounts follow the feeding guidelines of the House Rabbit Society.</p>
+      <h2>Hay comes first</h2>
+      <p>Hay should make up about 80–85% of what an adult rabbit eats. Grass hays such as timothy, orchard or meadow hay should be available all day; a good guide is a pile about the size of your rabbit every day. Chewing hay wears down a rabbit's teeth, which grow all its life, and the fibre keeps the gut moving.</p>
+      <h2>Pellets: a small daily amount</h2>
+      <ul>
+        <li><strong>Up to 6 lb (2.7 kg):</strong> 1/8–1/4 cup a day.</li>
+        <li><strong>6–10 lb (2.7–4.5 kg):</strong> 1/4–1/2 cup a day.</li>
+        <li><strong>Over 10 lb:</strong> no more than 1/2 cup a day.</li>
+      </ul>
+      <p>Choose plain timothy-based pellets without seeds, dried fruit or coloured pieces. Overweight rabbits should get the lower amount; underweight rabbits the higher one, after a vet check.</p>
+      <h2>Leafy greens and treats</h2>
+      <p>Adults need at least one packed cup of leafy greens for every 2 lb of body weight each day — for example romaine lettuce, coriander, parsley, basil, dill and bok choy. Use three or more kinds and add new ones one at a time. Fruit is a treat: no more than one tablespoon per 2 lb a day.</p>
+      <h2>Young and older rabbits</h2>
+      <p>Rabbits under 7 months can eat unlimited alfalfa hay and alfalfa pellets to support growth. From 7 months to a year, switch gradually to grass hay and timothy pellets and cut pellets to about 1/2 cup per 6 lb. Older rabbits usually stay on the adult diet; if they lose weight, ask a vet whether to add more pellets.</p>
+      <h2>Water</h2>
+      <p>Rabbits drink about 50–150 ml per kg of body weight a day — more in hot weather and on dry food. Always provide fresh water; many rabbits drink more from a heavy bowl than from a bottle.</p>
+      <p class="small muted">For general information only. A rabbit that stops eating or stops passing droppings for 12 hours needs a vet urgently.</p>`,
   'crawl-space-encapsulation-cost-calculator': `
       <h2>What will encapsulating my crawl space cost?</h2>
       <p>Enter the length and width of your crawl space and the height of its walls, choose a vapor barrier and describe the current condition. Then tick the extras you need — a dehumidifier, wall insulation, debris removal, mold treatment or a sump pump. The calculator gives a cost range, the price per square foot of floor, a line-by-line breakdown and a materials-only figure if you plan to do it yourself.</p>
@@ -4028,4 +4047,95 @@ Sitemap: https://example.com/wp-sitemap.xml</pre>
       </ul>
       <p>Hiring the job out instead? The <a href="/crawl-space-encapsulation-cost-calculator">Crawl Space Encapsulation Cost Calculator</a> estimates the installed price.</p>
       <p class="small muted">Material prices are typical US retail ranges and change often.</p>`,
+  'basement-waterproofing-cost-calculator': `
+      <h2>How the estimate works</h2>
+      <p>Enter the size of your basement, its wall height and how many walls let water in. The calculator works out the length and area of wall to treat, prices the method you choose, and adds crack injection, a sump pump, a dehumidifier or outside drainage fixes if you tick them. Every line of the estimate is shown, so you can compare it with a contractor's quote.</p>
+      <h2>The three main methods</h2>
+      <ul>
+        <li><strong>Interior sealant or waterproof coating — $3–$9 per sq ft of wall.</strong> Works for walls that feel damp or show white powder (efflorescence), but not for water that runs in.</li>
+        <li><strong>Interior drainage system — $40–$100 per linear foot.</strong> A channel is cut along the floor beside the wall, perforated pipe is laid in gravel, and the water is led to a sump pump. This is the most common fix for water seeping in where the wall meets the floor.</li>
+        <li><strong>Exterior waterproofing — $80–$200 per linear foot.</strong> The soil is dug out down to the footings, the wall is coated with a membrane and a footing drain is added. It costs the most, but it keeps water off the wall entirely.</li>
+      </ul>
+      <h2>Find the cause first</h2>
+      <p>Many wet basements are caused by water dumped right beside the house. Before paying for a big system, check that gutters are clear, downspouts discharge at least 4–6 ft from the wall, and the ground slopes away from the foundation. Water that appears only during heavy rain often points to these problems. Water that rises from the floor or stays for days suggests a high water table, which usually needs drainage and a sump pump.</p>
+      <h2>Example</h2>
+      <p>A 40 × 30 ft basement with two leaking walls has about 70 ft of wall to treat. An interior drainage system at $40–$100 per foot comes to $2,800–$7,000. With one crack injected and a new sump pump, the total is about $4,000–$10,000.</p>
+      <h2>Getting quotes</h2>
+      <p>Ask at least three contractors to put in writing which walls they will treat, where the water goes, whether a sump pump and battery backup are included, and how long the warranty lasts — good systems come with a transferable lifetime warranty.</p>
+      <p class="small muted">Prices are US national averages from 2024–2025 cost guides and vary by region and access.</p>`,
+  'french-drain-cost-calculator': `
+      <h2>What this calculator does</h2>
+      <p>Choose where the drain is going — the yard, along the outside of the foundation or inside the basement — and enter its length, depth and width. You get the installed price range, plus the materials for doing it yourself: tons of drain rock, feet of perforated pipe and square feet of filter fabric. It also shows how much the drain must fall over its length.</p>
+      <h2>French drain cost per foot</h2>
+      <ul>
+        <li><strong>Yard or lawn drain:</strong> about $15–$35 per foot installed.</li>
+        <li><strong>Exterior footing drain along the foundation:</strong> about $25–$60 per foot, because the trench is deeper and sits next to the house.</li>
+        <li><strong>Interior basement drain:</strong> about $40–$100 per foot, because the concrete floor has to be cut and patched.</li>
+      </ul>
+      <p>Cutting through a driveway or patio, a long run to a distant outlet, rocky soil or tree roots all raise the price.</p>
+      <h2>How much gravel do you need?</h2>
+      <p>The calculator multiplies the trench length, width and depth, leaves room for soil or sod on top, and subtracts the space taken up by the 4 in pipe. Washed drain rock weighs about 1.4 tons per cubic yard. A 50 ft trench that is 12 in wide and 18 in deep, with 4 in of soil on top, needs about 2 cubic yards, or roughly 2.8 tons.</p>
+      <h2>Building one yourself</h2>
+      <ol>
+        <li>Call 811 so buried cables and pipes are marked.</li>
+        <li>Dig the trench so it falls at least 1 in every 8 ft (a 1% slope) toward the outlet.</li>
+        <li>Line the trench with filter fabric, leaving enough on each side to wrap over the top.</li>
+        <li>Add 2–3 in of rock, lay the perforated pipe with the holes facing down, and cover it with rock.</li>
+        <li>Fold the fabric over, then finish with soil and sod or decorative stone.</li>
+      </ol>
+      <p>The water has to go somewhere: a lower part of the yard, the street where allowed, a dry well or a pop-up emitter. A drain with no proper outlet just moves the puddle.</p>
+      <p class="small muted">Installed prices are US national averages from 2024–2025 cost guides. Material prices vary by supplier.</p>`,
+  'sump-pump-installation-cost-calculator': `
+      <h2>How to use it</h2>
+      <p>Choose whether you need a brand-new sump pit or are replacing a pump in an existing one, pick the pump type and enter the lift height — the vertical distance from the bottom of the pit to where the pipe leaves the house. Add backups or an electrical outlet if needed. The calculator totals each part of the job and suggests a pump size for your lift.</p>
+      <h2>What a sump pump installation costs</h2>
+      <ul>
+        <li><strong>Replacing a pump:</strong> about $400–$1,000 with the pump, check valve and labour.</li>
+        <li><strong>New pit in a concrete basement:</strong> about $1,200–$3,000, because the floor has to be cut, a pit dug and lined, and the concrete patched.</li>
+        <li><strong>New pit in a dirt crawl space:</strong> less, since there is no concrete to cut.</li>
+      </ul>
+      <h2>Pedestal or submersible?</h2>
+      <p>A <strong>pedestal pump</strong> sits above the pit with the motor out of the water. It is cheaper and easy to service but louder. A <strong>submersible pump</strong> sits in the pit, is quieter, handles more water and usually lasts longer, which is why most new installations use one.</p>
+      <h2>What size pump do you need?</h2>
+      <p>Horsepower matters most when water has to be lifted high. As a rule of thumb, a 1/3 hp pump handles up to about 10 ft of lift, 1/2 hp up to about 15 ft, and 3/4 hp up to about 25 ft. Homes with a high water table or a pump that runs constantly in spring also benefit from a larger pump.</p>
+      <h2>Backups</h2>
+      <p>Storms that bring heavy rain also cut the power. A <strong>battery backup pump</strong> takes over when the main pump loses power or fails; a <strong>water-powered backup</strong> uses city water pressure and needs no battery, but does not work on a well.</p>
+      <p>Discharge the water at least 10–20 ft from the house, away from neighbours, and never into the sewer where your town forbids it.</p>
+      <p class="small muted">Prices are US national averages from 2024–2025 cost guides.</p>`,
+  'radon-mitigation-cost-calculator': `
+      <h2>How to use it</h2>
+      <p>Enter your radon test result in pCi/L or Bq/m³, the type of foundation and the footprint of the house. Choose how the pipe will run and whether to seal cracks and retest afterwards. You get an estimate for the system, what your result means, and what the fan will cost to run each year.</p>
+      <h2>What do the numbers mean?</h2>
+      <ul>
+        <li><strong>4 pCi/L (148 Bq/m³) or higher:</strong> the US EPA recommends fixing the home.</li>
+        <li><strong>2–4 pCi/L:</strong> the EPA suggests considering mitigation, since there is no known safe level.</li>
+        <li><strong>Below 2 pCi/L:</strong> low; retest every few years or after major renovations.</li>
+      </ul>
+      <p>Many countries use the WHO reference level of 100 Bq/m³, about 2.7 pCi/L. One pCi/L equals 37 Bq/m³.</p>
+      <h2>How radon mitigation works</h2>
+      <p>The most common system is <strong>sub-slab depressurization</strong>. A hole is drilled through the basement floor or slab, a pipe is fitted, and a small fan pulls the soil gas from under the house and vents it above the roof line. It typically reduces radon by up to 99% and costs $800–$2,500. In a crawl space with a dirt floor, a heavy plastic membrane is sealed over the ground first and the fan draws from under it, so the price rises with the crawl space area.</p>
+      <h2>Running costs</h2>
+      <p>The fan runs all the time. Most use 50–100 watts, or about 440–880 kWh a year — roughly $75–$150 at 17 cents per kWh. Fans usually last 5–10 years and cost $250–$600 to replace.</p>
+      <h2>Choosing a contractor</h2>
+      <p>Use a certified radon mitigation professional (NRPP or NRSB in the US). Ask how many suction points they plan, where the pipe and fan will go, and whether a post-installation test is included. Retest after the system has run for at least 24 hours, and again every two years.</p>
+      <p class="small muted">Prices are US national averages from 2024–2025 cost guides. This tool does not replace a radon test.</p>`,
+  'gutter-cost-calculator': `
+      <h2>How the estimate works</h2>
+      <p>Enter the total length of gutter you need, the number of stories, the material and the size. The calculator adds one downspout for about every 35 ft of gutter (at least two), each running down the full height of the house, and then any gutter guards and removal of the old system you choose.</p>
+      <h2>Gutter prices per foot, installed</h2>
+      <ul>
+        <li><strong>Vinyl:</strong> about $4–$8. Cheapest, but can crack in hard frosts and sag in heat.</li>
+        <li><strong>Seamless aluminum:</strong> about $8–$14. The most popular choice — formed on site in one piece, so there are no joints to leak.</li>
+        <li><strong>Galvanized steel:</strong> about $9–$18. Strong, but rusts once the coating wears.</li>
+        <li><strong>Zinc:</strong> about $20–$35. Long-lasting, with a matte grey look.</li>
+        <li><strong>Copper:</strong> about $25–$40. Lasts 50 years or more and turns green over time.</li>
+      </ul>
+      <p>Two-story homes cost about 15% more and three-story homes about 30% more, because of ladders, safety equipment and longer downspouts.</p>
+      <h2>5-inch or 6-inch gutters?</h2>
+      <p>Most homes use 5 in K-style gutters. Six-inch gutters carry around 40% more water, so they suit large or steep roofs, metal roofs and places with heavy downpours. They cost about 10–20% more.</p>
+      <h2>Measuring</h2>
+      <p>Measure every roof edge where water drips off. For a simple hip roof that is roughly the house perimeter; a gable roof only needs gutters on the two long sides. Add a few feet for corners and end caps.</p>
+      <h2>Are gutter guards worth it?</h2>
+      <p>If trees overhang the roof, guards cut down on cleaning. Simple screens are cheap but still clog with small debris; micro-mesh guards cost more but keep out pine needles and seeds. Either way, check the gutters once a year.</p>
+      <p class="small muted">Prices are US national averages from 2024–2025 cost guides and vary by region.</p>`,
 };

@@ -97,7 +97,7 @@
     kaaba: 'qibla', makkah: 'qibla', mecca: 'qibla', namaz: 'qibla', prayer: 'qibla', salah: 'qibla', ampm: 'military', timesheet: 'decimal hours', payroll: 'decimal',
     presentation: 'speech minutes',
     mould: 'mold', moldy: 'mold', mouldy: 'mold', mildew: 'mold', crawlspace: 'crawl space', encapsulate: 'encapsulation', encapsulating: 'encapsulation', vapour: 'vapor', underlayment: 'vapor barrier', poly: 'vapor barrier', sheeting: 'vapor barrier',
-    foundations: 'foundation', piers: 'pier foundation', piering: 'pier foundation', basement: 'foundation mold', bowing: 'foundation wall', season: 'heat cycle', estrus: 'heat cycle', barf: 'raw', thirsty: 'water', hydration: 'water',
+    foundations: 'foundation', piers: 'pier foundation', piering: 'pier foundation', basement: 'basement waterproofing', waterproof: 'waterproofing', waterproofing: 'waterproofing', leaking: 'waterproofing', gutters: 'gutter', downspout: 'gutter', downspouts: 'gutter', sump: 'sump pump', bunny: 'rabbit', bunnies: 'rabbit', rabbits: 'rabbit', bowing: 'foundation wall', season: 'heat cycle', estrus: 'heat cycle', barf: 'raw', thirsty: 'water', hydration: 'water',
     kitten: 'cat kitten', kittens: 'cat kitten', kitty: 'cat', puppies: 'puppy dog', pup: 'puppy dog', doggy: 'dog', doggo: 'dog', canine: 'dog', feline: 'cat',
     feed: 'food feed', feeding: 'food feed', kibble: 'food dog', chow: 'food', meals: 'food',
     whelping: 'pregnancy dog', whelp: 'pregnancy dog', gestation: 'pregnancy', litter: 'pregnancy', mating: 'pregnancy', ovulate: 'ovulation', ovulating: 'ovulation',

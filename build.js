@@ -100,7 +100,7 @@ ${header()}${subnav}`;
 const PET = 'pet';
 const ZONE_KICKER = {
   pdf: '📄 Work with PDFs right in your browser', image: '🖼️ Edit, convert and compress images', media: '🎬 Convert, trim and record video and audio',
-  student: '🎓 For students and job seekers', finance: '💰 Money maths made simple', health: '❤️ Health and fitness numbers in seconds', pet: '🐾 For dog and cat owners', home: '🏠 Know the cost before you call a contractor',
+  student: '🎓 For students and job seekers', finance: '💰 Money maths made simple', health: '❤️ Health and fitness numbers in seconds', pet: '🐾 For dog, cat and rabbit owners', home: '🏠 Know the cost before you call a contractor',
   math: '🧮 Calculators and converters for everyday maths', time: '⏰ Dates, timers and time zones', text: '✍️ Count, convert and clean up text',
   dev: '💻 Handy tools for developers and designers', web: '🌐 Test your connection, screen and keyboard', utility: '🧰 Small tools for everyday jobs',
 };
@@ -116,6 +116,7 @@ function zoneNav(c, current) {
 </nav>`;
 }
 const isDogTool = t => /(^|-)(dog|puppy)-/.test(t.slug);
+const isCatTool = t => /(^|-)(cat|kitten)-/.test(t.slug);
 
 function header() {
   const cats = CATEGORIES.map(c => `<a href="${BASE}${c.slug}"><span>${c.icon}</span>${esc(c.name)}</a>`).join('') + (POSTS.length ? `<a href="${BASE}blog"><span>📝</span>Blog &amp; guides</a>` : '');
@@ -354,7 +355,8 @@ for (const c of CATEGORIES) {
     <div class="chips">${pet ? '<a class="chip" href="#dogs">🐶 Dog tools</a><a class="chip" href="#cats">🐱 Cat tools</a>' : top.map(t => `<a class="chip" href="${BASE}${t.slug}">${t.icon} ${esc(t.name)}</a>`).join('')}</div>
   </section>
 ${pet ? `  <section class="home-section" id="dogs"><div class="section-head"><h2>🐶 For your dog</h2></div><div class="tool-grid">${list.filter(isDogTool).map(card).join('')}</div></section>
-  <section class="home-section" id="cats"><div class="section-head"><h2>🐱 For your cat</h2></div><div class="tool-grid">${list.filter(t => !isDogTool(t)).map(card).join('')}</div></section>`
+  <section class="home-section" id="cats"><div class="section-head"><h2>🐱 For your cat</h2></div><div class="tool-grid">${list.filter(isCatTool).map(card).join('')}</div></section>
+  ${list.some(t => !isDogTool(t) && !isCatTool(t)) ? `<section class="home-section" id="other-pets"><div class="section-head"><h2>🐰 Rabbits and other pets</h2></div><div class="tool-grid">${list.filter(t => !isDogTool(t) && !isCatTool(t)).map(card).join('')}</div></section>` : ''}`
   : `  <section class="home-section"><div class="section-head"><h2>All ${list.length} ${esc(c.name)}</h2></div><div class="tool-grid">${list.map(card).join('')}</div></section>`}
   <p class="small muted center-text" style="margin-top:32px">Looking for something else? <a href="${BASE}">Browse all ${COUNT}+ free tools</a></p>
 </main>

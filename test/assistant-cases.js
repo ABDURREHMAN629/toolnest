@@ -208,4 +208,12 @@ window.ASSISTANT_CASES.push(
   ['how much vapor barrier do i need', 'vapor-barrier-calculator'],
   ['crawl space plastic sheeting rolls', 'vapor-barrier-calculator'],
   ['home repair calculators', 'cat:home'],
+  ['basement waterproofing cost', 'basement-waterproofing-cost-calculator'],
+  ['how much to waterproof a leaking basement', 'basement-waterproofing-cost-calculator'],
+  ['french drain cost per foot', 'french-drain-cost-calculator'],
+  ['sump pump replacement cost', 'sump-pump-installation-cost-calculator'],
+  ['radon mitigation cost', 'radon-mitigation-cost-calculator'],
+  ['new gutters cost', 'gutter-cost-calculator'],
+  ['how much should i feed my bunny', 'rabbit-food-calculator'],
+  ['rabbit hay and pellets per day', 'rabbit-food-calculator'],
 );

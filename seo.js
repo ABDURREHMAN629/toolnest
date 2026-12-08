@@ -210,6 +210,12 @@ const TITLES = {
   'mold-remediation-cost-calculator': "Mold Remediation Cost Calculator – Removal Cost by Area",
   'foundation-repair-cost-calculator': "Foundation Repair Cost Calculator – Piers, Cracks & Walls",
   'vapor-barrier-calculator': "Vapor Barrier Calculator – Crawl Space & Slab Rolls Needed",
+  'basement-waterproofing-cost-calculator': "Basement Waterproofing Cost Calculator – Interior & Exterior",
+  'french-drain-cost-calculator': "French Drain Cost Calculator – Cost per Foot & Gravel Needed",
+  'sump-pump-installation-cost-calculator': "Sump Pump Installation Cost Calculator – New or Replacement",
+  'radon-mitigation-cost-calculator': "Radon Mitigation Cost Calculator – System Cost & pCi/L Check",
+  'gutter-cost-calculator': "Gutter Cost Calculator – Installation Cost per Foot",
+  'rabbit-food-calculator': "Rabbit Food Calculator – How Much Hay, Pellets & Greens",
 };
 
 const FAQ = {
@@ -398,6 +404,11 @@ const FAQ = {
     ["How much weight should a newborn kitten gain a day?","About 10–15 g (⅓–½ oz) a day in the first weeks. Most kittens double their birth weight in 7–10 days."],
     ["When do cats stop growing?","Most domestic cats reach adult size around 12 months. Large breeds such as Maine Coons and Ragdolls keep growing until 3–4 years old."],
   ],
+  'rabbit-food-calculator': [
+    ["How much should I feed my rabbit a day?","Unlimited grass hay, at least 1 packed cup of leafy greens per 2 lb of body weight, 1/8–1/4 cup of pellets for rabbits up to 6 lb (1/4–1/2 cup for 6–10 lb), and no more than 1 tablespoon of fruit per 2 lb."],
+    ["How many pellets should a rabbit eat?","Adult rabbits need only a small amount: about 1/8–1/4 cup a day for a 5 lb rabbit. Rabbits under 7 months can have unlimited alfalfa pellets."],
+    ["What percentage of a rabbit's diet should be hay?","About 80–85%. Hay keeps a rabbit's teeth worn down and its gut moving, so it should always be available."],
+  ],
   'crawl-space-encapsulation-cost-calculator': [
     ["How much does crawl space encapsulation cost?","A basic job usually costs about $3–$7 per square foot of floor — roughly $3,000–$7,000 for a 1,000 sq ft crawl space — plus about $1,200–$3,000 if you add a dehumidifier. Wet crawl spaces that need drainage and a sump pump cost more."],
     ["Is crawl space encapsulation worth it?","In humid climates it usually is: it stops ground moisture, musty smells and mold, protects floor joists, and can make floors warmer and the house more comfortable."],
@@ -417,6 +428,31 @@ const FAQ = {
     ["How much vapor barrier do I need for my crawl space?","Floor area plus the walls you cover, plus 10–15% for overlaps and waste. A 40 × 28 ft crawl space with the liner run 2 ft up the walls has about 1,390 sq ft to cover, or about 1,530 sq ft with 10% extra."],
     ["What thickness vapor barrier is best for a crawl space?","12–20 mil reinforced liners are the usual choice because they resist tears. 6 mil plastic meets minimum code as a ground cover but punctures easily."],
     ["How much should vapor barrier seams overlap?","Lap seams at least 6 in under concrete slabs and about 12 in in crawl spaces, then seal them with seam tape."],
+  ],
+  'basement-waterproofing-cost-calculator': [
+    ["How much does basement waterproofing cost?","Most homeowners pay $2,500–$10,000. Interior sealants cost $3–$9 per sq ft of wall, interior drainage systems $40–$100 per linear foot plus a sump pump, and exterior excavation $80–$200 per linear foot."],
+    ["Is interior or exterior basement waterproofing better?","Exterior waterproofing stops water before it reaches the wall but needs digging down to the footings, so it costs the most. Interior drainage handles water that has already come through and is the most common fix. Sealants only stop dampness."],
+    ["Can I waterproof a basement myself?","You can apply sealant to damp walls, extend downspouts and regrade soil away from the house. Drainage systems and exterior membranes need excavation, concrete cutting and a sump pump, so most people hire a contractor."],
+  ],
+  'french-drain-cost-calculator': [
+    ["How much does a French drain cost per foot?","Yard drains usually cost $15–$35 per foot installed, drains along the foundation $25–$60, and interior basement drains $40–$100 per foot."],
+    ["How much gravel do I need for a French drain?","Multiply the trench length × width × depth (in feet), subtract the space taken by the pipe and divide by 27 for cubic yards. A 50 ft trench 12 in wide and 18 in deep with 4 in of soil on top needs about 2 cu yd, roughly 2.8 tons."],
+    ["How deep should a French drain be?","Most yard French drains are 18–24 in deep and 6–12 in wide, sloped at least 1% (1 in every 8 ft) toward the outlet."],
+  ],
+  'sump-pump-installation-cost-calculator': [
+    ["How much does it cost to install a sump pump?","A new sump pit and pump in a concrete basement usually costs $1,200–$3,000. Replacing a pump in an existing pit costs about $400–$1,000."],
+    ["What size sump pump do I need?","A 1/3 hp pump suits most homes with up to about 10 ft of lift. Choose 1/2 hp for 10–15 ft or a high water table, and 3/4 hp for deep basements or heavy inflow."],
+    ["Is a battery backup sump pump worth it?","Yes if you lose power during storms, which is when a sump pump is needed most. A battery backup costs about $400–$1,200 installed."],
+  ],
+  'radon-mitigation-cost-calculator': [
+    ["How much does radon mitigation cost?","Most homes pay $800–$2,500 for a sub-slab depressurization system. Crawl spaces with a dirt floor cost more because they need a sealed membrane as well."],
+    ["What radon level is dangerous?","The US EPA recommends fixing homes at or above 4 pCi/L (148 Bq/m³) and considering it between 2 and 4 pCi/L. The WHO reference level is 100 Bq/m³ (about 2.7 pCi/L)."],
+    ["How much does it cost to run a radon fan?","A typical 50–100 W radon fan running all year uses 440–880 kWh, about $75–$150 a year at 17 cents per kWh."],
+  ],
+  'gutter-cost-calculator': [
+    ["How much do new gutters cost?","Most homes pay about $1,700–$3,000 for 150 ft of seamless aluminum gutters with downspouts, including removal of the old ones. Vinyl is cheaper, while copper and zinc can cost $25–$40 per foot."],
+    ["How many downspouts do I need?","Plan on one downspout for every 30–40 ft of gutter, and at least two on each run longer than 40 ft."],
+    ["Are 6-inch gutters better than 5-inch?","Six-inch gutters carry about 40% more water and clog less, so they suit large, steep or metal roofs and heavy-rain areas. They cost roughly 10–20% more."],
   ],
   // Added 2026-12-07 after the competitor-gap audit: these pages had the fewest questions answered.
   'percentage-calculator': [

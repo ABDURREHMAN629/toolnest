@@ -352,4 +352,37 @@
       },
     });
   });
+  // ---------- Rabbit food ----------
+  // House Rabbit Society guidelines: unlimited grass hay; pellets 1/8–1/4 cup (≤6 lb), 1/4–1/2 cup (6–10 lb), max 1/2 cup (>10 lb);
+  // at least 1 packed cup of leafy greens per 2 lb; fruit/treats ≤1 tbsp per 2 lb. About 120 g of timothy pellets per cup.
+  const RAB_AGE = [['young', 'Under 7 months'], ['teen', '7 months to 1 year'], ['adult', 'Adult, 1–6 years'], ['senior', 'Senior, over 6 years']];
+  Tools.define('rabbit-food-calculator', root => {
+    UI.calc(root, {
+      fields: [sysField, { id: 'w', label: 'Rabbit’s weight', type: 'number', value: 5 },
+        { id: 'age', label: 'Age', type: 'select', value: 'adult', options: RAB_AGE },
+        { id: 'bcs', label: 'Body condition', type: 'seg', value: 'ok', full: true, options: [['thin', 'Underweight'], ['ok', 'Ideal'], ['fat', 'Overweight']] }],
+      compute(v) {
+        if (!(v.w > 0)) return null;
+        const kg = kgOf(v, v.w), lb = kg / LB, us = v.sys === 'us';
+        let lo, hi;
+        if (lb <= 6) { lo = 1 / 8; hi = 1 / 4; } else if (lb <= 10) { lo = 1 / 4; hi = 1 / 2; } else { lo = 0.4; hi = 1 / 2; }
+        if (v.age === 'teen') { lo = Math.max(lo, lb / 6 * 0.35); hi = Math.max(hi, lb / 6 * 0.5); }
+        let pel = v.bcs === 'fat' ? lo : v.bcs === 'thin' ? hi : (lo + hi) / 2;
+        const g = c => us ? `${fmt(c * 4.2, 1)} oz` : `${fmt(c * 120, 0)} g`;
+        const greens = lb / 2, fruit = lb / 2, water = [kg * 50, kg * 150];
+        const res = v.age === 'young'
+          ? [{ k: 'Hay', v: 'Unlimited alfalfa hay', s: 'plus timothy or other grass hay so it learns to eat it' },
+            { k: 'Pellets', v: 'Unlimited alfalfa-based pellets', s: 'young rabbits are still growing fast' },
+            { k: 'Leafy greens', v: 'Introduce slowly from 12 weeks', s: 'one new green at a time, about ½ oz (15 g) to start' }]
+          : [{ k: 'Hay', v: 'Unlimited grass hay', s: 'timothy, orchard or meadow hay — a pile about the size of your rabbit every day' },
+            { k: 'Pellets per day', v: cups(pel), main: true, s: `about ${g(pel)} — range ${cups(lo)} to ${cups(hi)}${v.age === 'teen' ? ', switching from alfalfa to timothy pellets' : ''}` },
+            { k: 'Leafy greens per day', v: `at least ${cups(greens)}`, s: `packed, about ${us ? fmt(greens * 1, 1) + ' oz' : fmt(greens * 30, 0) + ' g'} — 3 or more kinds` },
+            { k: 'Fruit and treats per day', v: `up to ${fmt(fruit, 1)} tbsp`, s: 'apple, berries, banana; no sugary or starchy human snacks' }];
+        res.push({ k: 'Water per day', v: `${ml(water[0], v.sys)} – ${ml(water[1], v.sys)}`, s: 'always fresh and unlimited; a heavy bowl is easier to drink from than a bottle' });
+        const week = v.age === 'young' ? '' : table(['Per week', 'Amount'], [{ c: ['Pellets', `${cups(pel * 7)} (${g(pel * 7)})`] }, { c: ['Leafy greens', cups(greens * 7)] }, { c: ['Fruit and treats', `${fmt(fruit * 7, 0)} tbsp max`] }]);
+        return { results: res, html: week + (v.bcs === 'fat' ? '<div class="notice mt">For an overweight rabbit, cut pellets first (the low end or less), keep hay unlimited and swap treats for leafy herbs. Lose weight slowly — rabbits must never stop eating.</div>' : '') + (v.bcs === 'thin' ? '<div class="notice warn mt">Weight loss in a rabbit can be a sign of dental disease or illness. Ask a rabbit-savvy vet before simply feeding more.</div>' : ''),
+          note: 'Based on House Rabbit Society feeding guidelines. Hay should make up about 80–85% of what a rabbit eats — it wears down the teeth and keeps the gut moving. A rabbit that stops eating or pooping for 12 hours needs a vet the same day.' };
+      },
+    });
+  });
 })();

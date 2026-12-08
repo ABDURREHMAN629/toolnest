@@ -131,4 +131,164 @@
       },
     });
   });
+
+  // ---------- Basement waterproofing ----------
+  // [id, label, low $, high $, unit] — unit 'wall' = per sq ft of wall treated, 'lf' = per linear ft of wall.
+  const BW = [['seal', 'Interior sealant or waterproof coating (dampness only)', 3, 9, 'wall'], ['drain', 'Interior drainage system (drain tile + sump)', 40, 100, 'lf'], ['ext', 'Exterior excavation and membrane', 80, 200, 'lf']];
+  Tools.define('basement-waterproofing-cost-calculator', root => {
+    UI.calc(root, {
+      fields: [unitField, { id: 'l', label: 'Basement length', type: 'number', value: 40 }, { id: 'w', label: 'Basement width', type: 'number', value: 30 },
+        { id: 'h', label: 'Wall height', type: 'number', value: 8 },
+        { id: 'share', label: 'Walls that leak or are damp', type: 'select', value: '50', options: [['25', 'One wall (about 25%)'], ['50', 'Two walls (about 50%)'], ['75', 'Three walls (about 75%)'], ['100', 'All walls']] },
+        { id: 'm', label: 'Method', type: 'select', value: 'drain', full: true, options: BW.map(x => [x[0], x[1]]) },
+        { id: 'cracks', label: 'Wall cracks to inject', type: 'number', value: 1, min: 0 },
+        { id: 'sump', label: 'Add a sump pump (needed for an interior drain unless you have one)', type: 'checkbox', value: true, show: v => v.m === 'drain' },
+        { id: 'dehu', label: 'Whole-basement dehumidifier', type: 'checkbox', value: false },
+        { id: 'grade', label: 'Downspout extensions and regrading near the house', type: 'checkbox', value: false }],
+      compute(v) {
+        if (!(v.l > 0) || !(v.w > 0)) return null;
+        const L = ft(v, v.l), W = ft(v, v.w), H = ft(v, v.h || 8), share = (+v.share || 100) / 100;
+        const lf = 2 * (L + W) * share, wall = lf * H, m = BW.find(x => x[0] === v.m), qty = m[4] === 'wall' ? wall : lf;
+        const len = v.sys === 'm' ? `${fmt(lf * FT, 0)} m` : `${fmt(lf, 0)} ft`;
+        const items = [[`${m[1].replace(/ \(.*\)$/, '')} — ${m[4] === 'wall' ? area(wall, v.sys) + ' of wall' : len + ' of wall'}`, Math.max(500, qty * m[2]), Math.max(1200, qty * m[3])]];
+        const c = Math.max(0, Math.round(v.cracks || 0));
+        if (c) items.push([`Inject ${c} crack${c > 1 ? 's' : ''}`, 250 * c, 800 * c]);
+        if (v.m === 'drain' && v.sump) items.push(['Sump pit and pump (installed)', 1000, 2500]);
+        if (v.dehu) items.push(['Whole-basement dehumidifier (installed)', 1200, 2800]);
+        if (v.grade) items.push(['Downspout extensions and regrading', 300, 2500]);
+        const o = costOut(items);
+        return { results: [{ k: 'Estimated total cost', v: range(o.lo, o.hi), main: true, s: `typical: about ${money(o.mid)}` },
+          { k: m[4] === 'wall' ? 'Price per sq ft of wall' : 'Price per linear foot', v: `$${m[2]} – $${m[3]}`, s: m[1] },
+          { k: 'Wall treated', v: len, s: area(wall, v.sys) + ' of wall surface' }],
+          html: o.html + (v.m === 'seal' ? '<div class="notice warn mt">Sealants and waterproof paint only stop dampness that wicks through the wall. If water runs in or pools on the floor after rain, it is coming in under pressure and needs a drainage system or exterior waterproofing.</div>' : ''),
+          note: 'National average prices from 2024–2025 cost guides; your area may be 20–30% higher or lower. Interior drainage is the most common fix for water at the base of the walls; exterior excavation costs the most but stops water before it reaches the wall. Fix gutters and the slope of the ground first — they cause many wet basements and cost little.' };
+      },
+    });
+  });
+
+  // ---------- French drain ----------
+  const FD = [['yard', 'Yard or lawn (exterior)', 15, 35], ['found', 'Along the foundation (exterior footing drain)', 25, 60], ['base', 'Inside the basement (interior drain)', 40, 100]];
+  Tools.define('french-drain-cost-calculator', root => {
+    UI.calc(root, {
+      fields: [{ id: 'loc', label: 'Where is the drain going?', type: 'select', value: 'yard', full: true, options: FD.map(x => [x[0], x[1]]) },
+        { id: 'len', label: 'Drain length (ft)', type: 'number', value: 50 },
+        { id: 'd', label: 'Trench depth (in)', type: 'number', value: 18, hint: 'Most yard drains are 18–24 in deep' },
+        { id: 'w', label: 'Trench width (in)', type: 'number', value: 12, hint: '6 in for a narrow drain, 12 in is typical' },
+        { id: 'top', label: 'Leave room on top for soil or sod (in)', type: 'number', value: 4, min: 0 },
+        { id: 'dry', label: 'Dry well or pop-up emitter at the outlet', type: 'checkbox', value: false },
+        { id: 'hard', label: 'Cut through concrete, pavers or a driveway', type: 'checkbox', value: false }],
+      compute(v) {
+        if (!(v.len > 0) || !(v.d > 0) || !(v.w > 0)) return null;
+        const L = v.len, D = v.d / 12, W = v.w / 12, top = Math.min(D, Math.max(0, (v.top || 0) / 12)), loc = FD.find(x => x[0] === v.loc);
+        const pipe = Math.PI * (2 / 12) ** 2 * L, gravel = Math.max(0, L * W * (D - top) - pipe) / 27, tons = gravel * 1.4;
+        const fabric = L * (2 * D + 2 * W), sections = Math.ceil(L / 10);
+        const items = [[`${loc[1]} — ${fmt(L, 0)} ft installed`, Math.max(800, L * loc[2]), Math.max(1500, L * loc[3])]];
+        if (v.dry) items.push(['Dry well or pop-up emitter', 300, 1500]);
+        if (v.hard) items.push(['Cut and patch concrete or pavers', L * 8, L * 20]);
+        const o = costOut(items);
+        const mat = [['Washed drain rock (3/4–1½ in)', `${fmt(gravel, 2)} cu yd ≈ ${fmt(tons, 1)} tons`, range(tons * 35, tons * 75)],
+          ['Perforated pipe, 4 in', `${fmt(L, 0)} ft (${sections} × 10 ft rigid or a 100 ft coil)`, range(L * 1, L * 3)],
+          ['Filter fabric (wrap the trench)', `${fmt(fabric, 0)} sq ft`, range(fabric * 0.15, fabric * 0.4)]];
+        const drop = L / 8;
+        return { results: [{ k: 'Estimated cost, installed', v: range(o.lo, o.hi), main: true, s: `typical: about ${money(o.mid)}` },
+          { k: 'Gravel needed', v: `${fmt(gravel, 2)} cu yd`, s: `about ${fmt(tons, 1)} tons` },
+          { k: 'DIY materials', v: range(tons * 35 + L * 1 + fabric * 0.15, tons * 75 + L * 3 + fabric * 0.4), s: 'rock, pipe and fabric; no tool rental' },
+          { k: 'Minimum fall over the run', v: `${fmt(drop, 1)} in`, s: '1% slope (1 in every 8 ft)' }],
+          html: o.html + `<div class="table-wrap mt"><table class="table"><thead><tr><th>Material</th><th class="num">Amount</th><th class="num">Cost</th></tr></thead><tbody>${mat.map(r => `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td></tr>`).join('')}</tbody></table></div>`,
+          note: 'Installed prices are national averages from 2024–2025 cost guides. The drain must slope at least 1% toward a free outlet — the street, a lower part of the yard, a dry well or a pop-up emitter. Call 811 before digging so buried lines are marked, and check whether your town needs a permit to discharge water.' };
+      },
+    });
+  });
+
+  // ---------- Sump pump installation ----------
+  const PUMPS = [['ped', 'Pedestal pump', 60, 200], ['s13', 'Submersible, 1/3 hp', 120, 250], ['s12', 'Submersible, 1/2 hp', 150, 350], ['s34', 'Submersible, 3/4 hp', 250, 500]];
+  Tools.define('sump-pump-installation-cost-calculator', root => {
+    UI.calc(root, {
+      fields: [{ id: 'job', label: 'Job', type: 'seg', value: 'new', full: true, options: [['new', 'New sump pit and pump'], ['rep', 'Replace an existing pump']] },
+        { id: 'floor', label: 'Floor', type: 'select', value: 'conc', options: [['conc', 'Concrete basement floor'], ['dirt', 'Dirt or gravel crawl space']], show: v => v.job === 'new' },
+        { id: 'pump', label: 'Pump', type: 'select', value: 's13', options: PUMPS.map(p => [p[0], p[1]]) },
+        { id: 'lift', label: 'Lift height (ft)', type: 'number', value: 8, hint: 'From the bottom of the pit to where the pipe leaves the house' },
+        { id: 'run', label: 'Discharge pipe length outside (ft)', type: 'number', value: 10, min: 0 },
+        { id: 'batt', label: 'Battery backup pump', type: 'checkbox', value: false }, { id: 'water', label: 'Water-powered backup (needs city water)', type: 'checkbox', value: false },
+        { id: 'elec', label: 'New dedicated GFCI outlet', type: 'checkbox', value: false }],
+      compute(v) {
+        const p = PUMPS.find(x => x[0] === v.pump), lift = Math.max(0, v.lift || 0);
+        const items = [[p[1] + ' (unit)', p[2], p[3]]];
+        if (v.job === 'new') items.push([v.floor === 'dirt' ? 'Dig pit, liner and gravel' : 'Cut concrete, dig pit, liner, gravel and patch', v.floor === 'dirt' ? 400 : 800, v.floor === 'dirt' ? 1000 : 2000]);
+        items.push(['Labour to install and connect', v.job === 'new' ? 200 : 150, v.job === 'new' ? 500 : 450]);
+        const extra = Math.max(0, (v.run || 0) - 10);
+        items.push([`Check valve and discharge line${extra ? ` (+${fmt(extra, 0)} ft)` : ''}`, 100 + extra * 6, 300 + extra * 15]);
+        if (v.batt) items.push(['Battery backup pump and alarm', 400, 1200]);
+        if (v.water) items.push(['Water-powered backup pump', 350, 900]);
+        if (v.elec) items.push(['Dedicated GFCI outlet (electrician)', 150, 400]);
+        const o = costOut(items);
+        const hp = lift <= 10 ? '1/3 hp' : lift <= 15 ? '1/2 hp' : lift <= 25 ? '3/4 hp' : '1 hp or a high-lift pump';
+        const small = lift > 10 && v.pump === 's13' || lift > 15 && v.pump === 's12' || v.pump === 'ped' && lift > 10;
+        return { results: [{ k: 'Estimated total cost', v: range(o.lo, o.hi), main: true, s: `typical: about ${money(o.mid)}` },
+          { k: 'Pump size for this lift', v: hp, s: `${fmt(lift, 0)} ft of vertical lift` }],
+          html: o.html + (small ? `<div class="notice warn mt">For a ${fmt(lift, 0)} ft lift, a ${hp} pump is the safer choice — a smaller pump moves much less water at that height.</div>` : ''),
+          note: 'National average prices from 2024–2025 cost guides. Submersible pumps are quieter and last longer than pedestal pumps; most homes need 1/3 hp. A battery backup is worth it if your power goes out in storms — which is exactly when the pump is needed. Discharge water at least 10–20 ft from the house, never into the sewer where that is not allowed.' };
+      },
+    });
+  });
+
+  // ---------- Radon mitigation ----------
+  Tools.define('radon-mitigation-cost-calculator', root => {
+    UI.calc(root, {
+      fields: [{ id: 'u', label: 'Radon test result units', type: 'seg', value: 'pci', options: [['pci', 'pCi/L (US)'], ['bq', 'Bq/m³']], full: true },
+        { id: 'lvl', label: 'Radon level', type: 'number', value: 6 },
+        { id: 'fdn', label: 'Foundation', type: 'select', value: 'base', full: true, options: [['base', 'Basement or slab on grade'], ['crawl', 'Crawl space with a dirt floor'], ['mix', 'Mixed (basement plus a crawl space or a second slab)']] },
+        { id: 'size', label: 'Footprint of the house (sq ft)', type: 'number', value: 1500, hint: 'Ground-floor area; over about 2,000 sq ft often needs a second suction point' },
+        { id: 'route', label: 'Pipe route', type: 'select', value: 'ext', full: true, options: [['ext', 'Outside wall or through the garage'], ['int', 'Up through the house to the attic (hidden)']] },
+        { id: 'seal', label: 'Seal cracks, sump lid and floor joints', type: 'checkbox', value: true }, { id: 'test', label: 'Follow-up radon test', type: 'checkbox', value: true },
+        { id: 'kwh', label: 'Electricity price ($ per kWh)', type: 'number', value: 0.17, step: 0.01 }],
+      compute(v) {
+        if (!(v.lvl >= 0) || !(v.size > 0)) return null;
+        const pci = v.u === 'bq' ? v.lvl / 37 : v.lvl, items = [];
+        if (v.fdn === 'crawl') items.push(['Sub-membrane depressurization (system)', 800, 1500], [`Sealed crawl space membrane — ${fmt(v.size, 0)} sq ft`, v.size * 1, v.size * 2.5]);
+        else items.push(['Sub-slab depressurization system (fan, pipe, one suction point)', 900, 2000]);
+        if (v.fdn === 'mix' || v.size > 2000) items.push(['Extra suction point', 300, 800]);
+        if (v.fdn === 'mix') items.push(['Crawl space membrane for the mixed area', 500, 1500]);
+        if (v.route === 'int') items.push(['Interior route through floors to the attic', 200, 700]);
+        if (v.seal) items.push(['Seal cracks, sump lid and joints', 100, 500]);
+        if (v.test) items.push(['Follow-up radon test', 15, 150]);
+        const o = costOut(items), rate = v.kwh > 0 ? v.kwh : 0.17, run = [438 * rate, 876 * rate];
+        const verdict = pci >= 4 ? ['Fix it', 'At or above the EPA action level of 4 pCi/L'] : pci >= 2 ? ['Consider fixing', 'Between 2 and 4 pCi/L the EPA suggests considering mitigation'] : ['Low', 'Below 2 pCi/L; retest every few years'];
+        return { results: [{ k: 'Estimated mitigation cost', v: range(o.lo, o.hi), main: true, s: `typical: about ${money(o.mid)}` },
+          { k: 'Your level', v: `${fmt(pci, 1)} pCi/L`, s: `${fmt(pci * 37, 0)} Bq/m³ — ${verdict[0]}: ${verdict[1]}` },
+          { k: 'Fan running cost', v: `$${fmt(run[0], 0)} – $${fmt(run[1], 0)} a year`, s: '50–100 W fan running 24/7' }],
+          html: o.html + (pci >= 4 ? '<div class="notice warn mt">Radon is the leading cause of lung cancer in non-smokers. At this level, the US EPA recommends fixing your home. A sub-slab system usually cuts radon by up to 99%.</div>' : ''),
+          note: 'National average prices from 2024–2025 cost guides; most single-family homes pay $800–$2,500. Hire a certified radon mitigator (NRPP or NRSB in the US), and retest after the system has run for at least 24 hours, then every two years. The WHO reference level is lower than the EPA’s: 100 Bq/m³ (about 2.7 pCi/L).' };
+      },
+    });
+  });
+
+  // ---------- Gutters ----------
+  // [id, label, gutter $/ft low, high, downspout $/ft low, high]
+  const GUT = [['vinyl', 'Vinyl', 4, 8, 5, 9], ['alu', 'Aluminum, seamless', 8, 14, 7, 12], ['steel', 'Galvanized steel', 9, 18, 9, 15], ['zinc', 'Zinc', 20, 35, 16, 28], ['copper', 'Copper', 25, 40, 18, 30]];
+  Tools.define('gutter-cost-calculator', root => {
+    UI.calc(root, {
+      fields: [unitField, { id: 'len', label: 'Total gutter length', type: 'number', value: 150, hint: 'Usually the length of every roof edge that drips — about the house perimeter for a hip roof' },
+        { id: 'st', label: 'Stories', type: 'seg', value: '1', options: [['1', '1'], ['2', '2'], ['3', '3']] },
+        { id: 'mat', label: 'Material', type: 'select', value: 'alu', options: GUT.map(g => [g[0], g[1]]) },
+        { id: 'sz', label: 'Gutter size', type: 'seg', value: '5', options: [['5', '5 in'], ['6', '6 in (large or steep roofs)']], full: true },
+        { id: 'guard', label: 'Gutter guards', type: 'select', value: 'none', options: [['none', 'None'], ['screen', 'Screen or foam guards'], ['mesh', 'Micro-mesh guards']] },
+        { id: 'old', label: 'Remove and haul away old gutters', type: 'checkbox', value: true }],
+      compute(v) {
+        if (!(v.len > 0)) return null;
+        const L = ft(v, v.len), st = +v.st || 1, g = GUT.find(x => x[0] === v.mat), mult = [1, 1, 1.15, 1.3][st] * (v.sz === '6' ? 1.15 : 1);
+        const spouts = Math.max(2, Math.ceil(L / 35)), spoutFt = spouts * 10 * st;
+        const items = [[`${g[1]} gutters, ${v.sz} in — ${v.sys === 'm' ? fmt(L * FT, 0) + ' m' : fmt(L, 0) + ' ft'}`, L * g[2] * mult, L * g[3] * mult],
+          [`${spouts} downspouts (${fmt(spoutFt, 0)} ft)`, spoutFt * g[4], spoutFt * g[5]]];
+        if (v.guard === 'screen') items.push(['Screen or foam gutter guards', L * 2, L * 5]);
+        if (v.guard === 'mesh') items.push(['Micro-mesh gutter guards', L * 8, L * 20]);
+        if (v.old) items.push(['Remove old gutters', L * 1, L * 2]);
+        const o = costOut(items);
+        return { results: [{ k: 'Estimated total cost', v: range(o.lo, o.hi), main: true, s: `typical: about ${money(o.mid)}` },
+          { k: 'Per foot, installed', v: `$${fmt(o.lo / L, 0)} – $${fmt(o.hi / L, 0)}`, s: 'including downspouts and extras' },
+          { k: 'Downspouts', v: `${spouts}`, s: 'about one per 35 ft of gutter, at least two' }],
+          html: o.html, note: 'National average prices from 2024–2025 cost guides; your area may be 20–30% higher or lower. Seamless aluminum is the most common choice: fewer joints means fewer leaks. Six-inch gutters handle about 40% more water and suit large, steep or metal roofs. Gutters should slope about ¼ in per 10 ft toward each downspout.' };
+      },
+    });
+  });
 })();

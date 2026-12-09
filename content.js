@@ -245,6 +245,35 @@ module.exports = {
         <li><strong>Extra column on the right.</strong> 14″ and 15″ HPs often have Home, PgUp, PgDn and End in a column beside Enter and Backspace. They are easy to miss, so use <strong>Highlight untested keys</strong> at the end.</li>
         <li><strong>Fingerprint reader.</strong> On newer models it sits where right Ctrl used to be. It is not a key and will not light up.</li>
       </ul>
+      <h2>Model-by-model notes</h2>
+      <p>Every HP Windows laptop uses the layout above, but each family has its own quirks. Find yours below before you decide a key is broken.</p>
+      <h3>HP EliteBook and ProBook</h3>
+      <ul>
+        <li><kbd>Fn</kbd> + left <kbd>Shift</kbd> toggles Fn Lock, so you can test F1–F12 without holding Fn.</li>
+        <li>The pointing stick in the middle of some EliteBook keyboards, and the buttons below the space bar, are mouse controls — they will not light up here.</li>
+        <li>On models with <strong>Sure View</strong>, the privacy-screen key in the top row is handled by the laptop itself and may not register.</li>
+        <li>Most business models have spill-resistant keyboards with a drain path. After a spill, turn the laptop off and let it dry fully before testing.</li>
+      </ul>
+      <h3>HP Pavilion</h3>
+      <ul>
+        <li>15.6″ Pavilions usually have a full number pad — tick <strong>Numeric keypad</strong> and test every key on it.</li>
+        <li>On many models the power button is a key at the top right of the keyboard. Skip it.</li>
+        <li>The backlight is on the top-row key with the light icon, often F4 or F5. If the light fails but the key turns green here, the key itself works.</li>
+      </ul>
+      <h3>HP Victus and OMEN</h3>
+      <ul>
+        <li>The OMEN key opens OMEN Gaming Hub. It sends a special command rather than a normal key, so it may not light up.</li>
+        <li>Keyboard lighting and the Windows key lock on gaming models are set in <strong>OMEN Gaming Hub</strong>. If the Windows key stays grey, check that it is not locked there.</li>
+        <li>W, A, S, D, the space bar and the arrow keys wear first on gaming laptops — press each one several times. Use the <a href="/keyboard-ghosting-test">keyboard ghosting test</a> to check that several keys register at once.</li>
+      </ul>
+      <h3>HP Envy and Spectre</h3>
+      <ul>
+        <li>The power button is usually the key at the top right, and on newer models the fingerprint reader sits in the bottom row. Neither will light up.</li>
+        <li>Camera shutter or camera-off keys on Spectre and some Envy models switch the camera in hardware, so they do not show here either.</li>
+        <li>These thin keyboards have short key travel. If a key works only with a hard press, there may be debris underneath — use compressed air with the laptop off.</li>
+      </ul>
+      <h3>HP Chromebook</h3>
+      <p>Chromebooks use a different keyboard: the top row sends browser keys (back, refresh, full screen) instead of F1–F12, and there is a Search key where Caps Lock would be. Those keys will stay grey on this page even when they work. Use the <strong>Diagnostics</strong> app built into ChromeOS instead: open it from the launcher, choose <strong>Input</strong>, then test your keyboard.</p>
       <h2>Run HP's keyboard test</h2>
       <ol>
         <li>Restart and press <kbd>Esc</kbd> repeatedly until the startup menu appears.</li>

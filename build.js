@@ -53,7 +53,16 @@ const BRAND_ALT = [`${config.name}.com`, config.name.replace(/([a-z])([A-Z])/g, 
 const owner = config.owner || {};
 const waLink = config.whatsapp ? `https://wa.me/${config.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(`Hi, I'm messaging from ${config.name}`)}` : '';
 
+// Search engines (Bing flags it) prefer descriptions of about 120–160 characters; pad short ones with a true closing line.
+function fullDesc(d, file = '') {
+  d = String(d || '').trim();
+  if (d.length >= 120 || /^(contact|privacy-policy|terms|about|404)/.test(String(file))) return d;
+  if (!/[.!?]$/.test(d)) d += '.';
+  const ends = [' Free online, with no sign-up needed, and it works on phones, tablets and computers.', ' Free, with no sign-up, and it works on any device.', ' Free, with no sign-up.'];
+  return d + (ends.find(e => d.length + e.length <= 160) || '');
+}
 function head({ title, desc, file, extraHead = '', jsonld = [], noindex = false, ogType = 'website', bodyClass = '', subnav = '' }) {
+  desc = fullDesc(desc, file);
   const ga = config.gaId ? `
 <script async src="https://www.googletagmanager.com/gtag/js?id=${esc(config.gaId)}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${esc(config.gaId)}');</script>` : '';
@@ -416,7 +425,7 @@ function staticPage(file, title, desc, body) {
 </main>
 ` + footer());
 }
-staticPage('about.html', 'About Us', `About ${config.name} — free online tools built by ${owner.name || 'an independent developer'}.`, `
+staticPage('about.html', 'About Us', `About ${config.name}: who builds these 200+ free online tools, how they are tested, and why your files stay on your device instead of being uploaded.`, `
   <p>${esc(config.name)} is a collection of ${COUNT}+ free online tools for the tasks people do every day: converting and compressing PDFs, editing images, converting videos, calculating grades and loans, writing, coding and more.</p>
   ${owner.name ? `<h2>Who builds ${esc(config.name)}</h2>
   <p>Hi, I'm <strong>${esc(owner.name)}</strong>, ${/^[aeiou]/i.test(owner.role || 'developer') ? 'an' : 'a'} ${esc(owner.role || 'developer')} from ${esc(owner.location || 'Pakistan')}. I design, build and maintain every tool on this site myself.</p>
@@ -428,13 +437,13 @@ staticPage('about.html', 'About Us', `About ${config.name} — free online tools
   <li><strong>Free forever.</strong> No account, no watermarks, no daily limits.</li>
   <li><strong>Fast and simple.</strong> Each tool does one job well, with a clean interface that works on phones and computers.</li></ul>
   <p>Have an idea for a new tool? <a href="${BASE}contact">Let us know</a>.</p>`);
-staticPage('contact.html', 'Contact Us', `Contact the ${config.name} team.`, `
+staticPage('contact.html', 'Contact Us', `Contact the ${config.name} team to report a bug, suggest a new tool or calculator, or ask a question. Every message is read by the person who builds the site.`, `
   <p>We'd love to hear from you — whether you found a bug, want to suggest a new tool or have a business enquiry.</p>
   <p>Email: <a href="mailto:${esc(config.contactEmail)}">${esc(config.contactEmail)}</a></p>
   ${waLink ? `<p><a class="btn" href="${waLink}" rel="noopener" target="_blank" style="background:#25D366;border-color:#25D366;color:#fff">💬 Chat on WhatsApp</a></p>` : ''}
   ${config.contactPhone ? `<p>Phone: <a href="tel:${esc(config.contactPhone.replace(/[^\d+]/g, ''))}">${esc(config.contactPhone)}</a></p>` : ''}
   <p>We usually reply within 2 business days.</p>`);
-staticPage('privacy-policy.html', 'Privacy Policy', `Privacy policy for ${config.name}.`, `
+staticPage('privacy-policy.html', 'Privacy Policy', `Privacy policy for ${config.name}: most tools run entirely in your browser, so your files are never uploaded. Learn what analytics and cookies we use.`, `
   <p><em>Last updated: ${today}</em></p>
   <h2>Files and data you use in our tools</h2>
   <p>Our tools are designed to run inside your web browser. Files you select (PDFs, images, videos, audio, documents) and text you type are processed locally on your device and are <strong>not uploaded</strong> to our servers. Some features download helper components (for example the video engine, OCR language data or the background-removal AI model) from public content delivery networks; these downloads do not include your files.</p>
@@ -447,7 +456,7 @@ staticPage('privacy-policy.html', 'Privacy Policy', `Privacy policy for ${config
   <p>We may use analytics services (such as Google Analytics) to understand how the site is used and advertising services (such as Google AdSense) to keep the tools free. These providers may use cookies to serve and measure ads. Google's use of advertising cookies enables it and its partners to serve ads based on your visits to this and other sites. You can opt out of personalised advertising at <a href="https://adssettings.google.com" rel="nofollow noopener">Google Ads Settings</a>.</p>
   <h2>Contact</h2>
   <p>Questions about this policy? Email <a href="mailto:${esc(config.contactEmail)}">${esc(config.contactEmail)}</a>.</p>`);
-staticPage('terms.html', 'Terms of Use', `Terms of use for ${config.name}.`, `
+staticPage('terms.html', 'Terms of Use', `Terms of use for ${config.name}: the rules for using our free online tools and calculators, our disclaimer on results, and your responsibilities.`, `
   <p><em>Last updated: ${today}</em></p>
   <p>By using ${esc(config.name)} you agree to these terms.</p>
   <h2>Use of the tools</h2>

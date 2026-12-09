@@ -268,6 +268,10 @@ Internet speed test, what is my IP, SEO tag generators, YouTube thumbnails and d
 - [Lenovo Keyboard Test](https://www.webtoolnest.com/lenovo-keyboard-test): Test every key on your Lenovo keyboard online with the ThinkPad and IdeaPad layout — Fn on the left, PgUp and PgDn beside the arrows.
 - [ASUS Keyboard Test](https://www.webtoolnest.com/asus-keyboard-test): Test every key on your ASUS laptop keyboard online — VivoBook, ZenBook, TUF and ROG. Find dead, stuck or double-typing keys.
 - [Acer Keyboard Test](https://www.webtoolnest.com/acer-keyboard-test): Test every key on your Acer laptop keyboard online — Aspire, Swift, Nitro and Predator. Find dead, stuck or double-typing keys.
+- [Samsung Keyboard Test](https://www.webtoolnest.com/samsung-keyboard-test): Test every key on your Samsung Galaxy Book or Notebook keyboard online. Find dead, stuck or double-typing keys in seconds.
+- [MSI Keyboard Test](https://www.webtoolnest.com/msi-keyboard-test): Test every key on your MSI laptop keyboard online — Katana, Cyborg, Thin, Modern, Prestige, Raider and Stealth. Find dead, stuck or double-typing keys.
+- [Surface Keyboard Test](https://www.webtoolnest.com/surface-keyboard-test): Test every key on your Microsoft Surface Laptop, Surface Pro Type Cover or Surface keyboard online. Find dead, stuck or double-typing keys.
+- [Toshiba Keyboard Test](https://www.webtoolnest.com/toshiba-keyboard-test): Test every key on your Toshiba or Dynabook laptop keyboard online — Satellite, Tecra and Portégé. Find dead, stuck or double-typing keys.
 - [MacBook Keyboard Test](https://www.webtoolnest.com/macbook-keyboard-test): Test every key on your MacBook Air or MacBook Pro keyboard online with the Apple layout — command, option, control and the function row.
 - [Keyboard Ghosting Test](https://www.webtoolnest.com/keyboard-ghosting-test): Check how many keys your keyboard can register at the same time. Find ghosting and key-rollover limits on gaming and office keyboards.
 - [Dead Pixel Test](https://www.webtoolnest.com/dead-pixel-test): Check your monitor or phone screen for dead and stuck pixels with full-screen color tests.

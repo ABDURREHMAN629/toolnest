@@ -4276,4 +4276,75 @@ Sitemap: https://example.com/wp-sitemap.xml</pre>
         <li><strong>Test the water:</strong> ammonia and nitrite should read zero and nitrate stay under about 40 ppm.</li>
       </ul>
       <p class="small muted">A guide based on typical adult sizes. Individual fish, tank shape and maintenance all make a difference.</p>`,
+  'samsung-keyboard-test': `
+      <h2>Testing a Samsung laptop keyboard</h2>
+      <p>This page uses the Windows laptop layout found on Samsung Galaxy Book, Galaxy Book Pro, Galaxy Book Flex and older Samsung Notebook models. Tick <strong>Numeric keypad</strong> if your Samsung has one (most 15.6″ models do), then press every key and make sure it turns green.</p>
+      <p class="small muted">Green means the key works, blue means it is held down, and dashed keys (Fn) can't be seen by any website. General fixes for a dead key are on the <a href="/laptop-keyboard-test">laptop keyboard test</a> page; this page covers what is specific to Samsung.</p>
+      <h2>Samsung keys that behave differently</h2>
+      <ul>
+        <li><strong>Power key with fingerprint reader.</strong> On most Galaxy Book models the power button is the key at the top right. Skip it — pressing it puts the laptop to sleep.</li>
+        <li><strong>Top-row action keys.</strong> F1–F12 control brightness, volume and the keyboard light by default. Hold <kbd>Fn</kbd> while you test them, or change the function-key (Fn Lock) setting in the <strong>Samsung Settings</strong> app.</li>
+        <li><strong>Keyboard backlight.</strong> It is usually on the key with the light icon in the top row. If the backlight does not work but the key lights up here, the key is fine — the setting or driver is the issue.</li>
+        <li><strong>Narrow number pad.</strong> On 15.6″ models the number pad keys are thinner than the letters. They are easy to miss, so use <strong>Highlight untested keys</strong> at the end.</li>
+      </ul>
+      <h2>If keys still fail</h2>
+      <ol>
+        <li>Restart the laptop and test again — a stuck driver is the most common cause.</li>
+        <li>Open <strong>Samsung Update</strong> and install any keyboard, chipset or BIOS updates.</li>
+        <li>In Device Manager, uninstall the keyboard under <strong>Keyboards</strong> and restart so Windows reinstalls it.</li>
+        <li>If the same keys stay grey after all this, the keyboard needs service. On most Galaxy Book models it is part of the top cover and is replaced together with it.</li>
+      </ol>`,
+  'msi-keyboard-test': `
+      <h2>Testing an MSI laptop keyboard</h2>
+      <p>This page uses the Windows laptop layout found on MSI Katana, Cyborg, Thin, Bravo, Sword, Pulse, Crosshair, Modern, Prestige, Raider, Vector, Stealth and Titan laptops. Tick <strong>Numeric keypad</strong> if your MSI has one — most 15.6″ and 17.3″ models do — then press every key and make sure it turns green.</p>
+      <p class="small muted">Green means the key works, blue means it is held down, and dashed keys (Fn) can't be seen by any website. General fixes for a dead key are on the <a href="/laptop-keyboard-test">laptop keyboard test</a> page; this page covers what is specific to MSI.</p>
+      <h2>MSI keys that behave differently</h2>
+      <ul>
+        <li><strong>Windows key lock.</strong> Gaming models can disable the Windows key so it does not pop you out of a game. If it stays grey here, check the Windows key setting in <strong>MSI Center</strong> or the Fn shortcut printed on your keyboard.</li>
+        <li><strong>WASD and arrow keys.</strong> These wear out first on gaming laptops. Press each one several times and watch for keys that flicker or need a hard press.</li>
+        <li><strong>RGB and SteelSeries keyboards.</strong> Lighting is controlled in MSI Center or SteelSeries GG. Light effects have nothing to do with whether a key registers.</li>
+        <li><strong>Rollover.</strong> Gaming keyboards should register many keys at once. Check yours with the <a href="/keyboard-ghosting-test">keyboard ghosting test</a>.</li>
+      </ul>
+      <h2>If keys still fail</h2>
+      <ol>
+        <li>Restart and test again, then install the latest keyboard and chipset drivers from MSI's support page for your model.</li>
+        <li>Check MSI Center for a hardware diagnostic or support tool and run it.</li>
+        <li>Spilled liquid or debris is common on gaming laptops: turn the laptop off, tilt it and use compressed air around the failing keys.</li>
+        <li>If the same keys stay grey after all this, the keyboard needs replacing. On many MSI models it can be replaced on its own, without the whole top cover.</li>
+      </ol>`,
+  'surface-keyboard-test': `
+      <h2>Testing a Microsoft Surface keyboard</h2>
+      <p>This page uses the Windows laptop layout found on the Surface Laptop, Surface Laptop Go, Surface Laptop Studio, Surface Book and the Surface Pro Type Cover and Surface Pro Keyboard. Press every key and make sure it turns green. Surface keyboards have no number pad, so leave that option off.</p>
+      <p class="small muted">Green means the key works, blue means it is held down, and dashed keys (Fn) can't be seen by any website. General fixes for a dead key are on the <a href="/laptop-keyboard-test">laptop keyboard test</a> page; this page covers what is specific to Surface.</p>
+      <h2>Surface keys that behave differently</h2>
+      <ul>
+        <li><strong>Fn Lock.</strong> Press <kbd>Fn</kbd> once and its small light turns on: the top row now sends F1–F12. Press it again to go back to brightness and volume.</li>
+        <li><strong>Copilot key.</strong> On newer models it replaces the right Ctrl key. It sends a Windows shortcut rather than a normal key, so it may not light up here even when it works.</li>
+        <li><strong>Type Cover connection.</strong> A detachable keyboard only works when it is fully attached. If no keys respond at all, the problem is usually the connection, not the keys.</li>
+      </ul>
+      <h2>If a Type Cover or Surface keyboard stops working</h2>
+      <ol>
+        <li>Detach the cover, wipe the magnetic connector pins on both the cover and the tablet with a dry cloth, and reattach it firmly.</li>
+        <li>Force a restart: hold the power button for about 20 seconds until the Windows logo appears.</li>
+        <li>Install the latest updates in Windows Update — Surface firmware and drivers come through it.</li>
+        <li>Run the <strong>Surface Diagnostic Toolkit</strong> from the Microsoft Store, or the diagnostics in the Surface app.</li>
+        <li>If the same keys still stay grey, the cover or keyboard needs replacing through Microsoft support.</li>
+      </ol>`,
+  'toshiba-keyboard-test': `
+      <h2>Testing a Toshiba or Dynabook keyboard</h2>
+      <p>This page uses the Windows laptop layout found on Toshiba Satellite, Satellite Pro, Tecra and Portégé laptops and on newer Dynabook models. Tick <strong>Numeric keypad</strong> if your laptop has one, then press every key and make sure it turns green.</p>
+      <p class="small muted">Green means the key works, blue means it is held down, and dashed keys (Fn) can't be seen by any website. General fixes for a dead key are on the <a href="/laptop-keyboard-test">laptop keyboard test</a> page; this page covers what is specific to Toshiba and Dynabook.</p>
+      <h2>Toshiba keys that behave differently</h2>
+      <ul>
+        <li><strong>Function Keys mode.</strong> Many models start in special-function mode, so the top row changes volume and brightness. Hold <kbd>Fn</kbd> while testing F1–F12, or switch the <strong>Function Keys mode</strong> in the BIOS setup.</li>
+        <li><strong>Older Satellite keyboards.</strong> Keys on older, heavily used laptops often need a firm press. Press each one several times and note any that only work sometimes.</li>
+        <li><strong>Dynabook name.</strong> Toshiba's laptop business became Dynabook in 2018–2019; the keyboards and layouts are the same.</li>
+      </ul>
+      <h2>If keys still fail</h2>
+      <ol>
+        <li>Restart and test again, then update the keyboard and chipset drivers from Dynabook's support site for your model.</li>
+        <li>Clean under the keys with compressed air while the laptop is off and tilted.</li>
+        <li>If a whole row or block of keys fails together, the keyboard ribbon cable may be loose — a technician can reseat it.</li>
+        <li>If the same keys stay grey after all this, the keyboard needs replacing. On many Satellite models it is a separate part that is not expensive.</li>
+      </ol>`,
 };

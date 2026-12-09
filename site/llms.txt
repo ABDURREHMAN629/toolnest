@@ -1,6 +1,6 @@
 # WebToolNest
 
-> 190+ free online tools that run entirely in the browser: PDF, image, video and audio converters, calculators, student, developer and everyday utilities. No sign-up, no watermarks, no limits, and files are processed on the visitor's own device instead of being uploaded.
+> 200+ free online tools that run entirely in the browser: PDF, image, video and audio converters, calculators, student, developer and everyday utilities. No sign-up, no watermarks, no limits, and files are processed on the visitor's own device instead of being uploaded.
 
 - Website: https://www.webtoolnest.com/
 - Contact: contact@webtoolnest.com
@@ -129,7 +129,7 @@ BMI, calorie, BMR, body fat, ideal weight, pregnancy, ovulation and sleep calcul
 
 ## Pet Calculators
 
-Dog, cat and rabbit calculators: how much to feed, age in human years, pregnancy due dates, chocolate toxicity, puppy adult weight, ideal weight and water intake.
+Dog, cat, rabbit and fish calculators: how much to feed, age in human years, pregnancy due dates, chocolate toxicity, puppy adult weight, ideal weight and water intake.
 
 - [Dog Food Calculator](https://www.webtoolnest.com/dog-food-calculator): Work out how much to feed your dog each day — calories, cups or grams per meal — from weight, age and activity, using the vet RER formula.
 - [Cat Food Calculator](https://www.webtoolnest.com/cat-food-calculator): Find how much wet and dry food your cat needs each day, in cans and cups, from its weight and life stage.
@@ -145,11 +145,13 @@ Dog, cat and rabbit calculators: how much to feed, age in human years, pregnancy
 - [Raw Dog Food Calculator](https://www.webtoolnest.com/raw-dog-food-calculator): How much raw food to feed your dog or puppy each day, with a prey model (80/10/5/5) or BARF breakdown of meat, bone and organ.
 - [Kitten Weight Calculator](https://www.webtoolnest.com/kitten-weight-calculator): Is my kitten a healthy weight? Compare it with typical weights by age and estimate how big it will get as an adult.
 - [Rabbit Food Calculator](https://www.webtoolnest.com/rabbit-food-calculator): How much hay, pellets, leafy greens, fruit and water your rabbit needs each day, by weight and age, based on House Rabbit Society guidelines.
+- [Cat Ideal Weight Calculator](https://www.webtoolnest.com/cat-ideal-weight-calculator): Find your cat’s ideal weight from its body condition score and breed, how much it needs to lose and how many calories a day to feed.
+- [Aquarium Stocking Calculator](https://www.webtoolnest.com/aquarium-stocking-calculator): Check how many fish your tank can hold: pick your fish and see the stocking level, school sizes, minimum tank sizes and temperature conflicts.
 - [Dog Water Intake Calculator](https://www.webtoolnest.com/dog-water-intake-calculator): How much water should your dog drink a day? Get a daily range and check whether your dog is drinking too much.
 
 ## Home Repair Calculators
 
-Estimate home repair costs before you call a contractor: basement waterproofing, French drains, sump pumps, radon mitigation, gutters, crawl space encapsulation, mold remediation and foundation repair.
+Estimate home repair costs before you call a contractor: roof replacement, decks, drywall, driveway sealcoating, basement waterproofing, French drains, sump pumps, radon mitigation, gutters, crawl space encapsulation, mold remediation and foundation repair.
 
 - [Crawl Space Encapsulation Cost Calculator](https://www.webtoolnest.com/crawl-space-encapsulation-cost-calculator): Estimate what crawl space encapsulation costs for your home: vapor barrier, sealing, dehumidifier, insulation and drainage, with a line-by-line breakdown.
 - [Mold Remediation Cost Calculator](https://www.webtoolnest.com/mold-remediation-cost-calculator): Estimate mold removal costs by area, location and severity — bathroom, basement, attic, crawl space or inside walls — plus testing and repairs.
@@ -160,6 +162,10 @@ Estimate home repair costs before you call a contractor: basement waterproofing,
 - [Sump Pump Installation Cost Calculator](https://www.webtoolnest.com/sump-pump-installation-cost-calculator): Estimate the cost to install a new sump pit and pump or replace an old pump, with battery or water-powered backup, and see which horsepower you need.
 - [Radon Mitigation Cost Calculator](https://www.webtoolnest.com/radon-mitigation-cost-calculator): Estimate radon mitigation costs for a basement, slab or crawl space, check your test result against the EPA action level, and see what the fan costs to run.
 - [Gutter Cost Calculator](https://www.webtoolnest.com/gutter-cost-calculator): Estimate the cost of new gutters by length, material and number of stories — vinyl, seamless aluminum, steel, zinc or copper — with downspouts and gutter guards.
+- [Roof Replacement Cost Calculator](https://www.webtoolnest.com/roof-replacement-cost-calculator): Estimate the cost of a new roof from your house size, roof pitch and material — asphalt shingles, metal, tile or slate — with tear-off, decking and permit.
+- [Deck Stain Calculator](https://www.webtoolnest.com/deck-stain-calculator): Work out how many gallons of deck stain you need for the floor, railings and steps, and what it costs to do it yourself or hire a pro.
+- [Drywall Calculator](https://www.webtoolnest.com/drywall-calculator): Find how many drywall sheets, buckets of mud, rolls of tape and screws you need for a room, with the material cost and pro installation price.
+- [Driveway Sealcoating Calculator](https://www.webtoolnest.com/sealcoating-calculator): Calculate how much driveway sealer you need, how many pails to buy and what sealcoating costs DIY or by a contractor, including crack filling.
 
 ## Math & Converters
 

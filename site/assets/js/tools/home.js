@@ -291,4 +291,115 @@
       },
     });
   });
+
+  // ---------- Roof replacement ----------
+  // [id, label, $ per square installed low, high, life]
+  const ROOF = [['3tab', '3-tab asphalt shingles', 350, 550, '15–20 years'], ['arch', 'Architectural asphalt shingles (most common)', 400, 650, '25–30 years'],
+    ['ribbed', 'Ribbed or corrugated metal', 600, 1000, '30–45 years'], ['seam', 'Standing-seam metal', 900, 1600, '40–70 years'], ['shake', 'Cedar shakes', 650, 1100, '25–35 years'],
+    ['conc', 'Concrete tile', 700, 1200, '40–50 years'], ['clay', 'Clay tile', 1000, 2000, '50–100 years'], ['slate', 'Natural slate', 1500, 3000, '75–150 years']];
+  const PITCH = [['flat', 'Flat or very low (under 3/12)', 1.0, 1], ['4', 'Low, 3/12 – 5/12', 1.06, 1], ['6', 'Medium, 6/12 – 7/12 (most homes)', 1.15, 1], ['8', 'Steep, 8/12 – 9/12', 1.25, 1.15], ['10', 'Very steep, 10/12 – 12/12', 1.38, 1.3]];
+  Tools.define('roof-replacement-cost-calculator', root => {
+    UI.calc(root, {
+      fields: [unitField, { id: 'fp', label: 'House footprint (ground floor area)', type: 'number', value: 1800, hint: 'Include an attached garage and covered porch if the same roof covers them' },
+        { id: 'pitch', label: 'Roof pitch', type: 'select', value: '6', full: true, options: PITCH.map(p => [p[0], p[1]]) },
+        { id: 'mat', label: 'New roofing material', type: 'select', value: 'arch', full: true, options: ROOF.map(r => [r[0], r[1]]) },
+        { id: 'st', label: 'Stories', type: 'seg', value: '1', options: [['1', '1'], ['2', '2'], ['3', '3+']] },
+        { id: 'layers', label: 'Old layers to tear off', type: 'seg', value: '1', options: [['0', 'None'], ['1', '1'], ['2', '2']] },
+        { id: 'deck', label: 'Rotten decking to replace', type: 'seg', value: '10', full: true, options: [['0', 'None'], ['10', 'Some (10%)'], ['25', 'A lot (25%)'], ['50', 'Half or more']] },
+        { id: 'chim', label: 'Chimney or skylight flashing', type: 'checkbox', value: false }],
+      compute(v) {
+        if (!(v.fp > 0)) return null;
+        const fp = v.sys === 'm' ? v.fp * SQFT : v.fp, p = PITCH.find(x => x[0] === v.pitch), m = ROOF.find(x => x[0] === v.mat);
+        const roofArea = fp * p[2] * 1.1, sq = roofArea / 100 * 1.1, lab = p[3] * [1, 1, 1.1, 1.2][+v.st];
+        const items = [[`${m[1]} — ${fmt(sq, 1)} squares`, sq * m[2] * lab, sq * m[3] * lab]];
+        if (+v.layers) items.push([`Tear off ${v.layers} old layer${v.layers === '2' ? 's' : ''} and disposal`, sq * 75 * +v.layers, sq * 150 * +v.layers]);
+        if (+v.deck) { const s = roofArea * +v.deck / 100; items.push([`Replace decking (${area(s, v.sys)})`, s * 2.5, s * 4]); }
+        if (v.chim) items.push(['Chimney or skylight flashing', 300, 1000]);
+        items.push(['Permit', 150, 500]);
+        const o = costOut(items);
+        const res = [{ k: 'Estimated total cost', v: range(o.lo, o.hi), main: true, s: `typical: about ${money(o.mid)}` },
+          { k: 'Roof size', v: area(roofArea, v.sys), s: `${fmt(sq, 1)} roofing squares with 10% waste (1 square = 100 sq ft)` },
+          { k: 'Price per square', v: `$${fmt(o.lo / sq, 0)} – $${fmt(o.hi / sq, 0)}`, s: `expected life: ${m[4]}` }];
+        if (/3tab|arch/.test(v.mat)) res.push({ k: 'Shingle bundles', v: `${Math.ceil(sq * 3)}`, s: 'three bundles per square' });
+        return { results: res, html: o.html, note: 'National average prices from 2024–2025 cost guides; your area may be 20–30% higher or lower. The roof area is the footprint times a pitch factor, plus about 10% for eaves and overhangs. Ask for at least three written quotes, and check that the price includes underlayment, drip edge, ridge vents and a workmanship warranty.' };
+      },
+    });
+  });
+
+  // ---------- Deck stain ----------
+  // [id, label, sq ft per gallon on smooth wood (first coat), $ per gallon low, high]
+  const STAIN = [['clear', 'Clear or transparent', 250, 30, 45], ['semi', 'Semi-transparent (most popular)', 225, 35, 55], ['solid', 'Solid color', 200, 40, 60]];
+  Tools.define('deck-stain-calculator', root => {
+    UI.calc(root, {
+      fields: [unitField, { id: 'l', label: 'Deck length', type: 'number', value: 16 }, { id: 'w', label: 'Deck width', type: 'number', value: 12 },
+        { id: 'rail', label: 'Railing length', type: 'number', value: 30, hint: 'Leave 0 if there is no railing. Both sides of the balusters are counted.' },
+        { id: 'steps', label: 'Number of steps', type: 'number', value: 4 },
+        { id: 'type', label: 'Stain type', type: 'select', value: 'semi', full: true, options: STAIN.map(s => [s[0], s[1]]) },
+        { id: 'wood', label: 'Wood condition', type: 'seg', value: 'ok', full: true, options: [['new', 'New or smooth'], ['ok', 'Weathered'], ['rough', 'Rough or very dry']] },
+        { id: 'coats', label: 'Coats', type: 'seg', value: '2', options: [['1', '1'], ['2', '2']] }],
+      compute(v) {
+        if (!(v.l > 0 && v.w > 0)) return null;
+        const floor = ft(v, v.l) * ft(v, v.w), rail = ft(v, v.rail || 0) * 6, steps = (v.steps || 0) * 7, total = floor + rail + steps;
+        const s = STAIN.find(x => x[0] === v.type), cov = s[2] / { new: 1, ok: 1.25, rough: 1.5 }[v.wood];
+        const gal = total / cov * (v.coats === '2' ? 1.75 : 1), buy = Math.ceil(gal), pails = buy >= 4 ? `or ${Math.ceil(gal / 5)} × 5-gallon pail${Math.ceil(gal / 5) > 1 ? 's' : ''}` : 'in 1-gallon cans';
+        const prep = [Math.ceil(total / 250) * 15, Math.ceil(total / 250) * 30];
+        const rows = [{ c: ['Deck floor', area(floor, v.sys)] }, { c: ['Railing', area(rail, v.sys)] }, { c: ['Steps', area(steps, v.sys)] }, { on: true, c: ['Total to stain', area(total, v.sys)] }];
+        return { results: [{ k: 'Stain needed', v: v.sys === 'm' ? `${fmt(gal * 3.785, 1)} litres` : `${fmt(gal, 1)} gallons`, main: true, s: `buy ${buy} gallon${buy > 1 ? 's' : ''} ${pails}` },
+          { k: 'DIY cost', v: range(buy * s[3] + prep[0] + 20, buy * s[4] + prep[1] + 40), s: 'stain, deck cleaner and brushes or a pad' },
+          { k: 'Hiring a pro', v: range(Math.max(500, total * 2), Math.max(900, total * 5)), s: 'clean, prep and stain, about $2–$5 per sq ft' },
+          { k: 'Coverage per gallon', v: v.sys === 'm' ? `${fmt(cov / SQFT / 3.785, 1)} m² per litre, first coat` : `${fmt(cov, 0)} sq ft first coat`, s: 'the second coat goes about 30% further' }],
+          html: table(['Surface', 'Area'], rows), note: 'Coverage figures are typical label values for oil and water-based deck stains; rough or thirsty wood soaks up much more, so check your can. Clean the deck and let it dry for 48 hours before staining, and stain when it will stay dry and between 50 and 90 °F for a day. Solid stain is best for old, patched boards; clear stain needs redoing every year or two.' };
+      },
+    });
+  });
+
+  // ---------- Drywall ----------
+  const SHEET = [['8', '4 × 8 ft', 32, 13, 18], ['10', '4 × 10 ft', 40, 17, 24], ['12', '4 × 12 ft', 48, 20, 29]];
+  Tools.define('drywall-calculator', root => {
+    UI.calc(root, {
+      fields: [unitField, { id: 'l', label: 'Room length', type: 'number', value: 14 }, { id: 'w', label: 'Room width', type: 'number', value: 12 }, { id: 'h', label: 'Wall height', type: 'number', value: 8 },
+        { id: 'ceil', label: 'Include the ceiling', type: 'checkbox', value: true },
+        { id: 'doors', label: 'Doors', type: 'number', value: 1 }, { id: 'wins', label: 'Windows', type: 'number', value: 2 },
+        { id: 'sheet', label: 'Sheet size', type: 'seg', value: '8', full: true, options: SHEET.map(s => [s[0], s[1]]) },
+        { id: 'waste', label: 'Waste allowance', type: 'seg', value: '10', options: [['5', '5%'], ['10', '10%'], ['15', '15%']] }],
+      compute(v) {
+        if (!(v.l > 0 && v.w > 0 && v.h > 0)) return null;
+        const L = ft(v, v.l), W = ft(v, v.w), H = ft(v, v.h), walls = Math.max(0, 2 * (L + W) * H - (v.doors || 0) * 21 - (v.wins || 0) * 15), ceil = v.ceil ? L * W : 0, a = walls + ceil;
+        const sh = SHEET.find(x => x[0] === v.sheet), sheets = Math.ceil(a * (1 + +v.waste / 100) / sh[2]);
+        const mud = Math.max(1, Math.ceil(a / 450)), tape = Math.max(1, Math.ceil(a * 0.38 / 250)), screws = Math.max(1, Math.ceil(a / 300));
+        const rows = [{ c: [`Drywall sheets, ½ in, ${sh[1]}`, `${sheets}`, range(sheets * sh[3], sheets * sh[4])] }, { c: ['Joint compound, 4.5 gal bucket', `${mud}`, range(mud * 18, mud * 26)] },
+          { c: ['Paper tape, 250 ft roll', `${tape}`, range(tape * 4, tape * 7)] }, { c: ['Drywall screws, 1¼ in, 1 lb box', `${screws}`, range(screws * 8, screws * 12)] }];
+        const lo = sheets * sh[3] + mud * 18 + tape * 4 + screws * 8, hi = sheets * sh[4] + mud * 26 + tape * 7 + screws * 12;
+        rows.push({ on: true, c: ['Materials total', '', range(lo, hi)] });
+        return { results: [{ k: 'Drywall sheets', v: `${sheets}`, main: true, s: `${sh[1]} sheets, with ${v.waste}% waste` },
+          { k: 'Area to cover', v: area(a, v.sys), s: `walls ${area(walls, v.sys)}${ceil ? ` + ceiling ${area(ceil, v.sys)}` : ''}` },
+          { k: 'DIY materials', v: range(lo, hi) }, { k: 'Hung and finished by a pro', v: range(a * 1.5, a * 3.5), s: 'about $1.50–$3.50 per sq ft, ready for paint' }],
+          html: `<div class="table-wrap mt"><table class="table"><thead><tr><th>Material</th><th class="num">Qty</th><th class="num">Cost</th></tr></thead><tbody>${rows.map(r => `<tr${r.on ? ' style="font-weight:700"' : ''}>${r.c.map((c, i) => `<td${i ? ' class="num"' : ''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,
+          note: 'Doors are counted as 21 sq ft and windows as 15 sq ft. Use ½ in drywall for walls, ⅝ in "Type X" fire-rated board where code requires it (garage walls next to living space), and moisture-resistant board in bathrooms. Prices are 2024–2025 US home-centre averages.' };
+      },
+    });
+  });
+
+  // ---------- Driveway sealcoating ----------
+  Tools.define('sealcoating-calculator', root => {
+    UI.calc(root, {
+      fields: [unitField, { id: 'l', label: 'Driveway length', type: 'number', value: 50 }, { id: 'w', label: 'Driveway width', type: 'number', value: 12 },
+        { id: 'cond', label: 'Surface', type: 'seg', value: 'ok', full: true, options: [['new', 'Smooth or sealed before'], ['ok', 'Average'], ['old', 'Old, porous or grey']] },
+        { id: 'coats', label: 'Coats', type: 'seg', value: '2', options: [['1', '1'], ['2', '2']] },
+        { id: 'cracks', label: 'Cracks to fill (total length)', type: 'number', value: 20, hint: 'Rough total of every crack wider than ⅛ in' }],
+      compute(v) {
+        if (!(v.l > 0 && v.w > 0)) return null;
+        const a = ft(v, v.l) * ft(v, v.w), cov = { new: 80, ok: 65, old: 50 }[v.cond], coats = +v.coats;
+        const gal = a / cov * coats, pails = Math.ceil(gal / 4.75), crack = ft(v, v.cracks || 0), filler = crack ? Math.ceil(crack / 60) : 0;
+        const diyLo = pails * 25 + filler * 20 + 30, diyHi = pails * 45 + filler * 32 + 60;
+        const proLo = Math.max(250, a * 0.15 * (coats === 2 ? 1.6 : 1) + crack * 1), proHi = Math.max(450, a * 0.25 * (coats === 2 ? 1.6 : 1) + crack * 3);
+        return { results: [{ k: 'Sealer needed', v: v.sys === 'm' ? `${fmt(gal * 3.785, 0)} litres` : `${fmt(gal, 1)} gallons`, main: true, s: `${pails} pail${pails > 1 ? 's' : ''} of ready-to-use sealer (4.75–5 gal each)` },
+          { k: 'Driveway area', v: area(a, v.sys), s: `about ${cov} sq ft per gallon per coat on this surface` },
+          { k: 'DIY cost', v: range(diyLo, diyHi), s: `sealer${filler ? `, ${filler} gal of crack filler` : ''}, squeegee and brush` },
+          { k: 'Hiring a pro', v: range(proLo, proHi), s: 'about $0.15–$0.25 per sq ft per coat, with crack filling' }],
+          html: filler ? `<div class="notice mt">Fill cracks first and let the filler cure as the label says. Cracks wider than ½ in need backer rod or a hot-pour filler; potholes need cold patch.</div>` : '',
+          note: 'Coverage is typical for asphalt emulsion sealers; check your pail, as some cover only 250 sq ft per 5 gallons. Seal a new driveway after 6–12 months, then every 2–3 years. Apply between 50 and 90 °F with no rain for 24 hours, and keep cars off for 24–48 hours.' };
+      },
+    });
+  });
 })();

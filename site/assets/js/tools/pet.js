@@ -385,4 +385,81 @@
       },
     });
   });
+
+  // ---------- Cat ideal weight ----------
+  // Typical healthy adult weight by breed, kg [low, high]
+  const CAT_BREEDS = [['dsh', 'Domestic shorthair / mixed breed', 3.6, 5], ['siamese', 'Siamese or Oriental', 2.7, 4.5], ['persian', 'Persian or Exotic', 3.2, 5.4], ['british', 'British Shorthair', 4, 7.7],
+    ['maine', 'Maine Coon', 4.5, 9], ['ragdoll', 'Ragdoll', 4.5, 9], ['bengal', 'Bengal', 3.6, 6.8], ['sphynx', 'Sphynx', 2.7, 5.4], ['fold', 'Scottish Fold', 2.7, 6], ['abyssinian', 'Abyssinian', 2.7, 4.5], ['nfc', 'Norwegian Forest or Siberian', 4, 8]];
+  Tools.define('cat-ideal-weight-calculator', root => {
+    UI.calc(root, {
+      fields: [sysField, { id: 'w', label: 'Current weight', type: 'number', value: 13 },
+        { id: 'bcs', label: 'Body condition score (1–9)', type: 'select', value: '7', full: true, options: BCS.map(b => [String(b[0]), b[1]]) },
+        { id: 'breed', label: 'Breed', type: 'select', value: 'dsh', full: true, options: CAT_BREEDS.map(b => [b[0], b[1]]) }],
+      compute(v) {
+        if (!(v.w > 0)) return null;
+        const kg = kgOf(v, v.w), b = +v.bcs, ideal = kg / (1 + 0.1 * (b - 5)), diff = kg - ideal, br = CAT_BREEDS.find(x => x[0] === v.breed);
+        const breedRow = { k: `Typical ${br[1].split(' /')[0]} weight`, v: `${wt(br[2], v.sys)} – ${wt(br[3], v.sys)}`, s: 'healthy adult range; males are usually at the top' };
+        const outside = ideal < br[2] * 0.85 || ideal > br[3] * 1.15 ? '<div class="notice mt">The ideal weight from body shape falls outside the usual range for this breed. That can be normal for a small or large-framed cat, but double-check the body score with your vet.</div>' : '';
+        const food = c => `about ${fmt(c / 400, 2)} cups of dry food (400 kcal per cup) or ${fmt(c / 85, 1)} × 3 oz cans of wet food (85 kcal each)`;
+        if (b === 5) { const c = rer(kg) * 1.2; return { results: [{ k: 'Ideal weight', v: wt(kg, v.sys), main: true, s: 'Your cat is already at a healthy weight' }, breedRow, { k: 'Daily calories to stay there', v: `about ${fmt(c, 0)} kcal`, s: food(c) }], html: outside }; }
+        if (b < 5) return { results: [{ k: 'Ideal weight', v: wt(ideal, v.sys), main: true, s: `about ${wt(-diff, v.sys)} to gain` }, { k: 'Underweight by', v: `${fmt(-diff / ideal * 100, 0)}%` }, breedRow],
+          html: '<div class="notice warn mt">Weight loss in a cat that eats normally is often a sign of hyperthyroidism, diabetes, kidney disease or dental pain. Book a vet check before changing the diet.</div>' + outside };
+        const weeks = Math.ceil(Math.log(ideal / kg) / Math.log(0.99)), cals = rer(ideal) * 0.8;
+        return { results: [{ k: 'Ideal weight', v: wt(ideal, v.sys), main: true, s: `${wt(diff, v.sys)} to lose` }, { k: 'Overweight by', v: `${fmt(diff / ideal * 100, 0)}%`, s: b >= 8 ? 'obese' : 'overweight' }, breedRow,
+          { k: 'Safe time to get there', v: `about ${weeks} weeks`, s: 'losing about 1% of body weight a week' }, { k: 'Daily calories while losing', v: `${fmt(cals, 0)} kcal`, s: food(cals) },
+          { k: 'Weekly loss target', v: `${wt(kg * 0.005, v.sys, 2)} – ${wt(kg * 0.01, v.sys, 2)}`, s: 'no more than 2% a week' }],
+          html: '<div class="notice warn mt">Never put a cat on a crash diet or let it go without food for more than a day: fast weight loss can cause hepatic lipidosis (fatty liver), which is life-threatening.</div>' + outside,
+          note: 'Each body condition point above 5 means about 10% extra body weight, based on the 9-point scale used by vets (WSAVA). Weigh your cat every 2–4 weeks and adjust the food if the loss stops. Check with your vet before starting a diet.' };
+      },
+    });
+  });
+
+  // ---------- Aquarium stocking ----------
+  // [id, name, adult size in, bulk factor, min group, min tank gal, temp °F low, high]
+  const FISH = [['', '— none —'], ['neon', 'Neon tetra', 1.5, 0.8, 6, 10, 70, 81], ['cardinal', 'Cardinal tetra', 2, 0.8, 6, 20, 75, 84], ['ember', 'Ember tetra', 0.8, 0.8, 8, 10, 73, 84],
+    ['rasbora', 'Harlequin rasbora', 2, 0.9, 6, 10, 72, 81], ['danio', 'Zebra danio', 2, 0.8, 6, 10, 64, 79], ['wcm', 'White cloud minnow', 1.5, 0.8, 6, 10, 60, 72],
+    ['guppy', 'Guppy', 2, 0.9, 3, 10, 72, 82], ['platy', 'Platy', 2.5, 1.1, 3, 10, 70, 80], ['molly', 'Molly', 4, 1.2, 3, 20, 72, 82], ['sword', 'Swordtail', 5, 1, 3, 29, 72, 80],
+    ['cherrybarb', 'Cherry barb', 2, 1, 6, 20, 73, 81], ['tigerbarb', 'Tiger barb', 3, 1.2, 6, 29, 72, 82], ['cory', 'Corydoras catfish', 2.5, 1.2, 6, 20, 72, 79],
+    ['oto', 'Otocinclus', 1.8, 0.8, 6, 20, 72, 79], ['kuhli', 'Kuhli loach', 4, 0.5, 6, 20, 75, 86], ['betta', 'Betta (male)', 2.5, 1, 1, 5, 76, 82],
+    ['honey', 'Honey gourami', 2, 1, 1, 10, 72, 82], ['dwarfg', 'Dwarf gourami', 3.5, 1.2, 1, 10, 72, 82], ['pearlg', 'Pearl gourami', 4.5, 1.3, 1, 30, 77, 82],
+    ['ram', 'German blue ram', 2.5, 1.3, 1, 20, 78, 85], ['angel', 'Angelfish', 6, 1.6, 1, 30, 76, 84], ['bn', 'Bristlenose pleco', 5, 1.5, 1, 30, 73, 81],
+    ['gold', 'Fancy goldfish', 6, 3, 1, 30, 65, 72], ['clown', 'Clown loach', 12, 1.3, 5, 75, 75, 86], ['shrimp', 'Cherry shrimp', 1, 0.15, 6, 5, 65, 80], ['snail', 'Mystery or nerite snail', 1.5, 0.5, 1, 5, 68, 82]];
+  const fishSel = (n, val) => ({ id: 'f' + n, label: `Fish ${n}`, type: 'select', value: val, options: FISH.map(f => [f[0], f[1]]) });
+  const fishNum = (n, val) => ({ id: 'n' + n, label: 'How many', type: 'number', value: val, show: v => !!v['f' + n] });
+  Tools.define('aquarium-stocking-calculator', root => {
+    UI.calc(root, {
+      fields: [{ id: 'sys', label: 'Units', type: 'seg', value: 'gal', options: [['gal', 'US gallons'], ['l', 'Litres']], full: true },
+        { id: 'vol', label: 'Tank size', type: 'number', value: 29 },
+        { id: 'filt', label: 'Filtration', type: 'seg', value: 'std', full: true, options: [['std', 'Standard'], ['strong', 'Rated for 2× the tank'], ['planted', 'Heavily planted']] },
+        fishSel(1, 'neon'), fishNum(1, 10), fishSel(2, 'cory'), fishNum(2, 6), fishSel(3, 'honey'), fishNum(3, 1), fishSel(4, ''), fishNum(4, 1), fishSel(5, ''), fishNum(5, 1)],
+      compute(v) {
+        if (!(v.vol > 0)) return null;
+        const gal = v.sys === 'l' ? v.vol / 3.785 : v.vol, cap = gal * { std: 1.4, strong: 1.75, planted: 1.6 }[v.filt];
+        const picked = [1, 2, 3, 4, 5].filter(n => v['f' + n] && v['n' + n] > 0).map(n => ({ f: FISH.find(x => x[0] === v['f' + n]), n: Math.round(v['n' + n]) }));
+        if (!picked.length) return { results: [{ k: 'Stocking level', v: '0%', main: true, s: 'Pick some fish to see how full the tank would be' }] };
+        const load = picked.reduce((s, p) => s + p.f[2] * p.f[3] * p.n, 0), pct = load / cap * 100;
+        const band = pct < 70 ? ['Lightly stocked', 'success', 'Room for more fish.'] : pct <= 100 ? ['Well stocked', 'success', 'A good, balanced level for most tanks.'] : pct <= 130 ? ['Heavily stocked', 'warn', 'Only with strong filtration, a light hand with food and 30–50% water changes every week.'] : ['Overstocked', 'error', 'Too many fish for this tank: expect ammonia spikes, stress and disease. Remove some fish or choose a bigger tank.'];
+        const warn = [];
+        for (const p of picked) {
+          if (p.n < p.f[4]) warn.push(`${p.f[1]}: keep at least ${p.f[4]} together — they are a schooling or group species.`);
+          if (gal < p.f[5]) warn.push(`${p.f[1]}: needs a tank of at least ${v.sys === 'l' ? fmt(p.f[5] * 3.785, 0) + ' litres' : p.f[5] + ' gallons'}.`);
+        }
+        const betta = picked.find(p => p.f[0] === 'betta'); if (betta && betta.n > 1) warn.push('Male bettas fight: keep only one per tank.');
+        if (betta && picked.some(p => /tigerbarb|gold/.test(p.f[0]))) warn.push('Tiger barbs and goldfish nip at a betta’s long fins.');
+        if (picked.some(p => p.f[0] === 'gold') && picked.some(p => p.f[0] !== 'gold' && p.f[0] !== 'snail')) warn.push('Goldfish are cold-water fish with a heavy bioload. Keep them in their own tank, without tropical fish.');
+        if (picked.some(p => p.f[0] === 'shrimp') && picked.some(p => /angel|gold|clown|dwarfg|pearlg|tigerbarb/.test(p.f[0]))) warn.push('Larger fish will eat cherry shrimp.');
+        const tlo = Math.max(...picked.map(p => p.f[6])), thi = Math.min(...picked.map(p => p.f[7]));
+        if (tlo > thi) warn.push(`These fish need different temperatures: no single setting suits them all (${picked.map(p => `${p.f[1]} ${p.f[6]}–${p.f[7]} °F`).join(', ')}).`);
+        const tempTxt = tlo <= thi ? `${tlo}–${thi} °F (${fmt((tlo - 32) / 1.8, 0)}–${fmt((thi - 32) / 1.8, 0)} °C)` : 'no overlap';
+        const rows = picked.map(p => ({ c: [`${p.n} × ${p.f[1]}`, `${p.f[2]} in`, `${fmt(p.f[2] * p.f[3] * p.n / cap * 100, 0)}%`] }));
+        rows.push({ on: true, c: ['Total', '', `${fmt(pct, 0)}%`] });
+        const html = `<div class="notice ${band[1]} mt"><strong>${band[0]}.</strong> ${band[2]}</div>` + warn.map(w => `<div class="notice warn mt">${w}</div>`).join('') +
+          `<div class="table-wrap mt"><table class="table"><thead><tr><th>Fish</th><th class="num">Adult size</th><th class="num">Share of tank</th></tr></thead><tbody>${rows.map(r => `<tr${r.on ? ' style="font-weight:700"' : ''}>${r.c.map((c, i) => `<td${i ? ' class="num"' : ''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+        return { results: [{ k: 'Stocking level', v: `${fmt(pct, 0)}%`, main: true, s: band[0] },
+          { k: 'Shared temperature', v: tempTxt, s: tlo <= thi ? 'set the heater inside this range' : 'see the warning below' },
+          { k: 'Weekly water change', v: pct <= 100 ? '20–30%' : '30–50%' }, { k: 'Problems found', v: `${warn.length}`, s: warn.length ? 'see the notes below' : 'no conflicts found' }],
+          html, note: 'Stocking is worked out from each fish’s adult size, weighted for body bulk (a goldfish makes far more waste than a tetra of the same length), against the tank size, with more room allowed for strong filters and live plants. It is a guide, not a guarantee: add fish a few at a time, and test for ammonia and nitrite while the filter catches up.' };
+      },
+    });
+  });
 })();

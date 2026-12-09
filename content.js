@@ -4138,4 +4138,142 @@ Sitemap: https://example.com/wp-sitemap.xml</pre>
       <h2>Are gutter guards worth it?</h2>
       <p>If trees overhang the roof, guards cut down on cleaning. Simple screens are cheap but still clog with small debris; micro-mesh guards cost more but keep out pine needles and seeds. Either way, check the gutters once a year.</p>
       <p class="small muted">Prices are US national averages from 2024–2025 cost guides and vary by region.</p>`,
+  'roof-replacement-cost-calculator': `
+      <h2>How the estimate works</h2>
+      <p>Roofers price by the <strong>square</strong> — 100 sq ft of roof surface. The calculator takes your house footprint, multiplies it by a factor for the roof pitch (a steeper roof has more surface than the floor below it), adds about 10% for eaves and overhangs and another 10% for waste, and turns that into squares. It then prices the material per square, raises labour for steep roofs and taller houses, and adds tear-off, new decking, flashing and a permit.</p>
+      <h2>Price per square by material, installed</h2>
+      <ul>
+        <li><strong>3-tab asphalt shingles:</strong> about $350–$550. The cheapest option, with a 15–20 year life.</li>
+        <li><strong>Architectural shingles:</strong> about $400–$650. Thicker, better looking and rated for higher winds; the most common choice today.</li>
+        <li><strong>Ribbed metal:</strong> about $600–$1,000. <strong>Standing-seam metal:</strong> about $900–$1,600, with hidden fasteners and a 40–70 year life.</li>
+        <li><strong>Cedar shakes:</strong> about $650–$1,100. Need regular care and are banned in some wildfire areas.</li>
+        <li><strong>Concrete tile:</strong> about $700–$1,200. <strong>Clay tile:</strong> $1,000–$2,000. <strong>Slate:</strong> $1,500–$3,000. All three are heavy, so the roof frame may need checking.</li>
+      </ul>
+      <h2>Example</h2>
+      <p>A one-story house with an 1,800 sq ft footprint and a 6/12 pitch has about 2,280 sq ft of roof, or 25 squares with waste. Architectural shingles, tearing off one old layer, replacing 10% of the decking and a permit come to roughly <strong>$12,500–$21,500</strong>.</p>
+      <h2>What pushes the price up</h2>
+      <ul>
+        <li><strong>Pitch:</strong> above about 8/12, roofers need harnesses and roof jacks, and work more slowly.</li>
+        <li><strong>Layers:</strong> each old layer costs about $75–$150 per square to strip and dump.</li>
+        <li><strong>Rotten decking:</strong> you only find out once the old roof is off, so ask for the price per sheet of plywood in the quote.</li>
+        <li><strong>Details:</strong> chimneys, skylights, valleys and dormers all add flashing and labour.</li>
+      </ul>
+      <h2>Getting quotes</h2>
+      <p>Get at least three written quotes for the same material. Check that each includes underlayment, ice-and-water shield in cold climates, new drip edge, ridge vents, clean-up and a workmanship warranty, and ask whether the roofer is certified by the shingle maker for the longer warranty.</p>
+      <p class="small muted">Prices are US national averages from 2024–2025 cost guides and vary by region.</p>`,
+  'deck-stain-calculator': `
+      <h2>How it works</h2>
+      <p>The calculator adds up three surfaces: the deck floor (length times width), the railing (about 6 sq ft for every running foot, counting both sides of the balusters and the top rail) and the steps (about 7 sq ft each for treads, risers and stringers on a 4 ft wide stair). It then divides by the coverage of the stain you choose and adjusts for how thirsty the wood is.</p>
+      <h2>Coverage per gallon</h2>
+      <ul>
+        <li><strong>Clear or transparent:</strong> about 250 sq ft per gallon on smooth wood.</li>
+        <li><strong>Semi-transparent:</strong> about 225 sq ft. Shows the grain but adds colour and better UV protection.</li>
+        <li><strong>Solid colour:</strong> about 200 sq ft. Looks like paint and hides old, patched boards.</li>
+      </ul>
+      <p>Weathered wood takes about 25% more stain, and rough or very dry boards up to 50% more. A second coat goes roughly 30% further than the first, so two coats use about 1.75 times as much as one.</p>
+      <h2>Example</h2>
+      <p>A 12 x 16 ft deck with 30 ft of railing and four steps has about 400 sq ft to stain. Two coats of semi-transparent stain on weathered wood need about 4 gallons — one 5-gallon pail is often cheaper than four single cans.</p>
+      <h2>Step by step</h2>
+      <ol>
+        <li>Sweep, then wash the deck with a deck cleaner or oxygen bleach. Use a brightener on old grey wood.</li>
+        <li>Let it dry for at least 48 hours. Water dripped on the boards should soak in, not bead.</li>
+        <li>Stain the railings first, then the floor two or three boards at a time along their full length, so you never leave lap marks.</li>
+        <li>Apply the second coat while the first is still damp if the label says wet on wet.</li>
+        <li>Keep feet off for 24 hours and furniture off for 48.</li>
+      </ol>
+      <p>Pick a day between about 50 and 90 °F, out of direct midday sun, with no rain forecast for 24 hours.</p>
+      <p class="small muted">Coverage figures are typical label values. Check the can for your product.</p>`,
+  'drywall-calculator': `
+      <h2>How it works</h2>
+      <p>The calculator finds the wall area (the room perimeter times the wall height), subtracts about 21 sq ft for each door and 15 sq ft for each window, and adds the ceiling if you tick it. It then adds your waste allowance and divides by the sheet size to get the number of sheets. Joint compound, tape and screws are worked out from the same area.</p>
+      <h2>Rules of thumb used</h2>
+      <ul>
+        <li><strong>Sheets:</strong> a 4 x 8 sheet covers 32 sq ft, a 4 x 10 covers 40 and a 4 x 12 covers 48.</li>
+        <li><strong>Joint compound:</strong> one 4.5-gallon bucket for every 400–500 sq ft, enough for tape, two finish coats and screw heads.</li>
+        <li><strong>Tape:</strong> about 38 ft of tape for every 100 sq ft of drywall.</li>
+        <li><strong>Screws:</strong> about one screw per sq ft, or a 1 lb box for every 300 sq ft.</li>
+        <li><strong>Waste:</strong> 10% for most rooms, 15% for rooms with many corners, soffits or openings.</li>
+      </ul>
+      <h2>Example</h2>
+      <p>A 14 x 12 ft room with 8 ft walls, one door and two windows has about 365 sq ft of wall and 168 sq ft of ceiling. With 10% waste that is 19 sheets of 4 x 8 drywall, two buckets of mud, one roll of tape and two boxes of screws — about $300–$430 in materials.</p>
+      <h2>Which drywall to buy</h2>
+      <ul>
+        <li><strong>½ in standard:</strong> walls in most rooms.</li>
+        <li><strong>½ in ceiling board or ⅝ in:</strong> ceilings with joists 24 in apart, so they do not sag.</li>
+        <li><strong>⅝ in Type X:</strong> fire-rated, often required on the wall and ceiling between a garage and the house.</li>
+        <li><strong>Moisture-resistant (green or purple board):</strong> bathrooms, laundry rooms and basements.</li>
+      </ul>
+      <h2>DIY or hire a pro?</h2>
+      <p>Hanging drywall is manageable for most DIYers; taping and finishing to a smooth, paint-ready wall takes practice. Pros charge about $1.50–$3.50 per sq ft to hang and finish, more for high ceilings or a level 5 finish.</p>
+      <p class="small muted">Material prices are 2024–2025 US home-centre averages.</p>`,
+  'sealcoating-calculator': `
+      <h2>How it works</h2>
+      <p>The calculator multiplies the driveway length by its width, then divides by how far a gallon of sealer spreads on your surface and multiplies by the number of coats. It rounds up to whole pails and adds rubberised crack filler if you enter a crack length, so you can compare doing it yourself with hiring a contractor.</p>
+      <h2>Coverage per gallon</h2>
+      <ul>
+        <li><strong>Smooth or previously sealed:</strong> about 80 sq ft per gallon per coat.</li>
+        <li><strong>Average:</strong> about 65 sq ft.</li>
+        <li><strong>Old, porous or grey asphalt:</strong> about 50 sq ft — dry, open surfaces soak up much more.</li>
+      </ul>
+      <p>These are typical figures for ready-to-use asphalt emulsion sealers. Some cheaper products cover only 250 sq ft per 5-gallon pail, so always check the label.</p>
+      <h2>Example</h2>
+      <p>A 12 x 50 ft driveway is 600 sq ft. Two coats on an average surface need about 18.5 gallons, or four 5-gallon pails. With 20 ft of crack filling, doing it yourself costs about $150–$275; a contractor charges roughly $250–$450.</p>
+      <h2>Step by step</h2>
+      <ol>
+        <li>Pull weeds, sweep and blow off the surface, and scrub oil stains with a degreaser.</li>
+        <li>Fill cracks wider than ⅛ in and let the filler cure.</li>
+        <li>Cut in the edges with a brush, then pour a strip of sealer and spread it thin with a squeegee.</li>
+        <li>Let the first coat dry for 4–8 hours before the second, working at right angles to the first.</li>
+        <li>Keep people off for 24 hours and cars off for 24–48 hours.</li>
+      </ol>
+      <h2>When to seal</h2>
+      <p>Wait 6–12 months after new asphalt is laid so its oils can cure, then seal every 2–3 years. Work between 50 and 90 °F with no rain for at least 24 hours. Concrete driveways need a different, penetrating sealer.</p>
+      <p class="small muted">Prices are 2024–2025 US averages and vary by region.</p>`,
+  'cat-ideal-weight-calculator': `
+      <h2>How it works</h2>
+      <p>Vets judge a cat’s weight by its <strong>body condition score</strong> (BCS) on a 9-point scale, where 5 is ideal. Each point above 5 means roughly 10% extra body weight, so a cat scoring 7 is about 20% heavier than it should be. The calculator divides your cat’s current weight by that factor to estimate its ideal weight, then shows the healthy range for its breed, a safe timeline and a daily calorie target.</p>
+      <h2>Scoring your cat</h2>
+      <ul>
+        <li><strong>Score 4–5 (ideal):</strong> ribs easy to feel under a thin layer of fat, a visible waist from above and only a small belly pad.</li>
+        <li><strong>Score 6–7 (overweight):</strong> ribs hard to feel, no clear waist, a rounded belly.</li>
+        <li><strong>Score 8–9 (obese):</strong> ribs cannot be felt, heavy fat over the back and base of the tail, a sagging belly.</li>
+        <li><strong>Score 1–3 (thin):</strong> ribs, spine and hip bones easy to see or feel with no fat cover.</li>
+      </ul>
+      <h2>Healthy weight by breed</h2>
+      <p>A typical domestic shorthair weighs 8–11 lb (3.6–5 kg). Siamese and Abyssinians are lighter, from about 6 lb, while Maine Coons, Ragdolls and Norwegian Forest cats can be perfectly healthy at 15–20 lb. That is why body shape is a better guide than a single number.</p>
+      <h2>Example</h2>
+      <p>A 13 lb domestic shorthair with a score of 7 has an ideal weight of about 10.8 lb, so it needs to lose around 2 lb. At a safe 1% a week that takes about 19 weeks, eating roughly 185 kcal a day.</p>
+      <h2>Helping a cat lose weight</h2>
+      <ul>
+        <li>Measure every meal with a kitchen scale, and count treats, which should be under 10% of the day’s calories.</li>
+        <li>Wet food and high-protein diets keep cats fuller on fewer calories.</li>
+        <li>Feed several small meals, or use puzzle feeders to slow eating and add activity.</li>
+        <li>Play with a wand toy for 10–15 minutes twice a day.</li>
+        <li>Weigh your cat every 2–4 weeks and adjust the food if the loss stalls.</li>
+      </ul>
+      <p><strong>Never starve a cat.</strong> Cats that eat too little can develop hepatic lipidosis (fatty liver), which can be fatal. Talk to your vet before starting a diet.</p>
+      <p class="small muted">Based on the WSAVA 9-point body condition score. This is a guide, not a substitute for a vet exam.</p>`,
+  'aquarium-stocking-calculator': `
+      <h2>How it works</h2>
+      <p>Choose up to five kinds of fish and how many of each. The calculator looks up each fish’s adult size and weights it for body bulk — a deep-bodied angelfish or a goldfish produces far more waste than a slim tetra of the same length. It compares the total with what your tank and filter can handle and shows a stocking level, then checks school sizes, minimum tank sizes, temperature ranges and known bad pairings.</p>
+      <h2>Reading the result</h2>
+      <ul>
+        <li><strong>Under 70% — lightly stocked:</strong> room for more fish.</li>
+        <li><strong>70–100% — well stocked:</strong> a balanced community tank.</li>
+        <li><strong>100–130% — heavily stocked:</strong> possible with strong filtration, careful feeding and big weekly water changes.</li>
+        <li><strong>Over 130% — overstocked:</strong> expect ammonia problems, stress and disease.</li>
+      </ul>
+      <h2>Why not one inch per gallon?</h2>
+      <p>The old rule works only for small, slim fish. It treats a 6 in goldfish the same as six 1 in tetras, even though the goldfish makes many times more waste. It also ignores filtration and plants, which both raise how many fish a tank can support.</p>
+      <h2>Example</h2>
+      <p>A 29 gallon tank with 10 neon tetras, 6 corydoras catfish and a honey gourami comes out at about 80% — well stocked — with a shared temperature of 72–79 °F.</p>
+      <h2>Tips for a healthy tank</h2>
+      <ul>
+        <li><strong>Cycle first:</strong> run the filter for 4–6 weeks, or use bottled bacteria, before adding most fish.</li>
+        <li><strong>Add fish slowly:</strong> a few at a time, a week or two apart, so the filter bacteria can catch up.</li>
+        <li><strong>Keep schools together:</strong> tetras, rasboras, corydoras and danios need groups of six or more.</li>
+        <li><strong>Match temperatures:</strong> goldfish and white cloud minnows are cool-water fish; most tropical fish want 75–80 °F.</li>
+        <li><strong>Test the water:</strong> ammonia and nitrite should read zero and nitrate stay under about 40 ppm.</li>
+      </ul>
+      <p class="small muted">A guide based on typical adult sizes. Individual fish, tank shape and maintenance all make a difference.</p>`,
 };

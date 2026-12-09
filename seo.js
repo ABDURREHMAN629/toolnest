@@ -216,6 +216,12 @@ const TITLES = {
   'radon-mitigation-cost-calculator': "Radon Mitigation Cost Calculator – System Cost & pCi/L Check",
   'gutter-cost-calculator': "Gutter Cost Calculator – Installation Cost per Foot",
   'rabbit-food-calculator': "Rabbit Food Calculator – How Much Hay, Pellets & Greens",
+  'roof-replacement-cost-calculator': "Roof Replacement Cost Calculator – Price per Square",
+  'deck-stain-calculator': "Deck Stain Calculator – How Many Gallons Do I Need?",
+  'drywall-calculator': "Drywall Calculator – Sheets, Mud, Tape & Cost",
+  'sealcoating-calculator': "Driveway Sealcoating Calculator – Sealer Needed & Cost",
+  'cat-ideal-weight-calculator': "Cat Ideal Weight Calculator – By Body Score & Breed",
+  'aquarium-stocking-calculator': "Aquarium Stocking Calculator – How Many Fish Fit?",
 };
 
 const FAQ = {
@@ -453,6 +459,36 @@ const FAQ = {
     ["How much do new gutters cost?","Most homes pay about $1,700–$3,000 for 150 ft of seamless aluminum gutters with downspouts, including removal of the old ones. Vinyl is cheaper, while copper and zinc can cost $25–$40 per foot."],
     ["How many downspouts do I need?","Plan on one downspout for every 30–40 ft of gutter, and at least two on each run longer than 40 ft."],
     ["Are 6-inch gutters better than 5-inch?","Six-inch gutters carry about 40% more water and clog less, so they suit large, steep or metal roofs and heavy-rain areas. They cost roughly 10–20% more."],
+  ],
+  'roof-replacement-cost-calculator': [
+    ["How much does a new roof cost?","A typical 1,800 sq ft ranch house with a medium pitch needs about 25 squares of roofing, counting overhangs and waste. With architectural shingles, tear-off of one layer, some new decking and a permit, that comes to roughly $12,500–$21,500. Metal, tile and slate cost two to four times more."],
+    ["What is a roofing square?","A square is 100 sq ft of roof surface. Roofers price jobs per square, and asphalt shingles come in bundles of about three per square."],
+    ["Can I put new shingles over the old ones?","Many codes allow one extra layer, which saves $75–$150 per square in tear-off. But you cannot check the decking underneath, the roof gets heavier, and some shingle warranties are void, so most roofers recommend a full tear-off."],
+  ],
+  'deck-stain-calculator': [
+    ["How much stain do I need for a 12x16 deck?","A 12x16 deck floor is 192 sq ft. With 30 ft of railing and four steps, there is about 400 sq ft to stain. Two coats of semi-transparent stain on weathered wood take about 4 gallons."],
+    ["How many square feet does a gallon of deck stain cover?","Usually 200–300 sq ft per coat on smooth wood, but only 150–200 sq ft on rough or very dry boards. The second coat goes about 30% further than the first."],
+    ["Should I use one or two coats of deck stain?","Two thin coats, applied wet on wet, work best for most transparent and semi-transparent stains. Solid stains usually need two coats as well. Some penetrating oil stains are one-coat products, so follow the label."],
+  ],
+  'drywall-calculator': [
+    ["How many sheets of drywall do I need for a 12x12 room?","With 8 ft walls, a 12x12 room has 384 sq ft of wall and 144 sq ft of ceiling. After taking off one door and one window and adding 10% waste, you need about 17 sheets of 4x8 drywall."],
+    ["How much joint compound do I need?","Plan on one 4.5-gallon bucket of premixed compound for every 400–500 sq ft of drywall. That covers taping, two finish coats and screw heads."],
+    ["Is 4x8 or 4x12 drywall better?","Larger 4x12 sheets mean fewer seams to tape, so the finish is faster and smoother. They are heavy and awkward for one person, so 4x8 sheets are easier for DIY and small rooms."],
+  ],
+  'sealcoating-calculator': [
+    ["How much sealer do I need for my driveway?","Most asphalt sealers cover about 50–80 sq ft per gallon per coat. A 600 sq ft driveway (12 x 50 ft) of average condition needs about 18 gallons for two coats, or four 5-gallon pails."],
+    ["How much does it cost to sealcoat a driveway?","Contractors charge about $0.15–$0.25 per sq ft per coat, with most companies charging a minimum of $250 or more, so a typical two-car driveway costs about $250–$500. Doing it yourself costs about $150–$275 in sealer, crack filler and tools."],
+    ["How often should a driveway be sealcoated?","Wait 6–12 months after new asphalt is laid, then seal every 2–3 years. Sealing too often builds up a thick layer that can crack and peel."],
+  ],
+  'cat-ideal-weight-calculator': [
+    ["How do I know if my cat is overweight?","Run your hands along the ribs: in a healthy cat you can feel them under a thin layer of fat, and you can see a waist from above. If you have to press to find the ribs, or the belly hangs low, your cat is probably overweight."],
+    ["What is a healthy weight for a cat?","Most domestic shorthair cats weigh about 8–11 lb (3.6–5 kg). Large breeds such as Maine Coons and Ragdolls can healthily weigh 10–20 lb, so body shape matters more than the number on the scale."],
+    ["How fast can a cat lose weight safely?","About 1% of body weight a week, and never more than 2%. Cats that lose weight too fast, or stop eating, can develop hepatic lipidosis (fatty liver disease), which can be fatal."],
+  ],
+  'aquarium-stocking-calculator': [
+    ["How many fish can I put in a 20 gallon tank?","A 20 gallon tank can hold roughly 12–15 small fish, such as 8 neon tetras and 6 corydoras catfish. Bigger or messier fish take up much more room, so check your mix with the calculator."],
+    ["Is the one inch of fish per gallon rule right?","It is a rough starting point for small, slim fish only. It ignores body bulk and waste: a 6 in goldfish makes many times more waste than six 1 in tetras. This calculator weighs each fish by its adult size and build."],
+    ["How many neon tetras should be kept together?","At least 6, and ideally 10 or more. Schooling fish kept in small groups get stressed, hide and are more prone to disease."],
   ],
   // Added 2026-12-07 after the competitor-gap audit: these pages had the fewest questions answered.
   'percentage-calculator': [

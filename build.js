@@ -56,6 +56,11 @@ const waLink = config.whatsapp ? `https://wa.me/${config.whatsapp.replace(/\D/g,
 // Search engines (Bing flags it) prefer descriptions of about 120–160 characters; pad short ones with a true closing line.
 function fullDesc(d, file = '') {
   d = String(d || '').trim();
+  if (d.length > 160) {
+    // Too long gets cut off in results: end at the last full sentence that fits, else at a word boundary.
+    const cut = d.slice(0, 160), dot = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
+    return dot >= 100 ? cut.slice(0, dot + 1) : cut.slice(0, cut.lastIndexOf(' ', 157)).replace(/[,;:—–-]\s*$/, '') + '…';
+  }
   if (d.length >= 120 || /^(contact|privacy-policy|terms|about|404)/.test(String(file))) return d;
   if (!/[.!?]$/.test(d)) d += '.';
   const ends = [' Free online, with no sign-up needed, and it works on phones, tablets and computers.', ' Free, with no sign-up, and it works on any device.', ' Free, with no sign-up.'];

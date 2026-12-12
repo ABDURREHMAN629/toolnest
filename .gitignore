@@ -3,3 +3,4 @@ node_modules/
 SESSION_SUMMARY.md
 .claude/
 .deploy-hook
+.indexnow-state.json

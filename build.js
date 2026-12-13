@@ -565,7 +565,7 @@ if (config.adsenseClient) fs.writeFileSync(path.join(OUT, 'ads.txt'), `google.co
 `);
 // AI search and assistant crawlers are welcomed by name so ChatGPT, Claude, Perplexity, Gemini, Copilot etc. can read and cite the tools.
 const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Amazonbot', 'meta-externalagent', 'DuckAssistBot', 'CCBot'];
-fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\n${AI_BOTS.map(b => `User-agent: ${b}`).join('\n')}\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+fs.writeFileSync(path.join(OUT, 'robots.txt'), `# Content signals (contentsignals.org): search engines and AI assistants may index, cite and learn from this site.\nUser-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n\n${AI_BOTS.map(b => `User-agent: ${b}`).join('\n')}\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 // Guide list for the on-site assistant (fetched only when a visitor opens it).
 fs.writeFileSync(path.join(OUT, 'assets/js/guides.json'), JSON.stringify(POSTS.map(p => ({ slug: p.slug, title: p.title, tools: p.tools }))));

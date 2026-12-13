@@ -234,6 +234,16 @@ const FAQ = {
     ['Why do my Dell function keys change volume instead of F1–F12?', 'The top row is in multimedia mode. Press Fn + Esc to toggle Fn Lock, or set Function Key Behavior in the BIOS setup (F2 at startup).'],
     ['How do I turn on the keyboard backlight on a Dell?', 'Look for the key with the illuminated-keyboard icon — F5 on many recent Inspiron and XPS models, F10 or F6 on others, sometimes together with Fn. Not every Dell has a backlit keyboard.'],
   ],
+  'citation-generator': [
+    ['Which citation styles does this generator support?', 'APA 7th edition, MLA 9th edition, Harvard and Chicago (bibliography entries) for websites, books and journal articles. Switch style at any time and the citation updates instantly.'],
+    ['Can I build a whole reference list?', 'Yes. Press "Add to bibliography" after each source and the list is sorted alphabetically for you. "Copy all" copies it with the italics kept, ready to paste into Word or Google Docs.'],
+    ['Are generated citations always correct?', 'They follow the style rules for the details you enter, so check names, dates and capitalisation against the source. For an assignment, compare one entry with your style guide or your instructor\'s examples.'],
+  ],
+  'typing-speed-test': [
+    ['How is typing speed (WPM) calculated?', 'Every 5 characters typed correctly count as one word, and that total is divided by the minutes elapsed. Mistakes are not counted, so accuracy affects your WPM.'],
+    ['What is a good typing speed?', 'Around 40 WPM is average for adults. 60–70 WPM is fast enough for most office jobs, and 80 WPM or more is very fast. Aim for 95% accuracy or better before pushing for speed.'],
+    ['Which test length should I choose?', 'Use 1 minute for a quick check and 3 or 5 minutes for a figure employers trust, as longer tests even out lucky streaks. Tests from 15 seconds to 10 minutes are available, and your best score is saved on this device.'],
+  ],
   'hp-keyboard-test': [
     ['How do I test my HP keyboard outside Windows?', 'Restart, press Esc repeatedly until the startup menu appears, then press F2 for HP PC Hardware Diagnostics UEFI. Choose Component Tests and then Keyboard.'],
     ['What is Action Keys Mode on an HP laptop?', 'It makes the top row control brightness, volume and playback without holding Fn. Turn it off in the BIOS (F10 at startup → System Configuration) if you want plain F1–F12.'],
@@ -591,8 +601,6 @@ const NOINDEX = new Set([
   'mic-test',
   'speech-to-text',
   'cgpa-to-percentage',
-  'citation-generator',
-  'typing-speed-test',
   '3-minute-typing-test',
   'mortgage-calculator',
   'compound-interest-calculator',

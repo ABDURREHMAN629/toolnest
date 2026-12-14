@@ -51,6 +51,8 @@ Convert, compress and trim videos, extract MP3 audio, cut ringtones, record your
 - [Mute Video](https://www.webtoolnest.com/mute-video): Remove the audio track from a video file without re-encoding the picture, so quality stays the same.
 - [Screen Recorder](https://www.webtoolnest.com/screen-recorder): Record your screen, an app window or a browser tab with system audio and microphone. No install and no watermark.
 - [Voice Recorder](https://www.webtoolnest.com/voice-recorder): Record audio from your microphone online and download it as WAV or WebM.
+- [Webcam Test](https://www.webtoolnest.com/webcam-test): Check if your webcam works, see its resolution and frame rate, take snapshots and record short clips.
+- [Mic Test](https://www.webtoolnest.com/mic-test): Test your microphone online with a live volume meter, then record and play back a short sample.
 - [Text to Speech](https://www.webtoolnest.com/text-to-speech): Convert text to natural-sounding speech with different voices, languages, speed and pitch.
 
 ## Student & Career
@@ -214,6 +216,7 @@ Internet speed test, what is my IP, SEO tag generators, YouTube thumbnails and d
 - [Toshiba Keyboard Test](https://www.webtoolnest.com/toshiba-keyboard-test): Test every key on your Toshiba or Dynabook laptop keyboard online — Satellite, Tecra and Portégé. Find dead, stuck or double-typing keys.
 - [MacBook Keyboard Test](https://www.webtoolnest.com/macbook-keyboard-test): Test every key on your MacBook Air or MacBook Pro keyboard online with the Apple layout — command, option, control and the function row.
 - [Keyboard Ghosting Test](https://www.webtoolnest.com/keyboard-ghosting-test): Check how many keys your keyboard can register at the same time. Find ghosting and key-rollover limits on gaming and office keyboards.
+- [Dead Pixel Test](https://www.webtoolnest.com/dead-pixel-test): Check your monitor or phone screen for dead and stuck pixels with full-screen color tests.
 - [CPS Test (Click Speed)](https://www.webtoolnest.com/cps-test): Test how many clicks per second (CPS) you can do in 1, 5, 10 or 30 seconds.
 
 ## Everyday Utilities

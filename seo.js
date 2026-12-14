@@ -244,6 +244,21 @@ const FAQ = {
     ['What is a good typing speed?', 'Around 40 WPM is average for adults. 60–70 WPM is fast enough for most office jobs, and 80 WPM or more is very fast. Aim for 95% accuracy or better before pushing for speed.'],
     ['Which test length should I choose?', 'Use 1 minute for a quick check and 3 or 5 minutes for a figure employers trust, as longer tests even out lucky streaks. Tests from 15 seconds to 10 minutes are available, and your best score is saved on this device.'],
   ],
+  'webcam-test': [
+    ['How do I test my webcam online?', 'Click "Start camera" and allow access. You get a live preview plus the resolution, frame rate, aspect ratio and how many cameras were found. You can switch cameras, take a test photo or record a short clip.'],
+    ['Why is my webcam showing a black screen?', 'Usually another app is using the camera. Close Zoom, Teams or the Camera app and try again. On Windows 11, check Settings > Privacy & security > Camera and allow your browser; on a Mac, check System Settings > Privacy & Security > Camera.'],
+    ['Is anything recorded or uploaded?', 'No. The preview stays on your device, and nothing is saved unless you choose to download a test photo or clip.'],
+  ],
+  'mic-test': [
+    ['How do I know if my microphone is working?', 'Click "Start mic test", allow access and speak. A live level meter and waveform move when the microphone picks up sound. If you have several microphones, choose the right one from the device list.'],
+    ['What does background hiss on the meter mean?', 'Stay silent for a few seconds: the meter should drop to near zero. Constant hiss or hum points to a noisy room, a faulty cable or a low-quality microphone.'],
+    ['Does it work with AirPods and headsets?', 'Yes. Select the headset microphone in the device list rather than the laptop\'s built-in one. It works in the browser on Windows, Mac, Android and iPhone, and nothing is uploaded.'],
+  ],
+  'dead-pixel-test': [
+    ['How do I check a screen for dead pixels?', 'Press "Start full-screen test". The screen fills with black, white, red, green, blue, grey, cyan, magenta and yellow in turn. Click or press the right arrow for the next colour and look closely for dots that don\'t match.'],
+    ['What is the difference between a dead, stuck and hot pixel?', 'A dead pixel is always black and shows on white. A stuck pixel is always red, green or blue and shows on black and the other colours. A hot pixel is always white and shows on black.'],
+    ['Can a dead or stuck pixel be fixed?', 'Stuck pixels can sometimes be revived by flashing colours over them for a few minutes. Truly dead pixels usually can\'t be fixed, so test a new or used screen within its return window and check the warranty.'],
+  ],
   'hp-keyboard-test': [
     ['How do I test my HP keyboard outside Windows?', 'Restart, press Esc repeatedly until the startup menu appears, then press F2 for HP PC Hardware Diagnostics UEFI. Choose Component Tests and then Keyboard.'],
     ['What is Action Keys Mode on an HP laptop?', 'It makes the top row control brightness, volume and playback without holding Fn. Turn it off in the BIOS (F10 at startup → System Configuration) if you want plain F1–F12.'],
@@ -597,8 +612,6 @@ const NOINDEX = new Set([
   'video-to-gif',
   'audio-converter',
   'mp3-cutter',
-  'webcam-test',
-  'mic-test',
   'speech-to-text',
   'cgpa-to-percentage',
   '3-minute-typing-test',
@@ -636,7 +649,6 @@ const NOINDEX = new Set([
   'csv-to-json',
   'number-base-converter',
   'browser-info',
-  'dead-pixel-test',
   'white-screen',
   'black-screen',
   'spacebar-counter',

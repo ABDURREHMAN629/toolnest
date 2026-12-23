@@ -572,6 +572,7 @@ const FAQ = {
 // NOINDEX: tool pages hidden from search (noindex tag, left out of the sitemap) but still live and linked on the site.
 // Chosen 2026-12-03: brand-dominated results or no search data in 90 days, and not indexed by Google at the time.
 // Google indexed only ~60 of ~265 pages, so the site is shown to it by its strongest pages. Remove a slug to un-hide it.
+// Never hide a page that gets Bing impressions (2026-12-23: lorem-ipsum-generator, gamepad-tester and excel-to-vcf un-hidden for that reason).
 const NOINDEX = new Set([
   'merge-pdf',
   'split-pdf',
@@ -634,7 +635,6 @@ const NOINDEX = new Set([
   'time-zone-converter',
   'day-of-week-calculator',
   'character-counter',
-  'lorem-ipsum-generator',
   'remove-duplicate-lines',
   'reverse-text',
   'fancy-text-generator',
@@ -652,7 +652,6 @@ const NOINDEX = new Set([
   'white-screen',
   'black-screen',
   'spacebar-counter',
-  'gamepad-tester',
   'stick-drift-test',
   'mouse-double-click-test',
   'qr-code-generator',
@@ -662,7 +661,6 @@ const NOINDEX = new Set([
   'spin-the-wheel',
   'signature-generator',
   'csv-to-vcf',
-  'excel-to-vcf',
   'gpx-kml-converter',
   'kml-to-gpx',
   'instagram-unfollowers-tracker',

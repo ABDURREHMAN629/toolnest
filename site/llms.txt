@@ -166,6 +166,7 @@ Word counter, case converter, text compare, fancy fonts, lorem ipsum and other w
 
 - [Word Counter](https://www.webtoolnest.com/word-counter): Count words, characters, sentences, paragraphs and reading time as you type or paste text.
 - [Case Converter](https://www.webtoolnest.com/case-converter): Convert text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case and more.
+- [Lorem Ipsum Generator](https://www.webtoolnest.com/lorem-ipsum-generator): Generate lorem ipsum placeholder text by paragraphs, sentences or words.
 - [Text Compare (Diff Checker)](https://www.webtoolnest.com/text-compare): Compare two texts and highlight the differences line by line and word by word.
 - [Sort Text Lines](https://www.webtoolnest.com/sort-lines): Sort lines alphabetically, numerically or by length, reverse them, or shuffle them randomly.
 - [Find and Replace Text](https://www.webtoolnest.com/find-and-replace): Find and replace words or phrases in text, with case-sensitive, whole word and regular expression options.
@@ -218,6 +219,7 @@ Internet speed test, what is my IP, SEO tag generators, YouTube thumbnails and d
 - [Keyboard Ghosting Test](https://www.webtoolnest.com/keyboard-ghosting-test): Check how many keys your keyboard can register at the same time. Find ghosting and key-rollover limits on gaming and office keyboards.
 - [Dead Pixel Test](https://www.webtoolnest.com/dead-pixel-test): Check your monitor or phone screen for dead and stuck pixels with full-screen color tests.
 - [CPS Test (Click Speed)](https://www.webtoolnest.com/cps-test): Test how many clicks per second (CPS) you can do in 1, 5, 10 or 30 seconds.
+- [Controller Tester](https://www.webtoolnest.com/gamepad-tester): Test your PS5, PS4, Xbox, Switch Pro or PC controller online: every button, both sticks, triggers, stick drift and vibration.
 
 ## Everyday Utilities
 
@@ -230,6 +232,7 @@ QR codes, barcodes, passwords, signature maker, invoice generator, to-do list an
 - [To-Do List](https://www.webtoolnest.com/todo-list): A simple online to-do list that saves in your browser. Add tasks, check them off and filter by status.
 - [Tally Counter](https://www.webtoolnest.com/tally-counter): An online tally counter (clicker) for counting people, laps, stitches, tasbih or inventory. Use several named counters, keyboard shortcuts and sound — saved automatically.
 - [VCF Converter (Contacts)](https://www.webtoolnest.com/vcf-converter): Convert contacts between CSV, Excel and VCF (vCard) files. Move contacts to iPhone, Android, Gmail or Outlook — privately, without uploading them.
+- [Excel to VCF](https://www.webtoolnest.com/excel-to-vcf): Convert an Excel sheet (XLSX or XLS) of contacts into a VCF file in seconds — hundreds of contacts at once.
 - [VCF to CSV](https://www.webtoolnest.com/vcf-to-csv): Convert a VCF (vCard) contacts file into a CSV spreadsheet with names, phone numbers and emails in separate columns.
 - [VCF to Excel](https://www.webtoolnest.com/vcf-to-excel): Open VCF contacts in Excel: convert a vCard file into an XLSX spreadsheet with one row per contact.
 - [GPX to KML](https://www.webtoolnest.com/gpx-to-kml): Convert a GPX track from Garmin, Strava or a hiking app into a KML file you can open in Google Earth or Google My Maps.

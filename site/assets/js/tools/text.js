@@ -325,7 +325,7 @@ New line added here.</textarea></div></div>
       fields: [
         { id: 'dir', label: 'Calculate', type: 'seg', value: 'w2m', options: [['w2m', 'Words → minutes'], ['m2w', 'Minutes → words']], full: true },
         { id: 'words', label: 'Number of words', type: 'number', value: 1300, min: 0, show: v => v.dir === 'w2m' },
-        { id: 'text', label: '…or paste your speech / text', type: 'textarea', rows: 4, value: '', placeholder: 'Paste text to count its words automatically', full: true, show: v => v.dir === 'w2m' },
+        { id: 'text', label: '…or paste your speech / text', type: 'textarea', rows: 4, value: '', placeholder: 'Paste text to count its words automatically. Leave a blank line between sections (or slides) to see when each one starts.', full: true, show: v => v.dir === 'w2m' },
         { id: 'mins', label: 'Speech length', type: 'number', value: 5, min: 0, unit: 'min', show: v => v.dir === 'm2w' },
         { id: 'pace', label: 'Speaking pace', type: 'select', value: '130', options: [['100', 'Slow — 100 wpm'], ['130', 'Average — 130 wpm'], ['160', 'Fast — 160 wpm'], ['c', 'Custom']] },
         { id: 'custom', label: 'Custom pace', type: 'number', value: 150, unit: 'wpm', show: v => v.pace === 'c' },
@@ -339,12 +339,18 @@ New line added here.</textarea></div></div>
         }
         const typed = v.text.trim() ? v.text.trim().split(/\s+/).length : null, n = typed ?? v.words;
         if (!(n > 0)) return null;
+        // Pasted text split into sections by blank lines: when each section starts and how long it runs, for slides or timed parts.
+        const sections = typed != null ? v.text.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean) : [];
+        const clock = min => { const s = Math.round(min * 60), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), r = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${r}` : `${m}:${r}`; };
+        let at = 0;
+        const timeline = sections.length > 1 ? `<h3 class="mt" style="font-size:1rem">Time per section</h3><div class="table-wrap"><table class="table"><thead><tr><th>#</th><th>Section starts with</th><th>Words</th><th>Starts at</th><th>Length</th></tr></thead><tbody>${sections.map((s, i) => { const w = s.split(/\s+/), row = `<tr><td>${i + 1}</td><td>${esc(w.slice(0, 7).join(' '))}${w.length > 7 ? '…' : ''}</td><td>${fmt(w.length)}</td><td>${clock(at)}</td><td>${clock(w.length / pace)}</td></tr>`; at += w.length / pace; return row; }).join('')}</tbody></table></div>` : '';
         return {
           results: [
             { k: 'Speaking time', v: mmss(n / pace), main: true, s: `${fmt(n)} words at ${pace} wpm${typed != null ? ' (counted from your text)' : ''}` },
             { k: 'Silent reading time', v: mmss(n / 238), s: 'average adult: 238 wpm' },
             { k: 'Slow speaker (100 wpm)', v: mmss(n / 100) }, { k: 'Fast speaker (160 wpm)', v: mmss(n / 160) },
           ],
+          html: timeline,
           note: 'Most people speak at 120–150 words per minute in presentations and read silently at about 238 words per minute. Practise out loud with a timer for the most accurate result.',
         };
       },

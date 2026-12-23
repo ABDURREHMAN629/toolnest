@@ -95,7 +95,21 @@
 
     try { localStorage.removeItem('tn:gpa'); localStorage.removeItem('tn:cgpa'); } catch (e) { }
     o = await calcOut('gpa-calculator', {}, { out: '.out' });
-    has('GPA A/B+/A-/B (3,4,3,3 cr) = 3.49', o, '3.49');
+    has('GPA A/B+/A-/B (3,4,3,3 cr) on the A− = 3.7 scale = 3.48 (B+)', o, '3.48', 'Grade B+');
+    const gpa = async state => { localStorage.setItem('tn:gpa', JSON.stringify(state)); const r = await calcOut('gpa-calculator', {}, { out: '.out' }); localStorage.removeItem('tn:gpa'); return r; };
+    const US = [{ n: '', g: 'A', cr: 3 }, { n: '', g: 'B+', cr: 4 }, { n: '', g: 'A-', cr: 3 }, { n: '', g: 'B', cr: 3 }];
+    has('Same grades on the A− = 3.67 scale = 3.49', await gpa({ scale: '4', courses: US }), '3.49');
+    o = await gpa({ scale: '4us', weighted: true, hb: 0.5, ab: 1, courses: [{ n: '', g: 'A', cr: 1, t: 'ap' }, { n: '', g: 'B+', cr: 1, t: 'h' }, { n: '', g: 'A-', cr: 1 }, { n: '', g: 'B', cr: 1 }] });
+    has('Weighted GPA: AP A, honors B+, A−, B = 3.88 weighted, 3.50 unweighted', o, /weighted gpa/i, '3.88', 'Unweighted 3.50');
+    o = await gpa({ scale: '4us', weighted: true, hb: 0.5, ab: 1, courses: [{ n: '', g: 'F', cr: 1, t: 'ap' }, { n: '', g: 'A', cr: 1 }] });
+    has('No weighting bonus on an F (AP F + A = 2.00)', o, '2.00');
+    o = await gpa({ scale: '4us', courses: [{ n: '', g: 'A', cr: 15 }], prevCgpa: '3.2', prevCr: '45', target: '3.3' });
+    has('3.20 over 45 cr + 15 cr: new cumulative 3.40 with a 4.0; 3.30 needs 3.60', o, '3.40', '3.60');
+    has('A 3.50 target is out of reach in one term', await gpa({ scale: '4us', courses: [{ n: '', g: 'A', cr: 15 }], prevCgpa: '3.2', prevCr: '45', target: '3.5' }), 'Out of reach', '3.40');
+    o = await gpa({ scale: '4us', courses: [{ n: '', g: 'A', cr: 3 }, { n: '', g: 'X', cr: 3 }] });
+    has('Pass/fail or W course left out: A + not counted = 4.00 (grade A)', o, '4.00', 'Grade A ', '3 not counted');
+    o = await gpa({ scale: 'custom', custom: { 'A+': 4.3, A: 4, 'A-': 3.7, 'B+': 3.3, B: 3, 'B-': 2.7, 'C+': 2.3, C: 2, 'C-': 1.7, 'D+': 1.3, D: 1, 'D-': 0.7, F: 0 }, courses: [{ n: '', g: 'A+', cr: 3 }, { n: '', g: 'B', cr: 3 }] });
+    has('Custom scale with A+ = 4.3: A+ and B (3 cr each) = 3.65 out of 4.3', o, '3.65', '/ 4.3');
     o = await calcOut('cgpa-calculator', {}, { out: '.out' });
     has('CGPA 3.4×18 + 3.6×17 = 3.50', o, '3.50');
     o = await calcOut('grade-calculator', {}, { out: '.out' });
@@ -127,6 +141,16 @@
 
     const cite = await calcOut('citation-generator', {}, { inspect: async el => flat(el.querySelector('.cite').innerText) });
     has('APA website citation format', cite, 'Smith, J. (2024, March 15).', 'How climate change affects ocean currents', 'National Geographic', 'https://www.example.com/article');
+    has('Tool shows the APA in-text citation', await calcOut('citation-generator', {}, { inspect: async el => flat(el.querySelector('.intext').innerText) }), '(Smith, 2024)');
+    const it = Tools._inText, two = { authors: 'John A. Doe\nMaria Garcia', title: 'Principles of modern economics', publisher: 'Oxford University Press', city: 'Oxford', year: '2021', edition: '2', page: '45' };
+    has('APA in-text, two authors with page', it('apa', 'book', two), '(Doe &amp; Garcia, 2021, p. 45)');
+    has('APA in-text, three authors = et al., page range = pp.', it('apa', 'book', { ...two, authors: 'John Doe\nMaria Garcia\nAli Khan', page: '45–47' }), '(Doe et al., 2021, pp. 45–47)');
+    has('MLA in-text, two authors with page', it('mla', 'book', two), '(Doe and Garcia 45)');
+    has('Harvard in-text lists three authors', it('harvard', 'book', { ...two, authors: 'John Doe\nMaria Garcia\nAli Khan', page: '' }), '(Doe, Garcia and Khan, 2021)');
+    has('Harvard in-text, four authors = et al.', it('harvard', 'book', { ...two, authors: 'A Doe\nB Garcia\nC Khan\nD Lee', page: '' }), '(Doe et al., 2021)');
+    has('Chicago first footnote for a book', it('chicago', 'book', two), '1. John A. Doe and Maria Garcia, <i>Principles of modern economics</i>, 2nd ed. (Oxford: Oxford University Press, 2021), 45.');
+    has('Chicago first footnote for a journal article', it('chicago', 'journal', { authors: 'Doe, John A.', title: 'Effects of sleep', journal: 'Journal of Cognitive Science', volume: '12', issue: '3', year: '2023', doi: '10.1000/xyz', page: '52' }), '1. John A. Doe, "Effects of sleep," <i>Journal of Cognitive Science</i> 12, no. 3 (2023): 52, https://doi.org/10.1000/xyz.');
+    has('APA in-text with no author uses the shortened title', it('apa', 'web', { authors: '', title: 'how climate change affects ocean currents', date: '2024-03-15' }), '(<i>How Climate Change Affects</i>, 2024)');
 
     const num = s => s.replace(/,/g, '');
     o = await calcOut('gst-calculator', { amt: 10000, rate: '18', mode: 'add' });
@@ -221,6 +245,8 @@
     has('5-minute speech = 650 words', o, '650 words');
     o = await calcOut('words-to-minutes', { dir: 'w2m', words: 999, text: Array(260).fill('word').join(' '), pace: '130' });
     has('Pasted text is counted (260 words → 2 min 0 s)', o, '260 words', '2 min 0 s');
+    o = await calcOut('words-to-minutes', { dir: 'w2m', text: Array(130).fill('word').join(' ') + '\n\n' + Array(65).fill('word').join(' '), pace: '130' });
+    has('Two sections of 130 and 65 words: second starts at 1:00 and runs 0:30', o, 'Time per section', '0:00', '1:00', '0:30');
 
     const Z = String.fromCharCode(0x200B), HF = String.fromCharCode(0x3164);
     const inv = await calcOut('invisible-character', {}, {

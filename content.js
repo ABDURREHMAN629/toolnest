@@ -1878,17 +1878,41 @@ module.exports = {
 
   'gpa-calculator': `
       <h2>Semester and cumulative GPA</h2>
-      <p>Add your courses with their <strong>credits</strong> and <strong>grades</strong> to get your semester GPA. Enter your <strong>current CGPA</strong> and the <strong>credits completed so far</strong> to see your new cumulative GPA as well. Choose the 4.0 scale (USA, HEC Pakistan) or the 10-point scale (India).</p>
+      <p>Choose your school's <strong>grading scale</strong>, then add each course with its <strong>grade</strong> and <strong>credits</strong> to get your semester GPA. Open the optional panel and enter your <strong>current cumulative GPA</strong> and the <strong>credits completed so far</strong> to see your new cumulative GPA. Add a <strong>target</strong> and it shows the GPA you need this term to reach it.</p>
       <h2>How GPA is calculated</h2>
-      <p>Multiply each course's grade points by its credits, add them up, and divide by the total credits. An A (4.0) in a 3-credit class and a B (3.0) in a 4-credit class: (12 + 12) ÷ 7 = <strong>3.43</strong>.</p>
-      <h2>College, university and high school</h2>
+      <p>Multiply each course's grade points by its credits, add them up, and divide by the total credits. The courses filled in above (an A and an A− in 3-credit classes, a B+ in a 4-credit class and a B in a 3-credit class) make 45.3 grade points over 13 credits on the A− = 3.7 scale: 45.3 ÷ 13 = <strong>3.48</strong>. On the A− = 3.67 scale the same grades give 45.33 points and a <strong>3.49</strong>, which is why it pays to pick your school's scale.</p>
+      <h2>GPA scale chart</h2>
+      <div class="table-wrap" style="max-height:none;margin:14px 0 20px"><table class="table"><thead><tr><th>Letter grade</th><th>A− = 3.7 scale</th><th>A− = 3.67 scale</th></tr></thead><tbody>
+        <tr><td>A+</td><td>4.0</td><td>4.0</td></tr>
+        <tr><td>A</td><td>4.0</td><td>4.0</td></tr>
+        <tr><td>A−</td><td>3.7</td><td>3.67</td></tr>
+        <tr><td>B+</td><td>3.3</td><td>3.33</td></tr>
+        <tr><td>B</td><td>3.0</td><td>3.0</td></tr>
+        <tr><td>B−</td><td>2.7</td><td>2.67</td></tr>
+        <tr><td>C+</td><td>2.3</td><td>2.33</td></tr>
+        <tr><td>C</td><td>2.0</td><td>2.0</td></tr>
+        <tr><td>C−</td><td>1.7</td><td>1.67</td></tr>
+        <tr><td>D+</td><td>1.3</td><td>1.33</td></tr>
+        <tr><td>D</td><td>1.0</td><td>1.0</td></tr>
+        <tr><td>D−</td><td>0.7</td><td>not used</td></tr>
+        <tr><td>F</td><td>0.0</td><td>0.0</td></tr>
+      </tbody></table></div>
+      <p>The A− = 3.67 scale is the one HEC Pakistan uses, and some US universities use it too. The <a href="https://bigfuture.collegeboard.org/plan-for-college/college-basics/how-to-convert-gpa-4.0-scale" target="_blank" rel="noopener">College Board's GPA guide</a> counts whole letter grades (A = 4.0 down to F = 0.0) and notes that schools differ on pluses, minuses and cut-offs. If yours gives an A+ 4.3, or uses other values, choose <strong>Custom</strong> and type in your school's points.</p>
+      <h2>Courses that don't count</h2>
+      <p>Pass/fail classes, withdrawals (W), incompletes and audited classes usually appear on your transcript but don't count toward your GPA. Set their grade to <strong>Pass/fail or W: not counted</strong> and they are left out. If you repeated a course, follow your school's policy: where the new grade replaces the old one, enter only the new attempt; where both are averaged, enter both.</p>
+      <h2>Weighted GPA for high school</h2>
+      <p>Tick <strong>Weighted GPA</strong> to give honors and AP, IB or dual-enrollment classes extra points. Many high schools add 0.5 for honors and 1.0 for AP or IB, so an A in an AP class counts as 5.0. Both bonuses can be changed to match your school, and no bonus is added to an F. Example: an A in AP Biology, a B+ in Honors English, an A− in Algebra II and a B in Spanish, one credit each, give an unweighted GPA of 3.50 and a weighted GPA of <strong>3.88</strong>.</p>
+      <p>Colleges often recalculate high school GPAs in their own way, and some remove the weighting, so keep both numbers to hand.</p>
+      <h2>What GPA do I need to raise my cumulative GPA?</h2>
+      <p>Say your cumulative GPA is 3.20 after 45 credits and you are taking 15 credits this term. To finish the term at 3.30 you need (3.30 × 60 − 3.20 × 45) ÷ 15 = <strong>3.60</strong> this term. A 3.50 would take 4.40, which a 4.0 scale can't give: even a perfect 4.0 lifts you to 3.40, so the calculator tells you it will take more than one term. The more credits you already have, the more slowly your GPA moves.</p>
+      <h2>Other situations</h2>
       <ul>
-        <li><strong>College and university</strong> — most US schools use the 4.0 scale shown here.</li>
-        <li><strong>High school and middle school</strong> — these are unweighted 4.0 GPAs. Schools that give extra points for AP or honours classes use a weighted scale (often 5.0); add those adjustments by hand.</li>
-        <li><strong>Medical school applications</strong> — AMCAS recalculates your GPA from every course you have taken, so enter each class separately.</li>
-        <li><strong>Several terms or schools</strong> — enter your cumulative GPA and credits so far, then add this term's courses.</li>
+        <li><strong>Medical school applications:</strong> AMCAS recalculates your GPA from every course you have taken, so enter each class separately.</li>
+        <li><strong>Several terms or schools:</strong> enter your cumulative GPA and credits so far, then add this term's courses. For several past semesters at once, use the <a href="/cgpa-calculator">CGPA Calculator</a>.</li>
+        <li><strong>Percentages:</strong> <a href="/cgpa-to-percentage">CGPA to Percentage</a> converts both ways.</li>
       </ul>
-      <p>Only have percentages? <a href="/cgpa-to-percentage">CGPA to Percentage</a> converts both ways.</p>`,
+      <h2>For advisors and schools</h2>
+      <p>Advisors and registrars are welcome to link to this calculator from a GPA guide or advising page. If your school uses its own grade points, students can choose <strong>Custom</strong> and copy your scale. There is also free code under the calculator to embed it on your own site.</p>`,
 
   'grade-calculator': `
       <h2>Your current weighted grade</h2>
@@ -1960,12 +1984,12 @@ module.exports = {
 
   'citation-generator': `
       <h2>Format a reference in seconds</h2>
-      <p>Pick a style and a source type — <strong>website</strong>, <strong>book</strong> or <strong>journal article</strong> — fill in the details, and copy a correctly formatted reference. No ads and no sign-up.</p>
+      <p>Pick a style and a source type — <strong>website</strong>, <strong>book</strong> or <strong>journal article</strong> — fill in the details, and copy a correctly formatted reference together with its <strong>in-text citation</strong>. Add the page you're quoting and it goes into the in-text citation too. No sign-up needed.</p>
       <h2>Styles included</h2>
       <ul>
         <li><strong>APA 7</strong> — the edition most universities now require.</li>
         <li><strong>MLA 9</strong> — common in the humanities.</li>
-        <li><strong>Chicago</strong> — notes and bibliography.</li>
+        <li><strong>Chicago</strong> — notes and bibliography: you get the bibliography entry and the first footnote.</li>
         <li><strong>Harvard</strong> — common in the UK, Australia and Pakistan.</li>
       </ul>
       <p>AMA and ACS styles aren't included yet. For those, follow your department's guide or the Purdue OWL, which is an excellent reference for every major style.</p>
@@ -2878,7 +2902,7 @@ module.exports = {
 
   'online-notepad': `
       <h2>Notes that save themselves</h2>
-      <p>Start typing and every change is saved automatically in your browser, so your notes are still here when you come back. Create as many notes as you like with <strong>+ New note</strong>, switch between them in the list, and <strong>download</strong> any note as a .txt file or copy it. A live word count shows as you type. No account and no ads.</p>
+      <p>Start typing and every change is saved automatically in your browser, so your notes are still here when you come back. Create as many notes as you like with <strong>+ New note</strong>, switch between them in the list, and <strong>download</strong> any note as a .txt file or copy it. A live word count shows as you type. No account needed.</p>
       <h2>Private by design</h2>
       <p>Your notes are stored only in this browser on this device — never on our servers. That also means clearing your browser data deletes them, and they don't sync between devices, so download anything important.</p>
       <h2>Good for</h2>
@@ -2897,10 +2921,26 @@ module.exports = {
       <p>Enter your word count — or paste your speech to count it automatically — and choose a speaking pace: <strong>slow</strong> (100 words per minute), <strong>average</strong> (130), <strong>fast</strong> (160) or your own. You'll see how long the speech will take, plus the silent reading time at about 238 words per minute. Switch to <strong>Minutes → words</strong> to find how many words you need for a set time.</p>
       <h2>A 1,000-word speech</h2>
       <p>At an average 130 words per minute, 1,000 words take about <strong>7 minutes 42 seconds</strong> — between 6¼ minutes at a fast pace and 10 minutes at a slow one. Read silently, it takes about 4 minutes. A 700-word speech takes about 5 minutes 23 seconds.</p>
-      <h2>Words for a set time</h2>
-      <p>A 5-minute speech or presentation is about <strong>650 words</strong> at an average pace (500–800 depending on speed), and a 10-minute speech about 1,300. Toastmasters speeches of 5–7 minutes are roughly 650–900 words.</p>
-      <h2>Speaking speed</h2>
-      <p>Most presenters speak at 120–150 words per minute, and up to 160 in conversation. Pausing for effect lowers your average — which is a good thing. Aim for 120–140 for a presentation, and practise out loud with a timer: your own measured pace is the best number to enter here.</p>`,
+      <h2>Speech length chart</h2>
+      <p>How many words to write for a speech or presentation of a given length:</p>
+      <div class="table-wrap" style="max-height:none;margin:14px 0 20px"><table class="table"><thead><tr><th>Speech length</th><th>Slow (100 wpm)</th><th>Average (130 wpm)</th><th>Fast (160 wpm)</th></tr></thead><tbody>
+        <tr><td>1 minute</td><td>100</td><td>130</td><td>160</td></tr>
+        <tr><td>2 minutes</td><td>200</td><td>260</td><td>320</td></tr>
+        <tr><td>3 minutes</td><td>300</td><td>390</td><td>480</td></tr>
+        <tr><td>5 minutes</td><td>500</td><td>650</td><td>800</td></tr>
+        <tr><td>7 minutes</td><td>700</td><td>910</td><td>1,120</td></tr>
+        <tr><td>10 minutes</td><td>1,000</td><td>1,300</td><td>1,600</td></tr>
+        <tr><td>15 minutes</td><td>1,500</td><td>1,950</td><td>2,400</td></tr>
+        <tr><td>20 minutes</td><td>2,000</td><td>2,600</td><td>3,200</td></tr>
+        <tr><td>30 minutes</td><td>3,000</td><td>3,900</td><td>4,800</td></tr>
+        <tr><td>45 minutes</td><td>4,500</td><td>5,850</td><td>7,200</td></tr>
+        <tr><td>60 minutes</td><td>6,000</td><td>7,800</td><td>9,600</td></tr>
+      </tbody></table></div>
+      <p>Toastmasters speeches of 5–7 minutes are roughly 650–900 words at an average pace. Leave room for pauses, slides and audience reactions: they all add time without adding words.</p>
+      <h2>Time each section</h2>
+      <p>Paste your script with a <strong>blank line between parts</strong> — one block per slide, point or speaker — and a table shows each part's word count, when it starts and how long it runs at your chosen pace. It's a quick way to check that a 10-minute talk doesn't spend 6 minutes on the introduction, or that each speaker in a group presentation gets a fair share.</p>
+      <h2>Find your own speaking rate</h2>
+      <p>Most presenters speak at 120–150 words per minute, and up to 160 in conversation. Pausing for effect lowers your average — which is a good thing. To measure yourself, read part of your speech aloud at your normal pace for exactly one minute and count the words, or time the whole speech and divide its word count by the minutes. Example: 390 words in 3 minutes 15 seconds is 390 ÷ 3.25 = <strong>120 words per minute</strong>. Enter your figure as a custom pace for the most accurate timing.</p>`,
 
   'base64-encode-decode': `
       <h2>Encode and decode Base64</h2>

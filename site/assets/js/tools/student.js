@@ -2,11 +2,12 @@
   const { esc } = UI;
 
   const SCALES = {
-    '4': { max: 4, label: '4.0 scale (HEC Pakistan / USA)', grades: [['A+', 4], ['A', 4], ['A-', 3.67], ['B+', 3.33], ['B', 3], ['B-', 2.67], ['C+', 2.33], ['C', 2], ['C-', 1.67], ['D+', 1.33], ['D', 1], ['F', 0]] },
+    '4us': { max: 4, label: '4.0 scale, A− = 3.7 (common in the US)', grades: [['A+', 4], ['A', 4], ['A-', 3.7], ['B+', 3.3], ['B', 3], ['B-', 2.7], ['C+', 2.3], ['C', 2], ['C-', 1.7], ['D+', 1.3], ['D', 1], ['D-', 0.7], ['F', 0]] },
+    '4': { max: 4, label: '4.0 scale, A− = 3.67 (HEC Pakistan, some US schools)', grades: [['A+', 4], ['A', 4], ['A-', 3.67], ['B+', 3.33], ['B', 3], ['B-', 2.67], ['C+', 2.33], ['C', 2], ['C-', 1.67], ['D+', 1.33], ['D', 1], ['F', 0]] },
     '5': { max: 5, label: '5.0 scale', grades: [['A', 5], ['B', 4], ['C', 3], ['D', 2], ['E', 1], ['F', 0]] },
     '10': { max: 10, label: '10-point scale (India)', grades: [['O', 10], ['A+', 9], ['A', 8], ['B+', 7], ['B', 6], ['C', 5], ['P', 4], ['F', 0]] },
   };
-  const scaleSelect = (v = '4') => `<select class="select scale">${Object.entries(SCALES).map(([k, s]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${s.label}</option>`).join('')}</select>`;
+  const scaleSelect = (v = '4') => `<select class="select scale">${['4', '4us', '5', '10'].map(k => [k, SCALES[k]]).map(([k, s]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${s.label}</option>`).join('')}</select>`;
   const toPct = (g, scale) => scale === '10' ? g * 9.5 : g / SCALES[scale].max * 100;
   const letterFor = (g, scale) => { const s = SCALES[scale].grades; return (s.find(([, p]) => g >= p - 0.005) || s[s.length - 1])[0]; };
 
@@ -77,37 +78,105 @@
     draw();
   });
 
+  // GPA calculator: semester GPA on a choice of scales (or the school's own points), optional honors/AP weighting,
+  // courses that don't count (pass/fail, withdrawn), the new cumulative GPA and the GPA needed this term for a target.
+  const CUSTOM_DEFAULT = Object.fromEntries(SCALES['4us'].grades);
+  const NC = 'X'; // grade value of a course that is left out of the GPA
+  const pts2 = p => String(+(+p).toFixed(2));
+  const maxOf = m => Number.isInteger(m) ? m.toFixed(1) : pts2(m); // 4 → "4.0", 4.3 → "4.3"
+  // Letter for a GPA: the highest grade whose points it reaches. When two letters share the points (A+ and A = 4.0), the plain one wins.
+  const letterIn = (g, grades) => { const m = new Map(); grades.forEach(([l, p]) => m.set(p, l)); const s = [...m].sort((a, b) => b[0] - a[0]); return (s.find(([p]) => g >= p - 0.005) || s[s.length - 1])[1]; };
   Tools.define('gpa-calculator', root => {
-    const st = UI.store.get('gpa', null) || { scale: '4', courses: [{ n: 'Mathematics', g: 'A', cr: 3 }, { n: 'Physics', g: 'B+', cr: 4 }, { n: 'English', g: 'A-', cr: 3 }, { n: '', g: 'B', cr: 3 }], prevCgpa: '', prevCr: '' };
-    root.innerHTML = `<div class="stack"><div class="row"><div class="field"><label>Grading scale</label>${scaleSelect(st.scale)}</div></div><div class="list stack"></div>
-      <div class="btn-row"><button class="btn secondary add">+ Add course</button><button class="btn ghost reset">Reset</button></div>
-      <details class="card-sub"><summary style="cursor:pointer;font-weight:600">Also calculate my new cumulative GPA (optional)</summary><div class="row mt"><div class="field"><label>Current CGPA</label><input class="input pc" type="number" step="0.01" value="${esc(st.prevCgpa)}"></div><div class="field"><label>Credits completed so far</label><input class="input pcr" type="number" value="${esc(st.prevCr)}"></div></div></details>
-      <div class="out"></div></div>`;
+    const fresh = () => ({ scale: '4us', courses: [{ n: 'Mathematics', g: 'A', cr: 3 }, { n: 'Physics', g: 'B+', cr: 4 }, { n: 'English', g: 'A-', cr: 3 }, { n: '', g: 'B', cr: 3 }], prevCgpa: '', prevCr: '', target: '', weighted: false, hb: 0.5, ab: 1, custom: { ...CUSTOM_DEFAULT } });
+    let st = Object.assign(fresh(), UI.store.get('gpa', null) || {});
+    const scale = () => {
+      if (st.scale !== 'custom') return SCALES[st.scale] || SCALES['4us'];
+      const grades = Object.keys(CUSTOM_DEFAULT).map(g => { const v = UI.num(st.custom[g]); return [g, isFinite(v) && v >= 0 ? v : 0]; });
+      return { max: Math.max(...grades.map(([, p]) => p)) || 4, grades };
+    };
+    const canWeight = () => st.scale !== '5' && st.scale !== '10';
+    const firstGrade = () => { const gs = scale().grades; return (gs.find(([g]) => g === 'A') || gs[0])[0]; };
+    const opts = [...['4us', '4', '5', '10'].map(k => [k, SCALES[k].label]), ['custom', "Custom: enter your school's grade points"]];
     const $ = UI.q(root);
+    const render = () => {
+      root.innerHTML = `<div class="stack"><div class="row"><div class="field"><label>Grading scale</label><select class="select scale">${opts.map(([k, l]) => `<option value="${k}" ${k === st.scale ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></div></div>
+      <div class="card-sub custom" hidden></div>
+      <label class="check wt"><input type="checkbox" class="wtd" ${st.weighted ? 'checked' : ''}> Weighted GPA: extra points for honors and AP / IB classes (high school)</label>
+      <div class="row wrow" hidden><div class="field"><label>Honors bonus</label><input class="input hb" type="number" step="0.1" min="0" value="${esc(st.hb)}"></div><div class="field"><label>AP / IB / dual-enrollment bonus</label><input class="input ab" type="number" step="0.1" min="0" value="${esc(st.ab)}"></div></div>
+      <div class="list stack"></div>
+      <div class="btn-row"><button class="btn secondary add">+ Add course</button><button class="btn ghost reset">Reset</button></div>
+      <details class="card-sub" ${st.prevCgpa !== '' || st.target !== '' ? 'open' : ''}><summary style="cursor:pointer;font-weight:600">Also calculate my new cumulative GPA and the GPA I need for a target (optional)</summary><div class="row mt"><div class="field"><label>Current cumulative GPA</label><input class="input pc" type="number" step="0.01" min="0" value="${esc(st.prevCgpa)}"></div><div class="field"><label>Credits completed so far</label><input class="input pcr" type="number" min="0" value="${esc(st.prevCr)}"></div><div class="field"><label>Target cumulative GPA</label><input class="input tg" type="number" step="0.01" min="0" placeholder="e.g. 3.5" value="${esc(st.target)}"></div></div></details>
+      <div class="out"></div></div>`;
+      drawCustom(); draw();
+    };
+    const drawCustom = () => {
+      const box = $('.custom'); box.hidden = st.scale !== 'custom'; if (box.hidden) { box.innerHTML = ''; return; }
+      box.innerHTML = `<div class="small muted">Type in the points your school gives each grade. Grades your school doesn't use can stay as they are.</div><div class="row mt" style="gap:8px">${Object.keys(CUSTOM_DEFAULT).map(g => `<label class="small" style="display:flex;flex-direction:column;gap:2px;width:68px">${g}<input class="input cg" data-g="${g}" type="number" step="0.01" min="0" value="${esc(st.custom[g] ?? '')}" aria-label="Points for ${g}"></label>`).join('')}</div>`;
+    };
     const draw = () => {
-      const gs = SCALES[st.scale].grades;
-      $('.list').innerHTML = `<div class="row small muted" style="flex-wrap:nowrap"><span style="flex:2">Course</span><span style="flex:1">Grade</span><span style="flex:0 0 80px">Credits</span><span style="width:46px"></span></div>` + st.courses.map((c, i) => `<div class="row" style="flex-wrap:nowrap"><input class="input" placeholder="Course ${i + 1}" data-i="${i}" data-k="n" value="${esc(c.n)}" style="flex:2"><select class="select" data-i="${i}" data-k="g" style="flex:1">${gs.map(([g, p]) => `<option value="${g}" ${g === c.g ? 'selected' : ''}>${g} (${p})</option>`).join('')}</select><input class="input" type="number" min="0" data-i="${i}" data-k="cr" value="${esc(c.cr)}" style="flex:0 0 80px"><button class="btn sm ghost" data-rm="${i}">✕</button></div>`).join('');
+      const gs = scale().grades, w = st.weighted && canWeight();
+      $('.wt').hidden = !canWeight(); $('.wrow').hidden = !w;
+      const F = { n: 'flex:2 1 150px;min-width:0', g: 'flex:1 1 90px;min-width:0', cr: 'flex:0 0 64px', t: 'flex:0 0 96px', x: 'flex:0 0 46px' };
+      $('.list').innerHTML = `<div class="row small muted"><span style="${F.n}">Course</span><span style="${F.g}">Grade</span><span style="${F.cr}">Credits</span>${w ? `<span style="${F.t}">Type</span>` : ''}<span style="${F.x}"></span></div>` + st.courses.map((c, i) => `<div class="row"><input class="input" placeholder="Course ${i + 1}" data-i="${i}" data-k="n" value="${esc(c.n)}" style="${F.n}"><select class="select" data-i="${i}" data-k="g" style="${F.g}" aria-label="Grade">${gs.map(([g, p]) => `<option value="${g}" ${g === c.g ? 'selected' : ''}>${g} (${pts2(p)})</option>`).join('')}<option value="${NC}" ${c.g === NC ? 'selected' : ''}>Pass/fail or W: not counted</option></select><input class="input" type="number" min="0" data-i="${i}" data-k="cr" value="${esc(c.cr)}" placeholder="Credits" style="${F.cr}" aria-label="Credits">${w ? `<select class="select" data-i="${i}" data-k="t" style="${F.t}" aria-label="Class type"><option value="">Regular</option><option value="h" ${c.t === 'h' ? 'selected' : ''}>Honors</option><option value="ap" ${c.t === 'ap' ? 'selected' : ''}>AP / IB</option></select>` : ''}<button class="btn sm ghost" data-rm="${i}" aria-label="Remove course" style="${F.x}">✕</button></div>`).join('');
       calc();
     };
     const calc = () => {
-      const sc = SCALES[st.scale]; let p = 0, cr = 0;
-      st.courses.forEach(c => { const k = UI.num(c.cr), gp = (sc.grades.find(([g]) => g === c.g) || [0, 0])[1]; if (k > 0) { p += gp * k; cr += k; } });
+      const sc = scale(), w = st.weighted && canWeight();
+      const hb = Math.max(0, UI.num(st.hb) || 0), ab = Math.max(0, UI.num(st.ab) || 0);
+      let p = 0, wp = 0, cr = 0, skip = 0;
+      st.courses.forEach(c => {
+        const k = UI.num(c.cr); if (!(k > 0)) return;
+        if (c.g === NC) { skip += k; return; }
+        const gp = (sc.grades.find(([g]) => g === c.g) || [0, 0])[1];
+        p += gp * k; cr += k;
+        wp += (gp > 0 ? gp + (c.t === 'ap' ? ab : c.t === 'h' ? hb : 0) : 0) * k; // no bonus on a failing grade
+      });
       UI.store.set('gpa', st);
-      if (!cr) { $('.out').innerHTML = '<div class="notice">Add at least one course with credit hours.</div>'; return; }
-      const g = p / cr, pc = UI.num(st.prevCgpa), pcr = UI.num(st.prevCr);
-      const cum = pc >= 0 && pcr > 0 ? (pc * pcr + p) / (pcr + cr) : null;
-      $('.out').innerHTML = UI.resultsHTML([{ k: 'Semester GPA', v: g.toFixed(2) + ` <small style="font-size:1rem;opacity:.8">/ ${sc.max}</small>`, main: true, s: `Grade ${letterFor(g, st.scale)} · ${toPct(g, st.scale).toFixed(1)}%` }, { k: 'Credits', v: cr }, { k: 'Grade points', v: UI.fmt(p, 2) }, cum != null && { k: 'New cumulative GPA', v: cum.toFixed(2), s: `${pcr + cr} total credits` }]);
+      if (!cr) { $('.out').innerHTML = `<div class="notice">${skip ? 'Courses marked "not counted" are left out of the GPA. Add at least one graded course.' : 'Add at least one course with credit hours.'}</div>`; return; }
+      const ug = p / cr, g = w ? wp / cr : ug, total = w ? wp : p, max = sc.max + (w ? Math.max(hb, ab) : 0);
+      const pct = st.scale === 'custom' ? ug / sc.max * 100 : toPct(ug, st.scale);
+      const pc = UI.num(st.prevCgpa), pcr = UI.num(st.prevCr), tg = UI.num(st.target);
+      const hasPrev = pc >= 0 && pcr > 0;
+      const cum = hasPrev ? (pc * pcr + total) / (pcr + cr) : null;
+      let need = null;
+      if (hasPrev && tg > 0) {
+        const n = (tg * (pcr + cr) - pc * pcr) / cr, best = (pc * pcr + max * cr) / (pcr + cr);
+        need = n > max + 1e-9 ? { k: `GPA needed this term for a ${tg.toFixed(2)}`, v: 'Out of reach', s: `A perfect ${maxOf(max)} this term gets you to ${best.toFixed(2)}. It will take more than one term.` }
+          : n <= 0 ? { k: `GPA needed this term for a ${tg.toFixed(2)}`, v: 'Already there', s: `You stay at ${tg.toFixed(2)} or above with any GPA this term.` }
+          : { k: `GPA needed this term for a ${tg.toFixed(2)}`, v: n.toFixed(2), s: `over this term's ${UI.fmt(cr)} credits` };
+      }
+      $('.out').innerHTML = UI.resultsHTML([
+        { k: w ? 'Weighted GPA' : 'Semester GPA', v: g.toFixed(2) + ` <small style="font-size:1rem;opacity:.8">/ ${maxOf(max)}</small>`, main: true, s: w ? `Unweighted ${ug.toFixed(2)} · grade ${letterIn(ug, sc.grades)}` : `Grade ${letterIn(ug, sc.grades)} · ${pct.toFixed(1)}%` },
+        { k: 'Credits', v: UI.fmt(cr), s: skip ? `+ ${UI.fmt(skip)} not counted (pass/fail, W)` : '' },
+        { k: 'Grade points', v: UI.fmt(total, 2) },
+        cum != null && { k: 'New cumulative GPA', v: cum.toFixed(2), s: `${UI.fmt(pcr + cr)} total credits` },
+        need,
+      ]) + (tg > 0 && !hasPrev ? '<p class="small muted mt">Enter your current cumulative GPA and the credits you have completed to see the GPA you need this term.</p>' : '');
     };
-    root.addEventListener('input', e => { const t = e.target; if (t.dataset.k) st.courses[+t.dataset.i][t.dataset.k] = t.value; if (t.classList.contains('pc')) st.prevCgpa = t.value; if (t.classList.contains('pcr')) st.prevCr = t.value; calc(); });
-    root.addEventListener('change', e => { const t = e.target; if (t.classList.contains('scale')) { st.scale = t.value; const gs = SCALES[st.scale].grades; st.courses.forEach(c => { if (!gs.some(([g]) => g === c.g)) c.g = gs[0][0]; }); draw(); } else if (t.dataset.k === 'g') { st.courses[+t.dataset.i].g = t.value; calc(); } });
+    root.addEventListener('input', e => {
+      const t = e.target, c = t.classList;
+      if (t.dataset.k === 'n' || t.dataset.k === 'cr') st.courses[+t.dataset.i][t.dataset.k] = t.value;
+      else if (c.contains('pc')) st.prevCgpa = t.value; else if (c.contains('pcr')) st.prevCr = t.value; else if (c.contains('tg')) st.target = t.value;
+      else if (c.contains('hb')) st.hb = t.value; else if (c.contains('ab')) st.ab = t.value;
+      else if (c.contains('cg')) { st.custom[t.dataset.g] = t.value; draw(); return; }
+      else return;
+      calc();
+    });
+    root.addEventListener('change', e => {
+      const t = e.target;
+      if (t.classList.contains('scale')) { st.scale = t.value; const gs = scale().grades; st.courses.forEach(c => { if (c.g !== NC && !gs.some(([g]) => g === c.g)) c.g = firstGrade(); }); drawCustom(); draw(); }
+      else if (t.classList.contains('wtd')) { st.weighted = t.checked; draw(); }
+      else if (t.dataset.k === 'g' || t.dataset.k === 't') { st.courses[+t.dataset.i][t.dataset.k] = t.value; calc(); }
+    });
     root.addEventListener('click', e => {
       const t = e.target.closest('button'); if (!t) return;
-      if (t.classList.contains('add')) st.courses.push({ n: '', g: SCALES[st.scale].grades[0][0], cr: 3 });
+      if (t.classList.contains('add')) st.courses.push({ n: '', g: firstGrade(), cr: 3 });
       else if (t.dataset.rm != null) st.courses.splice(+t.dataset.rm, 1);
-      else if (t.classList.contains('reset')) { UI.store.set('gpa', null); Tools.mount('gpa-calculator', root); return; } else return;
+      else if (t.classList.contains('reset')) { UI.store.set('gpa', null); st = fresh(); render(); return; }
+      else return;
       draw();
     });
-    draw();
+    render();
   });
 
   Tools.define('grade-calculator', root => {
@@ -442,7 +511,8 @@ The water cycle describes how water moves between the earth and the atmosphere. 
     const bib = UI.store.get('bib', []);
     root.innerHTML = `<div class="stack"><div class="row"><div class="field"><label>Citation style</label><div class="style"></div></div><div class="field"><label>Source type</label><div class="type"></div></div></div>
       <div class="row opts"></div><div class="card-sub stack"><div class="small muted">Your citation</div><div class="cite" style="font-family:Georgia,serif;font-size:1.05rem;padding-left:2em;text-indent:-2em;line-height:1.7"></div>
-      <div class="btn-row"><button class="btn cp">📋 Copy</button><button class="btn secondary add">+ Add to bibliography</button></div></div>
+      <div class="small muted it-label">In-text citation</div><div class="intext" style="font-family:Georgia,serif;font-size:1.05rem;line-height:1.7"></div>
+      <div class="btn-row"><button class="btn cp">📋 Copy</button><button class="btn secondary cpi">📋 Copy in-text</button><button class="btn secondary add">+ Add to bibliography</button></div></div>
       <div class="bibwrap stack" ${bib.length ? '' : 'hidden'}><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">Bibliography / Reference list</h3><div class="btn-row"><button class="btn sm cpall">Copy all</button><button class="btn sm ghost clr">Clear</button></div></div><ol class="bib" style="font-family:Georgia,serif;line-height:1.7"></ol></div></div>`;
     const $ = UI.q(root);
     let style = 'apa', type = 'web';
@@ -452,11 +522,12 @@ The water cycle describes how water moves between the earth and the atmosphere. 
       ...(t === 'web' ? [{ id: 'site', label: 'Website name', type: 'text', value: 'National Geographic' }, { id: 'url', label: 'URL', type: 'text', value: 'https://www.example.com/article', cls: 'grow' }, { id: 'date', label: 'Date published', type: 'date', value: '2024-03-15' }, { id: 'accessed', label: 'Date accessed', type: 'date', value: new Date().toISOString().slice(0, 10) }] : []),
       ...(t === 'book' ? [{ id: 'publisher', label: 'Publisher', type: 'text', value: 'Oxford University Press' }, { id: 'city', label: 'City (Chicago/Harvard)', type: 'text', value: 'Oxford' }, { id: 'year', label: 'Year', type: 'text', value: '2021' }, { id: 'edition', label: 'Edition', type: 'text', value: '2' }, { id: 'doi', label: 'DOI / URL (optional)', type: 'text', value: '' }] : []),
       ...(t === 'journal' ? [{ id: 'journal', label: 'Journal name', type: 'text', value: 'Journal of Cognitive Science', cls: 'grow' }, { id: 'year', label: 'Year', type: 'text', value: '2023' }, { id: 'volume', label: 'Volume', type: 'text', value: '12' }, { id: 'issue', label: 'Issue', type: 'text', value: '3' }, { id: 'pages', label: 'Pages', type: 'text', value: '45–67' }, { id: 'doi', label: 'DOI', type: 'text', value: '10.1000/jcs.2023.123' }] : []),
+      { id: 'page', label: "Page you're citing (in-text, optional)", type: 'text', value: '' },
     ];
     let form;
     const build = () => { form = UI.fields($('.opts'), fieldsFor(type), render); render(); };
-    const vals = () => Object.assign({ authors: '', title: '', site: '', url: '', date: '', accessed: '', publisher: '', city: '', year: '', edition: '', doi: '', journal: '', volume: '', issue: '', pages: '' }, form.get());
-    const render = () => { $('.cite').innerHTML = citation(style, type, vals()); };
+    const vals = () => Object.assign({ authors: '', title: '', site: '', url: '', date: '', accessed: '', publisher: '', city: '', year: '', edition: '', doi: '', journal: '', volume: '', issue: '', pages: '', page: '' }, form.get());
+    const render = () => { const v = vals(); $('.cite').innerHTML = citation(style, type, v); $('.intext').innerHTML = inText(style, type, v); $('.it-label').textContent = style === 'chicago' ? 'First footnote' : 'In-text citation'; };
     $('.style').append(UI.seg([['apa', 'APA 7'], ['mla', 'MLA 9'], ['harvard', 'Harvard'], ['chicago', 'Chicago']], 'apa', v => { style = v; render(); }));
     $('.type').append(UI.seg([['web', 'Website'], ['book', 'Book'], ['journal', 'Journal']], 'web', v => { type = v; build(); }));
     const copyRich = async html => {
@@ -465,12 +536,53 @@ The water cycle describes how water moves between the earth and the atmosphere. 
     };
     const drawBib = () => { const sorted = [...bib].sort((a, b) => UI.h('<i>' + a + '</i>').textContent.localeCompare(UI.h('<i>' + b + '</i>').textContent)); $('.bib').innerHTML = sorted.map(b => `<li style="padding-left:1.5em;text-indent:-1.5em">${b}</li>`).join(''); $('.bibwrap').hidden = !bib.length; UI.store.set('bib', bib); };
     $('.cp').onclick = () => copyRich($('.cite').innerHTML);
+    $('.cpi').onclick = () => copyRich($('.intext').innerHTML);
     $('.add').onclick = () => { bib.push($('.cite').innerHTML); drawBib(); UI.toast('Added to bibliography'); };
     $('.cpall').onclick = () => copyRich([...$('.bib').children].map(li => `<p>${li.innerHTML}</p>`).join(''));
     $('.clr').onclick = () => { bib.length = 0; drawBib(); };
     build(); drawBib();
   });
   Tools._citation = citation;
+
+  // In-text citation for APA 7, MLA 9 and Harvard (Cite Them Right), and the first footnote for Chicago notes and bibliography.
+  const MINOR = new Set(['a', 'an', 'and', 'as', 'at', 'but', 'by', 'for', 'in', 'nor', 'of', 'on', 'or', 'so', 'the', 'to', 'up', 'yet']);
+  const titleCase = t => t.split(/\s+/).map((w, i) => i && MINOR.has(w.toLowerCase()) ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  const shortTitle = t => { const w = String(t || '').trim().split(/\s+/).filter(Boolean); return titleCase((w.length > 4 ? w.slice(0, 4) : w).join(' ')); };
+  function inText(style, type, f) {
+    const e = esc, names = f.authors.split('\n').map(a => a.trim()).filter(Boolean).map(a => {
+      if (a.includes(',')) { const [last, ...rest] = a.split(','); return { last: last.trim(), first: rest.join(' ').trim() }; }
+      const p = a.split(/\s+/); return { last: p[p.length - 1], first: p.slice(0, -1).join(' ') };
+    });
+    const L = names.map(n => e(n.last)), date = f.date ? new Date(f.date + 'T00:00') : null, year = e(String(f.year || (date ? date.getFullYear() : 'n.d.')));
+    const pg = String(f.page || '').trim(), range = /[-–]/.test(pg);
+    const t = f.title ? shortTitle(f.title) : '';
+    const titled = quoted => !t ? '<i>Untitled</i>' : quoted ? `"${e(t)}"` : `<i>${e(t)}</i>`;
+    if (style === 'apa' || style === 'harvard') {
+      const apa = style === 'apa';
+      // No author: APA uses the title (in quotes for an article, italic for a page or book); Harvard uses the website name, as the reference does.
+      const who = L.length === 1 ? L[0] : L.length === 2 ? L[0] + (apa ? ' &amp; ' : ' and ') + L[1] : L.length === 3 && !apa ? `${L[0]}, ${L[1]} and ${L[2]}` : L.length ? L[0] + ' et al.'
+        : !apa && type === 'web' && f.site ? e(f.site) : titled(type === 'journal');
+      return `(${who}, ${year}${pg ? `, ${range ? 'pp.' : 'p.'} ${e(pg)}` : ''})`;
+    }
+    if (style === 'mla') {
+      const who = L.length === 1 ? L[0] : L.length === 2 ? `${L[0]} and ${L[1]}` : L.length ? L[0] + ' et al.' : titled(type !== 'book');
+      return `(${who}${pg ? ' ' + e(pg) : ''})`;
+    }
+    // Chicago first note: names in normal order, up to three authors (four or more: first author et al.).
+    const full = names.map(n => e(`${n.first} ${n.last}`.trim()));
+    const who = full.length === 1 ? full[0] : full.length === 2 ? `${full[0]} and ${full[1]}` : full.length === 3 ? `${full[0]}, ${full[1]}, and ${full[2]}` : full.length ? full[0] + ' et al.' : '';
+    const mdy = d => `${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+    const acc = f.accessed ? new Date(f.accessed + 'T00:00') : null;
+    const url = f.doi ? (f.doi.startsWith('http') ? f.doi : 'https://doi.org/' + f.doi) : f.url;
+    const n = +f.edition, ed = f.edition && f.edition !== '1' ? `, ${/^\d+$/.test(f.edition) ? n + (['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th') : e(f.edition)} ed.` : '';
+    const lead = who ? who + ', ' : '';
+    let note;
+    if (type === 'web') note = `${lead}"${e(f.title)}," ${e(f.site)}${date ? ', ' + mdy(date) : acc ? ', accessed ' + mdy(acc) : ''}${url ? ', ' + e(url) : ''}`;
+    else if (type === 'book') note = `${lead}<i>${e(f.title)}</i>${ed} (${f.city ? e(f.city) + ': ' : ''}${e(f.publisher)}, ${year})${pg ? ', ' + e(pg) : ''}${url ? ', ' + e(url) : ''}`;
+    else note = `${lead}"${e(f.title)}," <i>${e(f.journal)}</i> ${e(f.volume || '')}${f.issue ? `, no. ${e(f.issue)}` : ''} (${year})${pg ? ': ' + e(pg) : ''}${url ? ', ' + e(url) : ''}`;
+    return '1. ' + note + '.';
+  }
+  Tools._inText = inText;
 
   const COMMON = 'the be to of and a in that have it for not on with he as you do at this but his by from they we say her she or an will my one all would there their what so up out if about who get which go me when make can like time no just him know take people into year your good some could them see other than then now look only come its over think also back after use two how our work first well way even new want because any these give day most us is was are were been has had did said each tell does set three air play small end put home read hand port large spell add land here must big high such follow act why ask men change went light kind off need house picture try again animal point mother world near build self earth father head stand own page should country found answer school grow study still learn plant cover food sun four between state keep eye never last let thought city tree cross farm hard start might story saw far sea draw left late run while press close night real life few north open seem together next white children begin got walk example ease paper group always music those both mark often letter until mile river car feet care second book carry took science eat room friend began idea fish mountain stop once base hear horse cut sure watch color face wood main enough plain girl usual young ready above ever red list though feel talk bird soon body dog family direct pose leave song measure door product black short numeral class wind question happen complete ship area half rock order fire south problem piece told knew pass since top whole king space heard best hour better true during hundred five remember step early hold west ground interest reach fast verb sing listen six table travel less morning ten simple several vowel toward war lay against pattern slow center love person money serve appear road map rain rule govern pull cold notice voice unit power town fine certain fly fall lead cry dark machine note wait plan figure star box noun field rest correct able pound done beauty drive stood contain front teach week final gave green oh quick develop ocean warm free minute strong special mind behind clear tail produce fact street inch multiply nothing course stay wheel full force blue object decide surface deep moon island foot system busy test record boat common gold possible plane age dry wonder laugh thousand ago ran check game shape yes hot miss brought heat snow tire bring distant fill east paint language among'.split(' ');
   const SENTENCES = ['Practice makes progress, so keep your eyes on the screen and your fingers on the home row.', 'A small habit repeated every day can change the direction of your whole year.', 'The best way to learn something new is to teach it to someone else.', 'Good typing is about rhythm and accuracy first; speed follows naturally with time.', 'Bright mornings in Lahore often begin with fresh bread, warm tea and busy streets.', 'Technology moves quickly, but curiosity and patience never go out of style.', 'She checked the weather, packed an umbrella and walked to the station before eight.', 'Clear writing comes from clear thinking, so plan your ideas before you begin.', 'The library was quiet except for the soft sound of pages turning in the afternoon.', 'Every expert was once a beginner who refused to give up after the first mistake.', 'Our team shipped the update on Friday, fixed two bugs and celebrated with pizza.', 'Mountains look close in the morning light, yet the trail to the top is long and steep.'];

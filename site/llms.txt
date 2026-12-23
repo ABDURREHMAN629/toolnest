@@ -60,13 +60,13 @@ Convert, compress and trim videos, extract MP3 audio, cut ringtones, record your
 CGPA and GPA calculators, ATS resume checker, resume builder, typing test, citation generator and more tools for students and job seekers.
 
 - [CGPA Calculator](https://www.webtoolnest.com/cgpa-calculator): Calculate your cumulative GPA (CGPA) from semester GPAs and credit hours or from course grades. Supports 4.0, 5.0 and 10-point scales.
-- [GPA Calculator](https://www.webtoolnest.com/gpa-calculator): Calculate your semester GPA from course grades and credit hours on a 4.0 or 10-point scale with plus/minus grades.
+- [GPA Calculator](https://www.webtoolnest.com/gpa-calculator): Find your semester and cumulative GPA. Pick your school's 4.0 scale (A− = 3.7 or 3.67) or its own points, add honors/AP weighting, and see the GPA you need.
 - [Grade Calculator](https://www.webtoolnest.com/grade-calculator): Work out your weighted course grade from assignments, quizzes and exams, and find the score you need on the final.
 - [Attendance Calculator](https://www.webtoolnest.com/attendance-calculator): Find your attendance percentage and how many classes you can miss — or must attend — to stay above 75%.
 - [ATS Resume Checker](https://www.webtoolnest.com/ats-resume-checker): Check your resume against applicant tracking systems. Get an ATS score, the keywords you are missing from the job description and tips to improve.
 - [Resume Builder](https://www.webtoolnest.com/resume-builder): Build a clean, ATS-friendly resume in minutes. Fill in your details, preview it live and download it as a PDF.
 - [Text to Handwriting](https://www.webtoolnest.com/text-to-handwriting): Convert typed text into realistic handwriting on lined paper. Great for assignments — download as image or PDF.
-- [Citation Generator](https://www.webtoolnest.com/citation-generator): Generate APA, MLA, Harvard and Chicago citations for websites, books and journal articles.
+- [Citation Generator](https://www.webtoolnest.com/citation-generator): Generate APA, MLA, Harvard and Chicago citations for websites, books and journal articles, with the matching in-text citation or footnote.
 - [Typing Speed Test](https://www.webtoolnest.com/typing-speed-test): Test your typing speed in words per minute (WPM) and accuracy with 15-second to 10-minute tests, a punctuation mode, a speed chart and the keys you mistype most.
 - [1 Minute Typing Test](https://www.webtoolnest.com/1-minute-typing-test): Take a free 1 minute typing test and get your WPM, accuracy, characters per minute and the keys you mistype most.
 - [5 Minute Typing Test](https://www.webtoolnest.com/5-minute-typing-test): Take a 5 minute typing test for an accurate words-per-minute score, with accuracy, CPM and a speed chart.
@@ -173,7 +173,7 @@ Word counter, case converter, text compare, fancy fonts, lorem ipsum and other w
 - [Keyword Density Checker](https://www.webtoolnest.com/keyword-density-checker): Analyze word frequency and keyword density of any text for SEO, including 2 and 3 word phrases.
 - [Binary Translator](https://www.webtoolnest.com/binary-translator): Convert text to binary code and binary back to text. Also shows hex and decimal codes.
 - [Online Notepad](https://www.webtoolnest.com/online-notepad): A simple online notepad that saves automatically in your browser. Download your notes as a text file anytime.
-- [Words to Minutes Converter](https://www.webtoolnest.com/words-to-minutes): Find out how long your speech or presentation will take from its word count — or how many words you need for a speech of a given length.
+- [Words to Minutes Converter](https://www.webtoolnest.com/words-to-minutes): Find out how long your speech or presentation will take from its word count, time each section, or see how many words you need for a given length.
 
 ## Developer Tools
 

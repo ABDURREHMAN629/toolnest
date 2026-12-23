@@ -234,8 +234,21 @@ const FAQ = {
     ['Why do my Dell function keys change volume instead of F1–F12?', 'The top row is in multimedia mode. Press Fn + Esc to toggle Fn Lock, or set Function Key Behavior in the BIOS setup (F2 at startup).'],
     ['How do I turn on the keyboard backlight on a Dell?', 'Look for the key with the illuminated-keyboard icon — F5 on many recent Inspiron and XPS models, F10 or F6 on others, sometimes together with Fn. Not every Dell has a backlit keyboard.'],
   ],
+  'gpa-calculator': [
+    ['Is an A− worth 3.7 or 3.67?', 'It depends on the school. Many US colleges use 3.7 for an A− and 3.3 for a B+, while HEC Pakistan and some US universities use 3.67 and 3.33. Pick the scale your school uses, or choose Custom and type in its exact points.'],
+    ['How do I calculate a weighted GPA?', 'Tick Weighted GPA and set each class to Regular, Honors or AP / IB. By default honors adds 0.5 and AP or IB adds 1.0, so an A in an AP class counts as 5.0; change the bonuses if your school uses other values. You see the weighted and unweighted GPA side by side.'],
+    ['What GPA do I need to raise my cumulative GPA?', 'Open the optional panel, enter your current cumulative GPA, the credits you have completed and your target. The calculator divides the grade points you still need by this term\'s credits, and tells you if the target is out of reach in one term.'],
+    ['Do pass/fail classes and withdrawals count toward GPA?', 'Usually not. Set their grade to "Pass/fail or W: not counted" and they are left out of the GPA, while the credits are still shown separately.'],
+  ],
+  'words-to-minutes': [
+    ['How many words is a 5-minute speech?', 'About 650 words at an average 130 words per minute: around 500 if you speak slowly (100 wpm) and 800 if you speak fast (160 wpm).'],
+    ['How long does a 1,000-word speech take?', 'About 7 minutes 42 seconds at 130 words per minute. At a slow 100 wpm it takes 10 minutes, and at a fast 160 wpm about 6 minutes 15 seconds.'],
+    ['Can I time each part of my presentation?', 'Yes. Paste your script with a blank line between parts and a table shows each part\'s word count, when it starts and how long it runs at your chosen pace. It works well for slides and group presentations.'],
+    ['How do I find my own speaking rate?', 'Read part of your speech aloud for exactly one minute and count the words, or time the whole speech and divide its word count by the minutes. Enter the result as a custom pace.'],
+  ],
   'citation-generator': [
-    ['Which citation styles does this generator support?', 'APA 7th edition, MLA 9th edition, Harvard and Chicago (bibliography entries) for websites, books and journal articles. Switch style at any time and the citation updates instantly.'],
+    ['Which citation styles does this generator support?', 'APA 7th edition, MLA 9th edition, Harvard and Chicago (notes and bibliography) for websites, books and journal articles. Switch style at any time and the citation updates instantly.'],
+    ['Does it create in-text citations too?', 'Yes. Under each reference you get the matching in-text citation, such as (Smith, 2024) in APA and Harvard or (Smith 45) in MLA, with the page number if you enter one. For Chicago you get the first footnote. Two authors are joined with & in APA and "and" in the other styles; three or more become "et al.", except in Harvard, which lists up to three names.'],
     ['Can I build a whole reference list?', 'Yes. Press "Add to bibliography" after each source and the list is sorted alphabetically for you. "Copy all" copies it with the italics kept, ready to paste into Word or Google Docs.'],
     ['Are generated citations always correct?', 'They follow the style rules for the details you enter, so check names, dates and capitalisation against the source. For an assignment, compare one entry with your style guide or your instructor\'s examples.'],
   ],

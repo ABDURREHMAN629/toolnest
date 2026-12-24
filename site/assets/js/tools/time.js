@@ -175,8 +175,8 @@
     let targets = UI.store.get('tz-list', ['UTC', 'Asia/Karachi', 'Asia/Kolkata', 'Asia/Dubai', 'Asia/Riyadh', 'Europe/London', 'America/New_York', 'America/Los_Angeles', 'Asia/Tokyo', 'Australia/Sydney']);
     const now = new Date();
     root.innerHTML = `<div class="stack"><div class="row"><div class="field"><label>Date</label><input class="input d" type="date" value="${iso(now)}"></div><div class="field"><label>Time</label><input class="input t" type="time" value="${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}"></div>
-      <div class="field grow"><label>In time zone</label><select class="select src">${ZONES.map(z => `<option ${z === local ? 'selected' : ''}>${z}</option>`).join('')}</select></div><div class="field" style="flex:0 0 auto"><label>&nbsp;</label><button class="btn ghost nowb">Now</button></div></div>
-      <div class="list stack"></div><div class="row"><div class="field grow"><label>Add a city / time zone</label><select class="select add"><option value="">Choose…</option>${ZONES.map(z => `<option>${z}</option>`).join('')}</select></div></div></div>`;
+      <div class="field grow"><label>In time zone</label><select aria-label="In time zone" class="select src">${ZONES.map(z => `<option ${z === local ? 'selected' : ''}>${z}</option>`).join('')}</select></div><div class="field" style="flex:0 0 auto"><label>&nbsp;</label><button class="btn ghost nowb">Now</button></div></div>
+      <div class="list stack"></div><div class="row"><div class="field grow"><label>Add a city / time zone</label><select aria-label="Add a city / time zone" class="select add"><option value="">Choose…</option>${ZONES.map(z => `<option>${z}</option>`).join('')}</select></div></div></div>`;
     const $ = UI.q(root);
     const draw = () => {
       const [y, mo, d] = $('.d').value.split('-').map(Number), [h, mi] = $('.t').value.split(':').map(Number);
@@ -201,7 +201,7 @@
   Tools.define('alarm-clock', root => {
     let alarms = UI.store.get('alarms', []);
     root.innerHTML = `<div class="stack" style="align-items:center"><div class="big-num clock"></div><div class="small muted date"></div>
-      <div class="row card-sub w-100" style="max-width:640px;align-items:flex-end"><div class="field small"><label>Alarm time</label><input class="input at" type="time" value="07:00"></div><div class="field"><label>Label</label><input class="input lb" placeholder="Wake up"></div><div class="field small"><label>Sound</label><select class="select snd"><option value="classic">Classic</option><option value="beep">Beep</option><option value="bell">Bell</option><option value="digital">Digital</option></select></div><button class="btn add" style="flex:0 0 auto">+ Set alarm</button></div>
+      <div class="row card-sub w-100" style="max-width:640px;align-items:flex-end"><div class="field small"><label>Alarm time</label><input class="input at" type="time" value="07:00"></div><div class="field"><label>Label</label><input class="input lb" placeholder="Wake up"></div><div class="field small"><label>Sound</label><select aria-label="Sound" class="select snd"><option value="classic">Classic</option><option value="beep">Beep</option><option value="bell">Bell</option><option value="digital">Digital</option></select></div><button class="btn add" style="flex:0 0 auto">+ Set alarm</button></div>
       <div class="list stack w-100" style="max-width:640px"></div><div class="ring w-100" style="max-width:640px"></div>
       <p class="small muted">Keep this tab open and your device awake — the alarm rings in your browser. Turn your volume up.</p></div>`;
     const $ = UI.q(root);
@@ -452,7 +452,7 @@
     root.innerHTML = `<div class="stack">
       <div class="row" style="align-items:flex-end">
         <div class="field"><label>Date & time</label><input class="input dt" type="datetime-local" step="60" value="${next.getFullYear()}-${pad(next.getMonth() + 1)}-${pad(next.getDate())}T${pad(next.getHours())}:00"></div>
-        <div class="field"><label>Time zone of that time</label><select class="select tz">${ZONES.map(z => `<option${z === here ? ' selected' : ''}>${esc(z)}</option>`).join('')}</select></div>
+        <div class="field"><label>Time zone of that time</label><select aria-label="Time zone of that time" class="select tz">${ZONES.map(z => `<option${z === here ? ' selected' : ''}>${esc(z)}</option>`).join('')}</select></div>
         <div class="field" style="justify-content:flex-end"><div class="btn-row"><button class="btn sm ghost now">Now</button><button class="btn sm ghost plus" data-h="1">+1 hour</button><button class="btn sm ghost plus" data-h="24">+1 day</button></div></div>
       </div>
       <div class="small muted unix"></div>

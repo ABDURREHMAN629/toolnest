@@ -7,7 +7,7 @@
     '5': { max: 5, label: '5.0 scale', grades: [['A', 5], ['B', 4], ['C', 3], ['D', 2], ['E', 1], ['F', 0]] },
     '10': { max: 10, label: '10-point scale (India)', grades: [['O', 10], ['A+', 9], ['A', 8], ['B+', 7], ['B', 6], ['C', 5], ['P', 4], ['F', 0]] },
   };
-  const scaleSelect = (v = '4') => `<select class="select scale">${['4', '4us', '5', '10'].map(k => [k, SCALES[k]]).map(([k, s]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${s.label}</option>`).join('')}</select>`;
+  const scaleSelect = (v = '4') => `<select class="select scale" aria-label="Grading scale">${['4', '4us', '5', '10'].map(k => [k, SCALES[k]]).map(([k, s]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${s.label}</option>`).join('')}</select>`;
   const toPct = (g, scale) => scale === '10' ? g * 9.5 : g / SCALES[scale].max * 100;
   const letterFor = (g, scale) => { const s = SCALES[scale].grades; return (s.find(([, p]) => g >= p - 0.005) || s[s.length - 1])[0]; };
 
@@ -27,7 +27,7 @@
         b.innerHTML = `<div class="table-wrap"><table class="table"><thead><tr><th>Semester</th><th>GPA / SGPA (out of ${sc.max})</th><th>Credit hours</th><th></th></tr></thead><tbody>${st.sems.map((s, i) => `<tr><td>Semester ${i + 1}</td><td><input class="input" data-i="${i}" data-k="gpa" type="number" step="0.01" min="0" max="${sc.max}" value="${esc(s.gpa)}"></td><td><input class="input" data-i="${i}" data-k="cr" type="number" min="0" value="${esc(s.cr)}"></td><td><button class="btn sm ghost" data-rm="${i}">✕</button></td></tr>`).join('')}</tbody></table></div><div><button class="btn secondary add">+ Add semester</button></div>`;
       } else {
         b.innerHTML = st.csems.map((s, si) => `<div class="card-sub stack"><div class="row" style="justify-content:space-between;align-items:center"><strong>Semester ${si + 1}</strong><span class="badge sg" data-s="${si}"></span></div>
-          ${s.courses.map((c, ci) => `<div class="row" style="flex-wrap:nowrap"><input class="input" placeholder="Course (optional)" data-s="${si}" data-c="${ci}" data-k="n" value="${esc(c.n)}" style="flex:2"><select class="select" data-s="${si}" data-c="${ci}" data-k="g" style="flex:1">${sc.grades.map(([g, p]) => `<option value="${g}" ${g === c.g ? 'selected' : ''}>${g} (${p})</option>`).join('')}</select><input class="input" type="number" min="0" data-s="${si}" data-c="${ci}" data-k="cr" value="${esc(c.cr)}" style="flex:0 0 80px" title="Credit hours"><button class="btn sm ghost" data-rmc="${si}:${ci}">✕</button></div>`).join('')}
+          ${s.courses.map((c, ci) => `<div class="row" style="flex-wrap:nowrap"><input class="input" placeholder="Course (optional)" data-s="${si}" data-c="${ci}" data-k="n" value="${esc(c.n)}" style="flex:2"><select class="select" data-s="${si}" data-c="${ci}" data-k="g" style="flex:1" aria-label="Grade">${sc.grades.map(([g, p]) => `<option value="${g}" ${g === c.g ? 'selected' : ''}>${g} (${p})</option>`).join('')}</select><input class="input" type="number" min="0" data-s="${si}" data-c="${ci}" data-k="cr" value="${esc(c.cr)}" style="flex:0 0 80px" title="Credit hours"><button class="btn sm ghost" data-rmc="${si}:${ci}">✕</button></div>`).join('')}
           <div class="btn-row"><button class="btn sm secondary" data-addc="${si}">+ Add course</button>${st.csems.length > 1 ? `<button class="btn sm ghost" data-rms="${si}">Remove semester</button>` : ''}</div></div>`).join('') + '<div><button class="btn secondary adds">+ Add semester</button></div>';
       }
       calc();
@@ -99,7 +99,7 @@
     const opts = [...['4us', '4', '5', '10'].map(k => [k, SCALES[k].label]), ['custom', "Custom: enter your school's grade points"]];
     const $ = UI.q(root);
     const render = () => {
-      root.innerHTML = `<div class="stack"><div class="row"><div class="field"><label>Grading scale</label><select class="select scale">${opts.map(([k, l]) => `<option value="${k}" ${k === st.scale ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></div></div>
+      root.innerHTML = `<div class="stack"><div class="row"><div class="field"><label>Grading scale</label><select aria-label="Grading scale" class="select scale">${opts.map(([k, l]) => `<option value="${k}" ${k === st.scale ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></div></div>
       <div class="card-sub custom" hidden></div>
       <label class="check wt"><input type="checkbox" class="wtd" ${st.weighted ? 'checked' : ''}> Weighted GPA: extra points for honors and AP / IB classes (high school)</label>
       <div class="row wrow" hidden><div class="field"><label>Honors bonus</label><input class="input hb" type="number" step="0.1" min="0" value="${esc(st.hb)}"></div><div class="field"><label>AP / IB / dual-enrollment bonus</label><input class="input ab" type="number" step="0.1" min="0" value="${esc(st.ab)}"></div></div>
@@ -364,7 +364,7 @@
   Tools.define('resume-builder', root => {
     let d = UI.store.get('cv', null) || JSON.parse(JSON.stringify(SAMPLE_CV));
     const o = UI.store.get('cvopt', { tpl: 'modern', color: '#1d4ed8', font: 'sans' });
-    root.innerHTML = `<div class="stack"><div class="row" style="align-items:flex-end"><div class="field small"><label>Template</label><select class="select tpl"><option value="modern">Modern</option><option value="classic">Classic</option><option value="compact">Compact</option></select></div><div class="field small"><label>Accent</label><input type="color" class="col"></div><div class="field small"><label>Font</label><select class="select fnt"><option value="sans">Sans-serif</option><option value="serif">Serif</option></select></div>
+    root.innerHTML = `<div class="stack"><div class="row" style="align-items:flex-end"><div class="field small"><label>Template</label><select aria-label="Template" class="select tpl"><option value="modern">Modern</option><option value="classic">Classic</option><option value="compact">Compact</option></select></div><div class="field small"><label>Accent</label><input type="color" class="col"></div><div class="field small"><label>Font</label><select aria-label="Font" class="select fnt"><option value="sans">Sans-serif</option><option value="serif">Serif</option></select></div>
       <div class="btn-row"><button class="btn pdf">⬇ Download PDF</button><button class="btn secondary doc">⬇ Word (.doc)</button><button class="btn ghost sample">Load sample</button><button class="btn ghost clear">Clear all</button></div></div>
       <div class="grid-2" style="align-items:start"><div class="form stack"></div><div style="position:sticky;top:80px"><div class="small muted" style="margin-bottom:6px">Live preview</div><div class="pv" style="border:1px solid var(--border);box-shadow:var(--shadow);background:#fff;max-height:calc(100vh - 140px);overflow:auto;border-radius:6px"></div></div></div></div>`;
     const $ = UI.q(root);

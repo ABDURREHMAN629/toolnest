@@ -91,7 +91,7 @@
   const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
   Tools.define('fraction-calculator', root => {
     const fr = (p, w, n, d) => `<div class="row" style="align-items:center;gap:6px;flex-wrap:nowrap"><input class="input ${p}w" type="number" value="${w}" placeholder="whole" style="width:84px;flex:0 0 84px" title="Whole number (optional)"><div class="stack" style="gap:4px;width:84px"><input class="input ${p}n" type="number" value="${n}" placeholder="num"><div style="height:2px;background:var(--text)"></div><input class="input ${p}d" type="number" value="${d}" placeholder="den"></div></div>`;
-    root.innerHTML = `<div class="stack"><div class="row" style="align-items:center;gap:14px">${fr('a', '', 3, 4)}<select class="select op" style="width:70px;flex:0 0 70px"><option value="+">+</option><option value="-">−</option><option value="*">×</option><option value="/">÷</option></select>${fr('b', 1, 2, 3)}</div><div class="out"></div></div>`;
+    root.innerHTML = `<div class="stack"><div class="row" style="align-items:center;gap:14px">${fr('a', '', 3, 4)}<select class="select op" style="width:70px;flex:0 0 70px" aria-label="Operation"><option value="+">+</option><option value="-">−</option><option value="*">×</option><option value="/">÷</option></select>${fr('b', 1, 2, 3)}</div><div class="out"></div></div>`;
     const $ = UI.q(root);
     const read = p => { const w = UI.num($(`.${p}w`).value) || 0, n = UI.num($(`.${p}n`).value) || 0, d = UI.num($(`.${p}d`).value); if (!d) return null; const sign = w < 0 ? -1 : 1; return [w * d + sign * n, d]; };
     const show = ([n, d]) => { if (d < 0) { n = -n; d = -d; } const g = gcd(n, d); n /= g; d /= g; return [n, d]; };
@@ -140,7 +140,7 @@
   const DEF = { Length: ['cm', 'in'], Weight: ['kg', 'lb'], Temperature: ['c', 'f'], Area: ['m2', 'ft2'], Volume: ['l', 'gal'], Speed: ['kmh', 'mph'], Time: ['h', 'min'], 'Digital storage': ['gb', 'mb'], Pressure: ['bar', 'psi'], Energy: ['kcal', 'kj'] };
   const temp = (v, f, t) => { const c = f === 'c' ? v : f === 'f' ? (v - 32) * 5 / 9 : v - 273.15; return t === 'c' ? c : t === 'f' ? c * 9 / 5 + 32 : c + 273.15; };
   Tools.define('unit-converter', root => {
-    root.innerHTML = `<div class="stack"><div class="cats chips"></div><div class="row" style="align-items:flex-end"><div class="field"><label>Value</label><input class="input val" type="number" step="any" value="1"></div><div class="field"><label>From</label><select class="select from"></select></div><button class="btn ghost swap" style="flex:0 0 auto">⇄</button><div class="field"><label>To</label><select class="select to"></select></div></div><div class="out"></div><div class="tbl"></div></div>`;
+    root.innerHTML = `<div class="stack"><div class="cats chips"></div><div class="row" style="align-items:flex-end"><div class="field"><label>Value</label><input class="input val" type="number" step="any" value="1"></div><div class="field"><label>From</label><select aria-label="From" class="select from"></select></div><button class="btn ghost swap" style="flex:0 0 auto">⇄</button><div class="field"><label>To</label><select aria-label="To" class="select to"></select></div></div><div class="out"></div><div class="tbl"></div></div>`;
     const $ = UI.q(root);
     let cat = 'Length';
     Object.keys(UNITS).forEach(c => { const b = UI.h(`<button class="chip">${c}</button>`); b.onclick = () => { cat = c; setCat(); }; $('.cats').append(b); });

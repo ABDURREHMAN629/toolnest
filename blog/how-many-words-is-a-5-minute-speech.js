@@ -1,6 +1,6 @@
 module.exports = {
   title: 'How Many Words Is a 5-Minute Speech? (Chart for 1 to 60 Minutes)',
-  desc: 'A 5-minute speech is about 650 words at an average pace of 130 words per minute. See a chart for 1–60 minute speeches, common speech lengths and how to time yours.',
+  desc: 'A 5-minute speech is 500 to 800 words, depending on your pace. See the slow, average and fast chart for 1–60 minutes, page counts, and how to time yours.',
   date: '2026-10-26',
   updated: '2026-12-07',
   tools: ['words-to-minutes', 'word-counter', 'stopwatch'],

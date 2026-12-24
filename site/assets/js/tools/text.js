@@ -296,7 +296,7 @@ New line added here.</textarea></div></div>
       <div class="card-sub stack" style="align-items:center;text-align:center"><div class="small muted">Invisible character (Hangul Filler) — copied with one click</div>
         <div class="main-box" aria-label="Invisible character" style="width:min(320px,100%);height:72px;border:2px dashed var(--primary);border-radius:14px;background:var(--primary-soft);display:grid;place-items:center;font-size:1.5rem">\u3164</div>
         <button class="btn lg cp-main">📋 Copy invisible character</button></div>
-      <div class="row"><div class="field"><label>Character</label><select class="select which">${INVIS.map((c, i) => `<option value="${i}">${c[1]} (${c[2]})</option>`).join('')}</select></div>
+      <div class="row"><div class="field"><label>Character</label><select aria-label="Character" class="select which">${INVIS.map((c, i) => `<option value="${i}">${c[1]} (${c[2]})</option>`).join('')}</select></div>
         <div class="field"><label>How many</label><input class="input count" type="number" value="1" min="1" max="5000"></div>
         <div class="field" style="justify-content:flex-end"><button class="btn secondary cp-many">📋 Copy</button></div></div>
       <p class="small muted desc"></p>

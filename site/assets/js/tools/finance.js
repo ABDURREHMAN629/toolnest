@@ -202,7 +202,7 @@
 
   Tools.define('currency-converter', root => {
     root.innerHTML = `<div class="stack"><div class="row" style="align-items:flex-end"><div class="field"><label>Amount</label><input class="input amt" type="number" value="100" step="any"></div>
-      <div class="field"><label>From</label><select class="select from"></select></div><button class="btn ghost swap" title="Swap" style="flex:0 0 auto">⇄</button><div class="field"><label>To</label><select class="select to"></select></div></div>
+      <div class="field"><label>From</label><select aria-label="From" class="select from"></select></div><button class="btn ghost swap" title="Swap" style="flex:0 0 auto">⇄</button><div class="field"><label>To</label><select aria-label="To" class="select to"></select></div></div>
       <div class="out"></div><div class="tbl"></div><p class="small muted src"></p></div>`;
     const $ = UI.q(root);
     const names = (() => { try { return new Intl.DisplayNames(['en'], { type: 'currency' }); } catch (e) { return { of: c => c }; } })();

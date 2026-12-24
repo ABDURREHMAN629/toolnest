@@ -637,7 +637,7 @@
             <div class="seg-wrap"></div>
             <div class="draw stack"><canvas class="pad" style="width:100%;height:170px;border:1px dashed var(--border);border-radius:10px;background:#fff"></canvas>
               <div class="btn-row"><input type="color" class="pc" value="#1d3a8a"><button class="btn sm ghost clr">Clear</button><span class="small muted">Draw your signature above</span></div></div>
-            <div class="type stack" hidden><input class="input tname" placeholder="Type your name" value=""><select class="select tfont"><option>Dancing Script</option><option>Great Vibes</option><option>Caveat</option><option>Sacramento</option></select></div>
+            <div class="type stack" hidden><input class="input tname" placeholder="Type your name" value=""><select class="select tfont" aria-label="Signature font"><option>Dancing Script</option><option>Great Vibes</option><option>Caveat</option><option>Sacramento</option></select></div>
             <div class="upl" hidden></div>
             <div class="notice small">Then <strong>click on the page</strong> to place your signature. Drag to move it, use the slider to resize. You can place it on several pages.</div>
             <div class="field"><label>Signature size</label><input type="range" class="sz" min="8" max="60" value="26"></div>

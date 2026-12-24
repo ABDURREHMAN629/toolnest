@@ -293,7 +293,7 @@
     </style>
     <div class="stack">
       <div class="row" style="align-items:flex-end">
-        <div class="field"><label>Keyboard layout</label><select class="select lay">${groups.map(g => `<optgroup label="${g}">${opts.filter(([, l]) => l.group === g).map(([id, l]) => `<option value="${id}"${id === layout ? ' selected' : ''}>${esc(l.name)}</option>`).join('')}</optgroup>`).join('')}</select></div>
+        <div class="field"><label>Keyboard layout</label><select aria-label="Keyboard layout" class="select lay">${groups.map(g => `<optgroup label="${g}">${opts.filter(([, l]) => l.group === g).map(([id, l]) => `<option value="${id}"${id === layout ? ' selected' : ''}>${esc(l.name)}</option>`).join('')}</optgroup>`).join('')}</select></div>
         <div class="field" style="justify-content:flex-end"><label class="check"><input type="checkbox" class="iso"${iso ? ' checked' : ''}> UK / EU (ISO) layout</label></div>
         <div class="field padf" style="justify-content:flex-end"><label class="check"><input type="checkbox" class="pad"${pad ? ' checked' : ''}> Numeric keypad (15–17" laptops)</label></div>
         <div class="field" style="justify-content:flex-end"><button class="btn ghost rst">↻ Reset</button></div>

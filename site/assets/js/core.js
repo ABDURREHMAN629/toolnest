@@ -540,7 +540,7 @@
         s.querySelectorAll('.tool-card-link').forEach(a => { const ok = !q || hits.has(a.dataset.slug); a.hidden = !ok; if (ok) n++; });
         s.hidden = !n; if (n) any = true;
       });
-      none.hidden = any;
+      none.hidden = any || hits.size > 0; // tools without a card here still show in the dropdown
     };
     input.addEventListener('input', filter);
     const q = new URLSearchParams(location.search).get('q');

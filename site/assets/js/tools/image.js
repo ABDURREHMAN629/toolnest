@@ -230,7 +230,7 @@
               ${['nw', 'ne', 'sw', 'se'].map(h => `<span data-h="${h}" style="position:absolute;width:16px;height:16px;background:#fff;border:2px solid #4f46e5;border-radius:50%;${h[0] === 'n' ? 'top' : 'bottom'}:-9px;${h[1] === 'w' ? 'left' : 'right'}:-9px;cursor:${h}-resize"></span>`).join('')}
             </div></div></div>
           <div class="row"><div class="field small"><label>Width</label><input class="input cw" type="number"></div><div class="field small"><label>Height</label><input class="input ch" type="number"></div>
-          <div class="field small"><label>Format</label><select class="select fmt">${FORMAT_OPTS.map(([v, l]) => `<option value="${v}" ${v === typeOf(file) ? 'selected' : ''}>${l}</option>`).join('')}</select></div></div>
+          <div class="field small"><label>Format</label><select aria-label="Format" class="select fmt">${FORMAT_OPTS.map(([v, l]) => `<option value="${v}" ${v === typeOf(file) ? 'selected' : ''}>${l}</option>`).join('')}</select></div></div>
           <div class="btn-row"><button class="btn lg go">✂️ Crop & download</button><button class="btn ghost chg">Choose another image</button></div>`;
         const $ = UI.q(work), box = $('.box'), im = $('.src');
         let ratio = 0, circle = false, r = { x: W * 0.1, y: H * 0.1, w: W * 0.8, h: H * 0.8 };
@@ -297,7 +297,7 @@
         work.innerHTML = `<div class="btn-row"><button class="btn secondary" data-a="l">⟲ Rotate left</button><button class="btn secondary" data-a="r">⟳ Rotate right</button><button class="btn secondary" data-a="h">⇋ Flip horizontal</button><button class="btn secondary" data-a="v">⇵ Flip vertical</button><button class="btn ghost" data-a="reset">Reset</button></div>
           <div class="row"><div class="field grow"><label>Fine angle: <span class="fa">0°</span></label><input type="range" class="fine" min="-45" max="45" step="0.5" value="0"></div><div class="field small"><label>Background</label><input type="color" class="bg" value="#ffffff"></div><label class="check"><input type="checkbox" class="tr" checked> Transparent</label></div>
           <div class="preview"><canvas class="cv"></canvas></div>
-          <div class="btn-row"><select class="select fmt" style="max-width:140px">${FORMAT_OPTS.map(([v, l]) => `<option value="${v}" ${v === typeOf(file) ? 'selected' : ''}>${l}</option>`).join('')}</select><button class="btn lg go">⬇ Download</button><button class="btn ghost chg">Choose another image</button></div>`;
+          <div class="btn-row"><select class="select fmt" style="max-width:140px" aria-label="Output format">${FORMAT_OPTS.map(([v, l]) => `<option value="${v}" ${v === typeOf(file) ? 'selected' : ''}>${l}</option>`).join('')}</select><button class="btn lg go">⬇ Download</button><button class="btn ghost chg">Choose another image</button></div>`;
         const $ = UI.q(work);
         const render = () => {
           const a = (rot + fine) * Math.PI / 180, w = img.naturalWidth, h = img.naturalHeight;

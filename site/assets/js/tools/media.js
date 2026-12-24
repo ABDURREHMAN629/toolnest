@@ -427,7 +427,7 @@
 
   Tools.define('webcam-test', root => {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return noMedia(root);
-    root.innerHTML = `<div class="stack"><div class="btn-row"><button class="btn lg start">📷 Start camera</button><select class="select dev" style="max-width:280px" hidden></select><label class="check mir" hidden><input type="checkbox" checked> Mirror</label></div>
+    root.innerHTML = `<div class="stack"><div class="btn-row"><button class="btn lg start">📷 Start camera</button><select class="select dev" style="max-width:280px" aria-label="Camera" hidden></select><label class="check mir" hidden><input type="checkbox" checked> Mirror</label></div>
       <div class="err"></div><div class="grid-2" style="align-items:start"><div class="stack"><video class="v" autoplay muted playsinline style="width:100%;border-radius:12px;background:#000;transform:scaleX(-1)" hidden></video>
       <div class="btn-row act" hidden><button class="btn snap">📸 Take photo</button><button class="btn secondary rec">⏺ Record clip</button><button class="btn ghost off">Stop camera</button></div></div>
       <div class="stack"><div class="results info"></div><div class="status"></div></div></div><div class="shots thumbs"></div></div>`;
@@ -470,7 +470,7 @@
 
   Tools.define('mic-test', root => {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return noMedia(root);
-    root.innerHTML = `<div class="stack"><div class="btn-row"><button class="btn lg start">🎤 Start mic test</button><select class="select dev" style="max-width:300px" hidden></select></div><div class="err"></div>
+    root.innerHTML = `<div class="stack"><div class="btn-row"><button class="btn lg start">🎤 Start mic test</button><select class="select dev" style="max-width:300px" aria-label="Microphone" hidden></select></div><div class="err"></div>
       <div class="live stack" hidden><div class="notice verdict">Say something…</div><div class="meter"><i class="lvl"></i></div><canvas class="wave" style="width:100%;height:110px;background:var(--bg);border:1px solid var(--border);border-radius:10px"></canvas>
       <div class="results info"></div><div class="btn-row"><button class="btn secondary rec">⏺ Record 5-second sample</button><button class="btn ghost off">Stop test</button></div><div class="play"></div></div></div>`;
     const $ = UI.q(root);
@@ -503,7 +503,7 @@
     const synth = window.speechSynthesis;
     if (!synth) return noMedia(root);
     root.innerHTML = `<div class="stack"><textarea class="textarea txt" style="min-height:200px" placeholder="Type or paste the text you want to hear…">Welcome! This free text to speech tool reads your text aloud using the voices built into your device. Try a different voice, speed or pitch below.</textarea>
-      <div class="row"><div class="field small"><label>Language</label><select class="select lang"></select></div><div class="field grow"><label>Voice</label><select class="select voice"></select></div></div>
+      <div class="row"><div class="field small"><label>Language</label><select aria-label="Language" class="select lang"></select></div><div class="field grow"><label>Voice</label><select aria-label="Voice" class="select voice"></select></div></div>
       <div class="row opts"></div>
       <div class="btn-row"><button class="btn lg play">▶ Speak</button><button class="btn secondary pause">⏸ Pause</button><button class="btn ghost stop">⏹ Stop</button><span class="small muted st"></span></div>
       <p class="small muted">Voices come from your device and browser — Chrome and Edge offer the most natural online voices. Tip: on Windows, Edge's "Natural" voices sound the best.</p></div>`;
@@ -553,7 +553,7 @@
   Tools.define('speech-to-text', root => {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) { root.innerHTML = '<div class="notice warn">Voice typing is not supported in this browser. Please open this page in <strong>Google Chrome</strong>, <strong>Microsoft Edge</strong> or <strong>Safari</strong>.</div>'; return; }
-    root.innerHTML = `<div class="stack"><div class="row"><div class="field"><label>Language</label><select class="select lang">${STT_LANGS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></div>
+    root.innerHTML = `<div class="stack"><div class="row"><div class="field"><label>Language</label><select aria-label="Language" class="select lang">${STT_LANGS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></div>
       <div class="field" style="flex:0 0 auto"><label>&nbsp;</label><button class="btn lg mic">🎙️ Start listening</button></div></div>
       <div class="notice small st">Click "Start listening" and allow microphone access. Say "comma", "period", "question mark" or "new line" to add punctuation (English).</div>
       <textarea class="textarea out-t" dir="auto" style="min-height:240px" placeholder="Your words will appear here…"></textarea><div class="small muted interim" style="min-height:1.4em;font-style:italic"></div>

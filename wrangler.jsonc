@@ -3,6 +3,8 @@
 {
   "name": "webtoolnest",
   "compatibility_date": "2026-10-01",
+  // Serve only on the custom domains set in the dashboard (www.webtoolnest.com): no duplicate copy on *.workers.dev.
+  "workers_dev": false,
   "assets": {
     "directory": "./site",
     "html_handling": "auto-trailing-slash",

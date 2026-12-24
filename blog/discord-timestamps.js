@@ -1,6 +1,6 @@
 module.exports = {
   title: "Discord Timestamps: How to Show a Time in Everyone's Time Zone",
-  desc: 'Discord timestamps like <t:1767225600:F> show every member an event time in their own time zone. All 7 formats with examples, and how to make one in seconds.',
+  desc: 'Make a Discord timestamp in seconds: all 7 formats with examples, live countdowns, a free generator that writes the code, and fixes for common mistakes.',
   date: '2026-10-26',
   tools: ['discord-timestamp-generator', 'unix-timestamp-converter', 'time-zone-converter'],
   faq: [

@@ -20,7 +20,7 @@
     }
   }
   Tools.define('json-formatter', root => {
-    root.innerHTML = `<div class="stack"><div class="row" style="align-items:flex-end"><div class="field small"><label>Indent</label><select class="select ind"><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="tab">Tab</option></select></div><label class="check"><input type="checkbox" class="sk"> Sort keys</label>
+    root.innerHTML = `<div class="stack"><div class="row" style="align-items:flex-end"><div class="field small"><label>Indent</label><select aria-label="Indent" class="select ind"><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="tab">Tab</option></select></div><label class="check"><input type="checkbox" class="sk"> Sort keys</label>
       <div class="btn-row"><button class="btn fmt">Format / Beautify</button><button class="btn secondary min">Minify</button><button class="btn ghost tree">🌳 Tree view</button><button class="btn ghost cp">📋 Copy</button><button class="btn ghost dl">⬇ Download</button></div></div>
       <textarea class="textarea mono io" style="min-height:340px" spellcheck="false">{"name":"WebToolNest","tools":150,"free":true,"categories":["PDF","Image","Video"],"owner":{"country":"Pakistan","since":2026}}</textarea><div class="msg"></div><div class="tv card-sub mono small" hidden style="max-height:420px;overflow:auto"></div></div>`;
     const $ = UI.q(root), io = $('.io');
@@ -197,7 +197,7 @@ Sales: sales.team+pk@company.co.uk — not an email: test@@bad</textarea></div>
   });
 
   Tools.define('color-palette-generator', root => {
-    root.innerHTML = `<div class="stack"><div class="row" style="align-items:flex-end"><div class="field small"><label>Base color</label><input type="color" class="base" value="#0ea5e9"></div><div class="field"><label>Harmony</label><select class="select mode"><option value="analogous">Analogous</option><option value="complementary">Complementary</option><option value="split">Split complementary</option><option value="triadic">Triadic</option><option value="tetradic">Tetradic</option><option value="mono">Monochromatic</option><option value="random">Random</option></select></div><button class="btn go">🎲 Generate</button></div>
+    root.innerHTML = `<div class="stack"><div class="row" style="align-items:flex-end"><div class="field small"><label>Base color</label><input type="color" class="base" value="#0ea5e9"></div><div class="field"><label>Harmony</label><select aria-label="Harmony" class="select mode"><option value="analogous">Analogous</option><option value="complementary">Complementary</option><option value="split">Split complementary</option><option value="triadic">Triadic</option><option value="tetradic">Tetradic</option><option value="mono">Monochromatic</option><option value="random">Random</option></select></div><button class="btn go">🎲 Generate</button></div>
       <div class="pal" style="display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-radius:16px;overflow:hidden;min-height:220px"></div><div class="small muted">Click a color to copy it · 🔒 lock colors you like · press <kbd>Space</kbd> to generate</div><div class="field"><label>CSS variables</label><pre class="out-box css"></pre></div><div class="btn-row"><button class="btn ghost cpall">📋 Copy HEX list</button><button class="btn ghost cpcss">📋 Copy CSS</button></div></div>`;
     const $ = UI.q(root);
     let cols = [], locked = [false, false, false, false, false];

@@ -436,7 +436,7 @@
     const saved = UI.store.get('qibla', null);
     let lat = saved ? saved.lat : 24.8607, lon = saved ? saved.lon : 67.0011, place = saved ? saved.place : 'Karachi, Pakistan', heading = null, listening = false;
     root.innerHTML = `<div class="stack">
-      <div class="row"><div class="field grow"><label>City</label><select class="select city"><option value="">— Choose a city —</option>${CITIES.map((c, i) => `<option value="${i}">${esc(c[0])}</option>`).join('')}</select></div>
+      <div class="row"><div class="field grow"><label>City</label><select aria-label="City" class="select city"><option value="">— Choose a city —</option>${CITIES.map((c, i) => `<option value="${i}">${esc(c[0])}</option>`).join('')}</select></div>
         <div class="field" style="justify-content:flex-end"><button class="btn secondary loc">📍 Use my location</button></div></div>
       <div class="row"><div class="field"><label>Latitude</label><input class="input lat" type="number" step="any"></div><div class="field"><label>Longitude</label><input class="input lon" type="number" step="any"></div></div>
       <div class="err"></div>
@@ -653,7 +653,7 @@
     };
     function drawMap() {
       const head = opts.get().head, cols = (rows[0] || []).map((h, i) => head ? (String(h).trim() || `Column ${i + 1}`) : `Column ${i + 1} (e.g. ${String(rows[0][i]).slice(0, 18)})`);
-      $('.mapbox').innerHTML = `<strong>Match your columns</strong><div class="row">${VC_FIELDS.map(([id, label]) => `<div class="field"><label>${label}</label><select class="select" data-f="${id}"><option value="">— not used —</option>${cols.map((c, i) => `<option value="${i}"${map[id] === i ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select></div>`).join('')}</div>`;
+      $('.mapbox').innerHTML = `<strong>Match your columns</strong><div class="row">${VC_FIELDS.map(([id, label]) => `<div class="field"><label>${label}</label><select aria-label="${label}" class="select" data-f="${id}"><option value="">— not used —</option>${cols.map((c, i) => `<option value="${i}"${map[id] === i ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select></div>`).join('')}</div>`;
       $('.mapbox').querySelectorAll('select').forEach(s => s.onchange = () => { if (s.value === '') delete map[s.dataset.f]; else map[s.dataset.f] = +s.value; preview(); });
       $('.zipb').hidden = false; preview();
     }
@@ -896,7 +896,7 @@ ${g.lines.map(l => o.asRoute ? `<rte><name>${xmlEsc(l.name)}</name>${l.pts.map(q
       <div class="row man" hidden>
         <div class="field"><label>Latitude (north +, south −)</label><input class="input lat" type="number" step="0.01" placeholder="e.g. 31.55"></div>
         <div class="field"><label>Longitude (east +, west −)</label><input class="input lon" type="number" step="0.01" placeholder="e.g. 74.34"></div>
-        <div class="field"><label>Time zone</label><select class="select tz">${(Intl.supportedValuesOf ? Intl.supportedValuesOf('timeZone') : ['UTC']).map(z => `<option${z === (Intl.DateTimeFormat().resolvedOptions().timeZone) ? ' selected' : ''}>${esc(z)}</option>`).join('')}</select></div>
+        <div class="field"><label>Time zone</label><select aria-label="Time zone" class="select tz">${(Intl.supportedValuesOf ? Intl.supportedValuesOf('timeZone') : ['UTC']).map(z => `<option${z === (Intl.DateTimeFormat().resolvedOptions().timeZone) ? ' selected' : ''}>${esc(z)}</option>`).join('')}</select></div>
       </div>
       <div class="btn-row"><button class="btn lg go">✨ Find my Sun, Moon & Rising</button></div>
       <div class="err"></div><div class="out"></div></div>`;

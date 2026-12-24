@@ -158,10 +158,11 @@ function header() {
 }
 
 function footer(scripts = '') {
+  // Footer links go only to pages that are in search; hidden (noindex) tools stay reachable from their category page.
   const cols = CATEGORIES.map(c => {
-    const list = TOOLS.filter(t => t.cat === c.id && !t.of).slice(0, 6)
+    const list = TOOLS.filter(t => t.cat === c.id && !t.of && !NOINDEX.has(t.slug)).slice(0, 6)
       .map(t => `<li><a href="${BASE}${t.slug}">${esc(t.name)}</a></li>`).join('');
-    return `<div><h4><a href="${BASE}${c.slug}">${esc(c.name)}</a></h4><ul>${list}</ul></div>`;
+    return `<div><p class="footer-h"><a href="${BASE}${c.slug}">${esc(c.name)}</a></p><ul>${list}</ul></div>`;
   }).join('');
   return `<footer class="site-footer">
   <div class="container">
@@ -238,12 +239,13 @@ const boostLinks = {};
 for (const [target, [anchor, sources]] of Object.entries(BOOST)) for (const s of sources) (boostLinks[s] = boostLinks[s] || []).push([target, anchor]);
 
 // Calculators other sites may embed in an iframe (/embed/<slug>). The visible credit link under the
-// iframe in the copied code is what earns the backlink. Embed pages are noindex and kept out of the sitemap.
+// iframe in the copied code is what earns the backlink. Its anchor is the brand name, not a keyword: Google's link
+// spam policy names keyword-rich links in widgets. Embed pages are noindex and kept out of the sitemap.
 const EMBED_CATS = ['student', 'finance', 'health', 'pet', 'home', 'math', 'time', 'text'];
 const NO_EMBED = ['resume-builder', 'ats-resume-checker', 'text-to-handwriting', 'online-notepad'];
 const embeddable = t => !t.of && EMBED_CATS.includes(t.cat) && !NO_EMBED.includes(t.slug);
 const embedCode = t => `<iframe src="${SITE}/embed/${t.slug}" title="${esc(t.name)}" width="100%" height="620" style="border:1px solid #e5e7eb;border-radius:12px;max-width:760px" loading="lazy"></iframe>
-<p style="font-size:13px;margin:6px 0 0"><a href="${abs(t.slug + '.html')}">${esc(t.name)}</a> by ${esc(config.name)}</p>`;
+<p style="font-size:13px;margin:6px 0 0">${esc(t.name)} by <a href="${abs(t.slug + '.html')}">${esc(config.name)}</a></p>`;
 
 const pages = [];
 function write(file, html) {
@@ -378,7 +380,9 @@ ${pet ? `  <section class="home-section" id="dogs"><div class="section-head"><h2
 }
 
 {
-  const popular = TOOLS.filter(t => t.popular);
+  // The home page links only to pages that are in search. Hidden (noindex) tools are still listed on their
+  // category page ("View all") and found by both search boxes, which search every tool.
+  const popular = TOOLS.filter(t => t.popular && !NOINDEX.has(t.slug));
   const desc = `${COUNT}+ free online tools in one place: PDF converter, image compressor, video converter, CGPA calculator, ATS resume checker, QR code generator and more. No sign-up, works in your browser.`;
   write('index.html', head({
     title: `${config.name}.com – ${COUNT}+ Free Online Tools: PDF, Image, Video, Calculators`, desc, file: 'index.html',
@@ -406,8 +410,8 @@ ${pet ? `  <section class="home-section" id="dogs"><div class="section-head"><h2
       <div class="tool-grid">${popular.map(card).join('')}</div>
     </section>
     ${CATEGORIES.map(c => `<section class="home-section" id="${c.id}" data-section>
-      <div class="section-head"><h2>${c.icon} ${esc(c.name)}</h2><a href="${BASE}${c.slug}">View all →</a></div>
-      <div class="tool-grid">${TOOLS.filter(t => t.cat === c.id).map(card).join('')}</div>
+      <div class="section-head"><h2>${c.icon} ${esc(c.name)}</h2><a href="${BASE}${c.slug}">View all ${TOOLS.filter(t => t.cat === c.id).length} →</a></div>
+      <div class="tool-grid">${TOOLS.filter(t => t.cat === c.id && !NOINDEX.has(t.slug)).map(card).join('')}</div>
     </section>`).join('\n')}${POSTS.length ? `
     <section class="home-section" id="guides">
       <div class="section-head"><h2>📝 Latest guides</h2><a href="${BASE}blog">All ${POSTS.length} guides →</a></div>

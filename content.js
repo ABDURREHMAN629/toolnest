@@ -290,15 +290,49 @@ module.exports = {
       <h2>ThinkPad, IdeaPad and Legion differences</h2>
       <ul>
         <li><strong>Fn and Ctrl.</strong> Classic ThinkPads put Fn in the corner. You can swap the two in the BIOS setup or in Lenovo Vantage (<strong>Fn and Ctrl Key Swap</strong>). ThinkPads released from 2024 onward ship with Ctrl in the corner instead — the test still works, because keys light up by the signal they send, not by position.</li>
-        <li><strong>FnLock.</strong> <kbd>Fn</kbd> + <kbd>Esc</kbd> toggles it; the small light on the Esc key shows when it is on. IdeaPads have the same setting in the BIOS as <strong>HotKey Mode</strong>.</li>
+        <li><strong>FnLock.</strong> <kbd>Fn</kbd> + <kbd>Esc</kbd> toggles it; the small light on the Esc key shows when it is on. With the light on, the top row sends F1–F12. With it off, the same keys change volume, brightness and so on, and F1–F12 only light up here while you hold <kbd>Fn</kbd>. IdeaPads have the same setting in the BIOS as <strong>HotKey Mode</strong>; on a few models, such as the Yoga 910, <a href="https://support.lenovo.com/us/en/solutions/ht103044" target="_blank" rel="noopener">it is in Lenovo Vantage instead</a>.</li>
         <li><strong>Backlight.</strong> <kbd>Fn</kbd> + <kbd>Space</kbd> steps through off, dim and bright on backlit models.</li>
         <li><strong>TrackPoint.</strong> The red pointing stick and the three buttons under the space bar are mouse controls, so they never appear in a keyboard test.</li>
-        <li><strong>Legion.</strong> <kbd>Fn</kbd> + <kbd>Q</kbd> switches the performance mode. Only the Q is visible to the browser.</li>
+        <li><strong>Fn + letter shortcuts.</strong> Holding <kbd>Fn</kbd> turns some letters into other keys. On ThinkPads, <kbd>Fn</kbd> + <kbd>B</kbd> is Break, <kbd>P</kbd> is Pause, <kbd>S</kbd> is SysRq and <kbd>K</kbd> is Scroll Lock. On Legion and LOQ laptops, <kbd>Fn</kbd> + <kbd>Q</kbd> switches the performance mode. The laptop sends a different command, so the letter stays grey: let go of Fn when you test letters.</li>
       </ul>
+      <h2>Model-by-model notes</h2>
+      <p>The test works the same way on every Lenovo laptop, but each family has its own quirks. Find yours below before you decide a key is broken.</p>
+      <h3>Lenovo ThinkPad</h3>
+      <ul>
+        <li>If F1–F12 stay grey, look at the light on Esc: they only send F-key signals while FnLock is on, or while you hold <kbd>Fn</kbd>.</li>
+        <li>Most ThinkPad keyboards are spill-resistant and drain liquid out through the bottom. After a spill, shut down and let the laptop dry completely before you test.</li>
+        <li>If the laptop freezes so that no key works and the power button does nothing, unplug the charger, push a straightened paper clip into the <strong>emergency-reset hole</strong> on the bottom, then reconnect power and turn it on. Many newer ThinkPads have this hole.</li>
+      </ul>
+      <h3>Lenovo IdeaPad</h3>
+      <ul>
+        <li>To reach the BIOS (for example to change HotKey Mode), shut the laptop down and press the <strong>Novo button</strong>: a tiny button or pinhole, usually on the side, that you press with a paper clip. Then choose BIOS Setup. ThinkPads don't have one.</li>
+        <li>15″ and 16″ IdeaPads usually have a number pad. Tick <strong>Numeric keypad</strong>, turn on Num Lock and press every key on it.</li>
+        <li>IdeaPad Flex models fold into a tablet, so the Yoga notes below apply to them too.</li>
+      </ul>
+      <h3>Lenovo Legion and LOQ</h3>
+      <ul>
+        <li>Most 15″ and 16″ Legion and LOQ laptops have a full number pad, so tick <strong>Numeric keypad</strong>.</li>
+        <li><kbd>Fn</kbd> + <kbd>Q</kbd> cycles Quiet, Balance and Performance modes, and on some models <kbd>Fn</kbd> + <kbd>R</kbd> changes the screen refresh rate. Neither letter lights up while Fn is held.</li>
+        <li>Gaming wears out W, A, S, D, the space bar and the arrow keys first, so press each of them several times.</li>
+        <li>If the RGB lighting misbehaves but every key turns green here, the keys themselves are fine; the fault is in the lighting or its software.</li>
+      </ul>
+      <h3>Lenovo Yoga</h3>
+      <ul>
+        <li>On Yoga 2-in-1s the keyboard and touchpad turn off on purpose when you fold the screen back into stand, tent or tablet mode (<a href="https://download.lenovo.com/pccbbs/pubs/yoga_c740_14iml_15iml/html_en/en/YOGA_modes.html" target="_blank" rel="noopener">Lenovo's guide to Yoga modes</a>). Open the screen to laptop mode before you test. ThinkPad 2-in-1s such as the X1 Yoga work the same way.</li>
+        <li>Yoga Slim and Yoga Pro models are ordinary laptops that don't fold back, so this does not apply to them.</li>
+      </ul>
+      <h3>Lenovo ThinkBook</h3>
+      <ul>
+        <li>FnLock works as on ThinkPads: <kbd>Fn</kbd> + <kbd>Esc</kbd>, with a light on the Esc key.</li>
+        <li>Some ThinkBooks have Microsoft Teams keys in the top row for answering and ending calls. Like the other top-row hotkeys, they only register as F keys here with FnLock on or Fn held.</li>
+        <li>15″ and 16″ ThinkBooks usually have a number pad. Tick <strong>Numeric keypad</strong> to test it.</li>
+      </ul>
+      <h3>Lenovo Chromebook</h3>
+      <p>Lenovo Chromebooks, such as the IdeaPad Flex and Duet Chromebooks, have the ChromeOS keyboard. There is a Search key where Caps Lock usually sits, and browser keys (back, refresh, full screen) in place of F1–F12, so those keys stay grey on this page even when they work. To test them, open the <strong>Diagnostics</strong> app from the ChromeOS launcher and choose <strong>Input</strong>.</p>
       <h2>Run Lenovo's hardware check</h2>
       <ul>
         <li>In Windows, open <strong>Lenovo Vantage</strong> and run <strong>Hardware Scan</strong>.</li>
-        <li>On many ThinkPads you can also press <kbd>F10</kbd> during startup to open <strong>Lenovo Diagnostics</strong>, which tests the keyboard before Windows loads.</li>
+        <li>On many ThinkPads, connect the charger, turn the laptop on and press <kbd>F10</kbd> straight away to open the <a href="https://download.lenovo.com/manual/thinkpad_t14g5_t16g3_p14sg5/ug/html_en/en/UEFI_Diagnostics_tool_(task).html" target="_blank" rel="noopener">UEFI Diagnostics tool</a>, then choose <strong>Keyboard</strong> and run the <strong>Key Test</strong>, which checks every key before Windows loads. On IdeaPad and Yoga models that include the tool, <a href="https://download.lenovo.com/pccbbs/thinkvantage_en/userguide_uefi_v04.08.000.pdf" target="_blank" rel="noopener">Lenovo's diagnostics guide</a> gives <kbd>F11</kbd> instead.</li>
       </ul>
       <p>If a key fails in both places it is a hardware fault. ThinkPad keyboards are sold as separate replacement parts for most T, L and E series models.</p>`,
 

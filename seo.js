@@ -282,6 +282,8 @@ const FAQ = {
     ['Why is the Fn key in the corner on my ThinkPad?', 'ThinkPads traditionally put Fn left of Ctrl. You can swap them in the BIOS setup or in Lenovo Vantage (Fn and Ctrl Key Swap). ThinkPads released from 2024 onward ship with Ctrl in the corner.'],
     ['How do I turn on the ThinkPad keyboard backlight?', 'Press Fn + Space. Each press steps through off, dim and bright on models that have a backlit keyboard.'],
     ['Do the red TrackPoint and its buttons show up in this test?', 'No. The TrackPoint and the three buttons under the space bar are mouse controls, so a keyboard test does not see them.'],
+    ['Why do F1–F12 stay grey on my Lenovo laptop?', 'The top row is set to hotkeys such as volume and brightness. Press Fn + Esc to turn on FnLock (the light on Esc comes on) and try again, or hold Fn while you press each key. On IdeaPads the same setting is called HotKey Mode in the BIOS.'],
+    ['Why did the keyboard on my Lenovo Yoga stop working?', 'Yoga 2-in-1s turn off the keyboard and touchpad on purpose when the screen is folded back into stand, tent or tablet mode. Open the screen to laptop mode and test again. If keys are still dead, run Hardware Scan in Lenovo Vantage.'],
   ],
   'asus-keyboard-test': [
     ['Why does my ASUS touchpad NumberPad not show up?', 'NumberPad is part of the touchpad, not the keyboard. Turn it on with the icon in the top corner of the touchpad and type digits into any text field to check it.'],

@@ -136,7 +136,7 @@
       compute(v) {
         if (!(v.w > 0)) return null;
         const kg = v.sys === 'us' ? v.w * 0.45359237 : v.w, ml = kg * 35 + (v.ex || 0) * 12 + (v.hot ? 500 : 0);
-        return { results: [{ k: 'Drink about', v: v.sys === 'us' ? `${fmt(ml / 29.5735, 0)} oz` : `${(ml / 1000).toFixed(1)} litres`, main: true, s: 'per day, from all drinks and food' }, { k: 'Glasses (250 ml)', v: Math.ceil(ml / 250) }, { k: 'Bottles (500 ml)', v: (ml / 500).toFixed(1) }], note: 'General guidance for healthy adults. Needs vary with health conditions, pregnancy and medication — ask your doctor if unsure.' };
+        return { results: [{ k: 'Drink about', v: v.sys === 'us' ? `${fmt(ml / 29.5735, 0)} oz` : `${(ml / 1000).toFixed(1)} litres`, main: true, s: 'per day from drinks — food supplies roughly another 20% of your water' }, { k: 'Glasses (250 ml)', v: Math.ceil(ml / 250) }, { k: 'Bottles (500 ml)', v: (ml / 500).toFixed(1) }], note: 'General guidance for healthy adults. Needs vary with health conditions, pregnancy and medication — ask your doctor if unsure.' };
       },
     });
   });

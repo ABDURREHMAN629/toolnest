@@ -367,7 +367,7 @@ const FAQ = {
   ],
   'sleep-calculator': [
     ["What time should I go to bed to wake up at 6 AM?", "Around 10:15 PM for five full cycles (7.5 hours), or 8:45 PM for six cycles (9 hours). Both include about 15 minutes to fall asleep."],
-    ["Is a sleep cycle always 90 minutes?", "No. 90 minutes is an average. Cycles range from about 70 to 120 minutes and tend to get longer later in the night, so treat the times as a starting point."],
+    ["Is a sleep cycle always 90 minutes?", "No. 90 minutes is an average: the US National Heart, Lung, and Blood Institute says a full cycle takes 80–100 minutes and repeats four to six times a night, so treat the times as a starting point."],
     ["Why does the calculator add time to fall asleep?", "Most people take 10–20 minutes to fall asleep. Adding it means the cycles start when you actually drift off, not when you get into bed. You can change it to match yourself."],
   ],
   'find-and-replace': [
@@ -426,17 +426,17 @@ const FAQ = {
     ["At what age is a cat considered a senior?","Vets usually treat cats as seniors from about 10–11 years old, which is roughly 56–60 in human years."],
   ],
   'dog-pregnancy-calculator': [
-    ["How long is a dog pregnant?","About 63 days, or 9 weeks. Counted from the mating date it can be anywhere from 58 to 68 days; counted from ovulation it is very close to 63 days."],
+    ["How long is a dog pregnant?","About 63 days, or 9 weeks. Counted from the mating date it can be anywhere from 58 to 72 days; counted from ovulation it is very close to 63 days."],
     ["How can I tell if my dog is pregnant?","Early on there are few signs. A vet can confirm pregnancy by ultrasound from about day 25, by feeling the belly around days 28–35, or with a relaxin blood test from about day 28."],
-    ["How do I know when my dog is about to give birth?","Her rectal temperature drops below 99 °F (37.2 °C) about 12–24 hours before labour. She may also stop eating, pant, shiver, dig and nest."],
+    ["How do I know when my dog is about to give birth?","Her rectal temperature drops to about 98–100 °F (36.7–37.8 °C), usually 8–24 hours before labour. She may also stop eating, pant, shiver, dig and nest."],
   ],
   'cat-pregnancy-calculator': [
-    ["How long is a cat pregnant?","About 63–67 days, or roughly 9 weeks. Anything from 61 to 72 days can be normal."],
+    ["How long is a cat pregnant?","About 65 days on average, just over 9 weeks, counted from mating; most cats give birth between day 64 and day 66. Kittens born before about day 60 are often too premature to survive, and a cat past day 72 should see a vet."],
     ["How soon can you tell a cat is pregnant?","The nipples usually turn pink and swell around days 15–18. A vet can confirm the pregnancy by ultrasound from about day 20."],
     ["How many kittens do cats usually have?","Most litters have 4–6 kittens. First-time and young mothers often have smaller litters. An X-ray after about day 45 can count them."],
   ],
   'dog-chocolate-toxicity-calculator': [
-    ["How much chocolate can kill a dog?","Severe, life-threatening poisoning starts at about 60 mg of theobromine per kg. For a 20 lb dog that is roughly 2 oz of 70% dark chocolate or just over 1 oz of baking chocolate — but much smaller amounts can make a dog ill, so call a vet whatever the amount."],
+    ["How much chocolate can kill a dog?","Severe, life-threatening poisoning starts at about 60 mg of theobromine and caffeine per kg. For a 20 lb dog that is roughly 1¾ oz (50 g) of 70% dark chocolate or just over 1 oz (35 g) of baking chocolate — but much smaller amounts can make a dog ill, so call a vet whatever the amount."],
     ["My dog ate chocolate but seems fine. Should I wait?","No. Signs often take 6–12 hours to appear, and treatment such as making the dog vomit only works in the first hours. Call your vet or a pet poison helpline as soon as you know."],
     ["Is white chocolate safe for dogs?","It contains almost no theobromine, so poisoning is very unlikely. But the fat and sugar can still cause vomiting, diarrhoea or pancreatitis, so it is not a safe treat."],
   ],
@@ -456,8 +456,8 @@ const FAQ = {
     ["Why is my dog drinking so much water?","Heat, exercise and salty food are common harmless reasons. If it continues, it can be a sign of diabetes, kidney disease, Cushing’s disease or infection, so see your vet."],
   ],
   'cat-water-intake-calculator': [
-    ["How much water should a cat drink a day?","In total about 40–60 ml per kg of body weight — roughly 6–9 fl oz (180–270 ml) for a 10 lb cat. Wet food supplies much of that, so a cat on canned food may drink only a little from the bowl."],
-    ["How much water is too much for a cat?","More than about 100 ml per kg a day, counting the water in food, is called polydipsia. It is a common sign of kidney disease, hyperthyroidism or diabetes and is worth a vet visit."],
+    ["How much water should a cat drink a day?","In total about 45–65 ml per kg of body weight — roughly 7–10 fl oz (200–300 ml) for a 10 lb cat. Wet food supplies much of that, so a cat on canned food may drink only a little from the bowl."],
+    ["How much water is too much for a cat?","Healthy cats rarely drink more than about 45 ml per kg a day from the bowl. More than about 100 ml per kg a day, counting the water in food, is called polydipsia. It is a common sign of kidney disease, hyperthyroidism or diabetes and is worth a vet visit."],
     ["How can I get my cat to drink more water?","Feed more wet food, add a little water to meals, try a cat fountain, and put several wide, shallow bowls away from the food and litter box."],
   ],
   'dog-heat-cycle-calculator': [
@@ -476,7 +476,7 @@ const FAQ = {
     ["When do cats stop growing?","Most domestic cats reach adult size around 12 months. Large breeds such as Maine Coons and Ragdolls keep growing until 3–4 years old."],
   ],
   'rabbit-food-calculator': [
-    ["How much should I feed my rabbit a day?","Unlimited grass hay, at least 1 packed cup of leafy greens per 2 lb of body weight, 1/8–1/4 cup of pellets for rabbits up to 6 lb (1/4–1/2 cup for 6–10 lb), and no more than 1 tablespoon of fruit per 2 lb."],
+    ["How much should I feed my rabbit a day?","Unlimited grass hay, at least 2 cups of chopped leafy greens per 6 lb of body weight, about 1/4 cup of pellets per 6 lb (1/8–1/4 cup for rabbits up to 6 lb, 1/4–1/2 cup for 6–10 lb), and no more than about 1 teaspoon of fruit per 2 lb."],
     ["How many pellets should a rabbit eat?","Adult rabbits need only a small amount: about 1/8–1/4 cup a day for a 5 lb rabbit. Rabbits under 7 months can have unlimited alfalfa pellets."],
     ["What percentage of a rabbit's diet should be hay?","About 80–85%. Hay keeps a rabbit's teeth worn down and its gut moving, so it should always be available."],
   ],
@@ -486,12 +486,12 @@ const FAQ = {
     ["Can I encapsulate a crawl space myself?","Yes, if the space is dry and accessible. Materials for a typical crawl space cost a few hundred to a couple of thousand dollars; a dehumidifier and any drainage work are best left to a pro."],
   ],
   'mold-remediation-cost-calculator': [
-    ["How much does mold remediation cost?","The average job costs about $2,200, with professionals charging around $10–$25 per square foot. Whole-house remediation can reach $10,000–$30,000."],
+    ["How much does mold remediation cost?","The average job costs about $2,300, with professionals charging around $10–$25 per square foot. Whole-house remediation can reach $10,000–$30,000."],
     ["Can I remove mold myself?","The US EPA says areas under about 10 square feet can usually be cleaned by the homeowner with detergent and water and protective gear. Larger areas, mold inside walls or in HVAC ducts need a professional."],
     ["Does insurance cover mold removal?","Homeowners insurance often covers mold caused by a sudden covered event such as a burst pipe, but usually not mold from long-term leaks, humidity or poor maintenance."],
   ],
   'foundation-repair-cost-calculator': [
-    ["How much does foundation repair cost?","The national average is about $5,000, and most repairs fall between $2,200 and $8,100. Small crack repairs can be a few hundred dollars; major piering jobs can exceed $20,000."],
+    ["How much does foundation repair cost?","The national average is about $5,100, and most repairs fall between $2,200 and $8,100. Small crack repairs can be a few hundred dollars; major piering jobs can exceed $20,000."],
     ["How much does a foundation pier cost?","Usually $1,000–$3,000 per pier installed, depending on the type (concrete, steel push or helical) and the soil."],
     ["When is a foundation crack serious?","Hairline cracks that are not growing are usually cosmetic. Cracks wider than 1/4 in, stair-step cracks in block walls, horizontal cracks, or cracks with sticking doors and sloping floors need a professional look."],
   ],
@@ -501,12 +501,12 @@ const FAQ = {
     ["How much should vapor barrier seams overlap?","Lap seams at least 6 in under concrete slabs and about 12 in in crawl spaces, then seal them with seam tape."],
   ],
   'basement-waterproofing-cost-calculator': [
-    ["How much does basement waterproofing cost?","Most homeowners pay $2,500–$10,000. Interior sealants cost $3–$9 per sq ft of wall, interior drainage systems $40–$100 per linear foot plus a sump pump, and exterior excavation $80–$200 per linear foot."],
+    ["How much does basement waterproofing cost?","Interior waterproofing for a whole basement usually costs about $6,000–$12,000 and exterior waterproofing about $10,000–$18,000; fixing one or two walls costs less. Interior sealants cost $3–$9 per sq ft of wall, interior drainage systems $40–$100 per linear foot plus a sump pump, and exterior excavation $70–$150 per linear foot."],
     ["Is interior or exterior basement waterproofing better?","Exterior waterproofing stops water before it reaches the wall but needs digging down to the footings, so it costs the most. Interior drainage handles water that has already come through and is the most common fix. Sealants only stop dampness."],
     ["Can I waterproof a basement myself?","You can apply sealant to damp walls, extend downspouts and regrade soil away from the house. Drainage systems and exterior membranes need excavation, concrete cutting and a sump pump, so most people hire a contractor."],
   ],
   'french-drain-cost-calculator': [
-    ["How much does a French drain cost per foot?","Yard drains usually cost $15–$35 per foot installed, drains along the foundation $25–$60, and interior basement drains $40–$100 per foot."],
+    ["How much does a French drain cost per foot?","Yard drains usually cost $10–$35 per foot installed, drains along the foundation $30–$90, and interior basement drains $40–$100 per foot."],
     ["How much gravel do I need for a French drain?","Multiply the trench length × width × depth (in feet), subtract the space taken by the pipe and divide by 27 for cubic yards. A 50 ft trench 12 in wide and 18 in deep with 4 in of soil on top needs about 2 cu yd, roughly 2.8 tons."],
     ["How deep should a French drain be?","Most yard French drains are 18–24 in deep and 6–12 in wide, sloped at least 1% (1 in every 8 ft) toward the outlet."],
   ],

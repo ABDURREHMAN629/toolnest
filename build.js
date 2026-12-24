@@ -28,6 +28,7 @@ const withLinks = (slug, html) => {
   return i > -1 ? html.slice(0, i).replace(/\s*$/, '') + p + '\n      ' + html.slice(i) : html + p;
 };
 const { TITLES, FAQ, NOINDEX } = require('./seo.js');
+const SOURCES = require('./sources.js');
 // Blog articles: one module per post in ./blog — the file name is the URL slug (blog/<slug>.js → /blog/<slug>).
 const BLOG_DIR = path.join(__dirname, 'blog');
 const POSTS = (fs.existsSync(BLOG_DIR) ? fs.readdirSync(BLOG_DIR).filter(f => f.endsWith('.js')) : [])
@@ -254,6 +255,17 @@ function write(file, html) {
   pages.push(file);
 }
 
+// "Sources" list + "Last reviewed" line for the pages in sources.js. Rendered after the FAQ, outside the guide HTML,
+// so linkmap's withLinks (which looks for the guide's last <p class="small muted">) is not affected.
+const sourcesBlock = slug => {
+  const p = SOURCES.PAGES[slug];
+  if (!p) return '';
+  return `
+      <h2 id="sources">Sources</h2>
+      <ul class="sources small">${p.list.map(x => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)}</a> — ${esc(x.s)}.</li>`).join('')}</ul>
+      <p class="small muted">${p.note ? `${esc(p.note)} ` : ''}Last reviewed: <time datetime="${SOURCES.REVIEWED.iso}">${SOURCES.REVIEWED.label}</time>${owner.name ? ` by <a href="${BASE}about">${esc(owner.name)}</a>` : ''}. Spotted a mistake? <a href="${BASE}contact">Let us know</a>.</p>`;
+};
+
 for (const t of TOOLS) {
   const c = catById[t.cat];
   const base = t.of ? toolBySlug[t.of] : t;
@@ -265,7 +277,7 @@ for (const t of TOOLS) {
   const related = TOOLS.filter(x => x.cat === t.cat && x.slug !== t.slug && !x.of).slice(0, 14);
   const next = (l => { const i = Math.max(0, l.findIndex(x => x.slug === base.slug)); return l.length > 1 ? [1, 2, 3].map(k => l[(i + k) % l.length]).filter((x, k, a) => x.slug !== base.slug && a.indexOf(x) === k) : []; })(zoneTools(t.cat));
   const jsonld = [
-    { '@context': 'https://schema.org', '@type': 'WebApplication', name: t.name, url: abs(file), description: t.desc, applicationCategory: c.id === 'dev' ? 'DeveloperApplication' : 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, ...(owner.name ? { author: { '@type': 'Person', name: owner.name, url: abs('about.html'), sameAs: (owner.links || []).map(l => l[1]) } } : {}) },
+    { '@context': 'https://schema.org', '@type': 'WebApplication', name: t.name, url: abs(file), description: t.desc, applicationCategory: c.id === 'dev' ? 'DeveloperApplication' : 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, ...(owner.name ? { author: { '@type': 'Person', name: owner.name, url: abs('about.html'), sameAs: (owner.links || []).map(l => l[1]) } } : {}), ...(SOURCES.PAGES[t.slug] ? { dateModified: SOURCES.REVIEWED.iso, citation: SOURCES.PAGES[t.slug].list.map(x => ({ '@type': 'CreativeWork', name: x.n, url: x.u })) } : {}) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: abs('index.html') }, { '@type': 'ListItem', position: 2, name: c.name, item: abs(c.slug + '.html') }, { '@type': 'ListItem', position: 3, name: t.name, item: abs(file) }] },
     ...(fq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: fq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []),
   ];
@@ -301,7 +313,7 @@ ${CONTENT[t.slug] ? '' : `      <h2>About this tool</h2>
       <p class="related-guides">📝 <strong>Related guide${g.length > 1 ? 's' : ''}:</strong> ${g.map(p => `<a href="${BASE}blog/${p.slug}">${esc(p.title)}</a>`).join(' · ')}</p>` : '')(postsFor(t.slug, base.slug))}${boostLinks[t.slug] ? `
       <p class="related-guides">🔗 <strong>You may also need:</strong> ${boostLinks[t.slug].map(([s, a]) => `<a href="${BASE}${s}">${esc(a.charAt(0).toUpperCase() + a.slice(1))}</a>`).join(' · ')}</p>` : ''}
 ${fq.length ? `      <h2>Frequently asked questions</h2>
-      <div class="faq">${fq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>` : ''}
+      <div class="faq">${fq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>` : ''}${sourcesBlock(t.slug)}
     </article>
     <aside class="sidebar">
       <h3>More ${esc(c.name)}</h3>

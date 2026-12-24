@@ -25,7 +25,7 @@
         { id: 'liner', label: 'Vapor barrier', type: 'select', value: '12', full: true, options: LINER.map(x => [x[0], x[1]]) },
         { id: 'cond', label: 'Current condition', type: 'select', value: 'damp', full: true, options: [['dry', 'Dry — just needs sealing'], ['damp', 'Damp — musty smell, some condensation'], ['wet', 'Wet — standing water or regular flooding']] },
         { id: 'dehu', label: 'Crawl space dehumidifier', type: 'checkbox', value: true }, { id: 'ins', label: 'Insulate the walls (rigid foam)', type: 'checkbox', value: false },
-        { id: 'clean', label: 'Remove old insulation and debris', type: 'checkbox', value: false }, { id: 'mold', label: 'Mold treatment', type: 'checkbox', value: false },
+        { id: 'clean', label: 'Remove old insulation and debris', type: 'checkbox', value: false }, { id: 'mold', label: 'Mold remediation', type: 'checkbox', value: false },
         { id: 'sump', label: 'Sump pump and drainage', type: 'checkbox', value: false }],
       compute(v) {
         if (!(v.l > 0) || !(v.w > 0)) return null;
@@ -35,7 +35,7 @@
         if (v.dehu) items.push(['Crawl space dehumidifier (installed)', 1200, 3000]);
         if (v.ins) items.push(['Rigid foam wall insulation', wall * 1.5, wall * 3]);
         if (v.clean) items.push(['Remove old insulation and debris', floor * 1, floor * 2]);
-        if (v.mold) items.push(['Mold treatment', 500, 2000]);
+        if (v.mold) items.push(['Mold remediation', 1500, 4000]);
         if (v.sump || v.cond === 'wet') items.push([`Sump pump and drainage${v.sump ? '' : ' (recommended for a wet crawl space)'}`, 1000, 3000]);
         const o = costOut(items);
         return { results: [{ k: 'Estimated total cost', v: range(o.lo, o.hi), main: true, s: `typical: about ${money(o.mid)}` },
@@ -89,14 +89,14 @@
         if (n(v.piers)) items.push([`${n(v.piers)} foundation pier${n(v.piers) > 1 ? 's' : ''}`, 1000 * n(v.piers), 3000 * n(v.piers)]);
         if (v.wall > 0) {
           const cf = v.fix !== 'anchor', k = Math.max(1, Math.ceil(v.wall / (cf ? 5 : 6)));
-          items.push([`${k} ${cf ? 'carbon fiber strap' : 'wall anchor'}${k > 1 ? 's' : ''} for ${fmt(v.wall, 0)} ft of wall`, k * (cf ? 350 : 500), k * (cf ? 1000 : 1500)]);
+          items.push([`${k} ${cf ? 'carbon fiber strap' : 'wall anchor'}${k > 1 ? 's' : ''} for ${fmt(v.wall, 0)} ft of wall`, k * (cf ? 350 : 400), k * (cf ? 1000 : 700)]);
         }
         if (v.slab > 0) items.push([`Lift ${fmt(v.slab, 0)} sq ft of slab`, Math.max(500, v.slab * 3), Math.max(1500, v.slab * 6)]);
         if (!items.length) return '<div class="notice">Enter at least one repair — cracks, piers, a bowing wall or a sunken slab.</div>';
         if (v.eng) items.push(['Structural engineer inspection and report', 300, 1000]);
         const o = costOut(items);
         return { results: [{ k: 'Estimated total cost', v: range(o.lo, o.hi), main: true, s: `typical: about ${money(o.mid)}` },
-          { k: 'National average repair', v: 'about $5,000', s: 'most jobs fall between $2,200 and $8,100' }],
+          { k: 'National average repair', v: 'about $5,100', s: 'most jobs fall between $2,200 and $8,100' }],
           html: o.html + (n(v.piers) > 10 || o.hi > 30000 ? '<div class="notice warn mt">This is a major repair. Get an independent structural engineer to confirm what is needed before signing a contractor’s plan — repair companies sometimes recommend more piers than an engineer would.</div>' : ''),
           note: 'National average prices from 2024–2025 cost guides. Soil, access, permits and foundation type change the price a lot. Hairline cracks under 1/8 in that are not growing are usually cosmetic; wide, stair-step, or growing cracks, sticking doors and sloping floors are the signs to call a pro.' };
       },
@@ -134,7 +134,7 @@
 
   // ---------- Basement waterproofing ----------
   // [id, label, low $, high $, unit] — unit 'wall' = per sq ft of wall treated, 'lf' = per linear ft of wall.
-  const BW = [['seal', 'Interior sealant or waterproof coating (dampness only)', 3, 9, 'wall'], ['drain', 'Interior drainage system (drain tile + sump)', 40, 100, 'lf'], ['ext', 'Exterior excavation and membrane', 80, 200, 'lf']];
+  const BW = [['seal', 'Interior sealant or waterproof coating (dampness only)', 3, 9, 'wall'], ['drain', 'Interior drainage system (drain tile + sump)', 40, 100, 'lf'], ['ext', 'Exterior excavation and membrane', 70, 150, 'lf']];
   Tools.define('basement-waterproofing-cost-calculator', root => {
     UI.calc(root, {
       fields: [unitField, { id: 'l', label: 'Basement length', type: 'number', value: 40 }, { id: 'w', label: 'Basement width', type: 'number', value: 30 },
@@ -155,7 +155,7 @@
         if (c) items.push([`Inject ${c} crack${c > 1 ? 's' : ''}`, 250 * c, 800 * c]);
         if (v.m === 'drain' && v.sump) items.push(['Sump pit and pump (installed)', 1000, 2500]);
         if (v.dehu) items.push(['Whole-basement dehumidifier (installed)', 1200, 2800]);
-        if (v.grade) items.push(['Downspout extensions and regrading', 300, 2500]);
+        if (v.grade) items.push(['Downspout extensions and regrading', 1000, 5000]);
         const o = costOut(items);
         return { results: [{ k: 'Estimated total cost', v: range(o.lo, o.hi), main: true, s: `typical: about ${money(o.mid)}` },
           { k: m[4] === 'wall' ? 'Price per sq ft of wall' : 'Price per linear foot', v: `$${m[2]} – $${m[3]}`, s: m[1] },
@@ -167,7 +167,7 @@
   });
 
   // ---------- French drain ----------
-  const FD = [['yard', 'Yard or lawn (exterior)', 15, 35], ['found', 'Along the foundation (exterior footing drain)', 25, 60], ['base', 'Inside the basement (interior drain)', 40, 100]];
+  const FD = [['yard', 'Yard or lawn (exterior)', 10, 35], ['found', 'Along the foundation (exterior footing drain)', 30, 90], ['base', 'Inside the basement (interior drain)', 40, 100]];
   Tools.define('french-drain-cost-calculator', root => {
     UI.calc(root, {
       fields: [{ id: 'loc', label: 'Where is the drain going?', type: 'select', value: 'yard', full: true, options: FD.map(x => [x[0], x[1]]) },

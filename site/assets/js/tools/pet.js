@@ -101,7 +101,7 @@
         const h = catHuman(age), stage = age < 1 ? 'Kitten' : age < 7 ? 'Young adult' : age < 11 ? 'Mature adult' : age < 15 ? 'Senior' : 'Super senior';
         const rows = [[1 / 12, '1 month'], [3 / 12, '3 months'], [6 / 12, '6 months'], [1, '1 year'], [2, '2 years'], ...[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 25].map(y => [y, `${y} years`])]
           .map(([a, l]) => ({ on: age >= 1 ? Math.floor(age) === a : Math.abs(a - age) < 0.04, c: [l, fmt(catHuman(a), 0)] }));
-        return { results: [{ k: 'Age in human years', v: fmt(h, 0), main: true, s: stage }, { k: 'Life stage', v: stage, s: 'AAHA / AAFP feline life stages' }, { k: 'The old “× 7” rule', v: fmt(age * 7, 0), s: 'Not accurate for cats' }],
+        return { results: [{ k: 'Age in human years', v: fmt(h, 0), main: true, s: stage }, { k: 'Life stage', v: stage, s: 'AAHA/AAFP and International Cat Care life stages' }, { k: 'The old “× 7” rule', v: fmt(age * 7, 0), s: 'Not accurate for cats' }],
           html: table(['Cat’s age', 'Human years'], rows), note: 'Cats grow up very fast: a 1-year-old cat is like a 15-year-old person, and a 2-year-old like a 24-year-old. After that each cat year is about 4 human years.' };
       },
     });
@@ -117,7 +117,8 @@
         if (day < 0) return '<div class="notice error">The date is in the future.</div>';
         if (day > conf.max + 14) return `<div class="notice warn">That date is more than ${conf.max + 14} days ago — the ${o.baby}s should have arrived. Please check the date.</div>`;
         const left = conf.days - day;
-        const rows = o.ms.map(([d, l]) => ({ on: false, c: [`${d <= day ? '✅ ' : ''}${l}`, `Day ${d}`, dayFmt(addDays(start, d))] }));
+        const ms = [...o.ms.filter(([d]) => d < conf.min), [conf.min, 'Earliest normal delivery'], [conf.days, 'Due date'], [conf.max, 'End of the normal range — call your vet if nothing has happened']];
+        const rows = ms.map(([d, l]) => ({ on: false, c: [`${d <= day ? '✅ ' : ''}${l}`, `Day ${d}`, dayFmt(addDays(start, d))] }));
         return { results: [{ k: 'Estimated due date', v: dayFmt(due), main: true, s: left > 0 ? `${left} days to go` : left === 0 ? 'Due today' : `${-left} days past the estimate` },
           { k: 'Normal range', v: `${dayFmt(addDays(start, conf.min)).replace(/^\w+, /, '')} – ${dayFmt(addDays(start, conf.max)).replace(/^\w+, /, '')}`, s: `day ${conf.min} to day ${conf.max}` },
           { k: 'Pregnant for', v: `${day} days`, s: `week ${Math.floor(day / 7) + 1} of about ${Math.round(conf.days / 7)}` }],
@@ -129,36 +130,38 @@
     baby: 'pupp',
     fields: [{ id: 'from', label: 'I know the date of', type: 'seg', value: 'mate', options: [['mate', 'Mating'], ['ovu', 'Ovulation (progesterone test)']], full: true },
       { id: 'date', label: 'Date', type: 'date', value: iso(addDays(today(), -30)) }],
-    conf: v => v.from === 'ovu' ? { days: 63, min: 61, max: 65 } : { days: 63, min: 58, max: 68 },
-    ms: [[18, 'Embryos implant in the uterus'], [25, 'Ultrasound can confirm pregnancy'], [28, 'Vet can feel puppies (palpation), day 28–35'], [35, 'Belly and appetite start to grow'], [42, 'Start increasing food (about 10% a week)'], [45, 'X-ray can count the puppies (best after day 55)'], [55, 'Whelping box ready, start checking temperature'], [58, 'Earliest safe delivery'], [63, 'Due date']],
-    note: 'Most dogs whelp 63 days after ovulation. Counted from mating the window is wider (58–68 days) because sperm can live for several days. A drop in rectal temperature below 99 °F (37.2 °C) usually means labour within 24 hours. Call your vet if your dog strains for 30–60 minutes without a puppy, or goes past day 68.',
+    conf: v => v.from === 'ovu' ? { days: 63, min: 61, max: 65 } : { days: 63, min: 58, max: 72 },
+    ms: [[18, 'Embryos implant in the uterus'], [25, 'Ultrasound can confirm pregnancy'], [28, 'Vet can feel puppies (palpation), day 28–35'], [35, 'Belly and appetite start to grow'], [42, 'Start increasing food (about 10% a week)'], [45, 'X-ray can count the puppies (best after day 55)'], [55, 'Whelping box ready, start checking temperature']],
+    note: 'Most dogs whelp about 63 days after ovulation. Counted from mating the window is much wider (58–72 days) because sperm can live for several days and eggs need time to mature. A drop in rectal temperature to about 98–100 °F (36.7–37.8 °C) usually means labour within 8–24 hours. Call your vet if your dog strains for 30–60 minutes without a puppy, or has had no puppies by the end of the normal range shown above.',
   }));
   Tools.define('cat-pregnancy-calculator', root => pregnancy(root, {
     baby: 'kitten',
     fields: [{ id: 'date', label: 'Date of mating', type: 'date', value: iso(addDays(today(), -30)) }],
-    conf: () => ({ days: 65, min: 61, max: 72 }),
-    ms: [[16, 'Nipples turn pink and swell (“pinking up”)'], [20, 'Ultrasound can confirm pregnancy'], [21, 'Vet can feel kittens, day 17–25'], [35, 'Belly is visibly rounder, appetite rises'], [45, 'X-ray can count the kittens'], [50, 'Offer a quiet nesting box'], [61, 'Earliest normal delivery'], [65, 'Due date']],
-    note: 'Cats are usually pregnant for 63–67 days, and anything from 61 to 72 days can be normal. Most cats give birth without help. Call your vet if your cat strains hard for 20–30 minutes without a kitten, passes green or bloody discharge without a kitten, or goes past day 72.',
+    conf: () => ({ days: 65, min: 60, max: 72 }),
+    ms: [[16, 'Nipples turn pink and swell (“pinking up”)'], [20, 'Ultrasound can confirm pregnancy'], [21, 'Vet can feel kittens, day 17–25'], [35, 'Belly is visibly rounder, appetite rises'], [45, 'X-ray can count the kittens'], [50, 'Offer a quiet nesting box']],
+    note: 'Cats are pregnant for about 65 days on average, counted from mating, and most give birth between day 64 and day 66. Pregnancies from 52 to 74 days have been recorded, but kittens born before about day 60 are often too premature to survive. Most cats give birth without help. Call your vet if labour starts before day 60, your cat strains hard for 20–30 minutes without a kitten, passes green or bloody discharge without a kitten, or goes past day 72.',
   }));
 
   // ---------- Chocolate ----------
-  // Methylxanthines (theobromine + caffeine) per gram, upper typical values from veterinary toxicology references.
-  const CHOC = [['white', 'White chocolate', 0.01], ['milk', 'Milk chocolate', 2.4], ['semi', 'Semi-sweet chips / dark chocolate (under 60%)', 5.6], ['dark', 'Dark chocolate 60–85%', 9], ['baking', 'Unsweetened baking chocolate', 16], ['cocoa', 'Cocoa powder (dry)', 26]];
+  // Total methylxanthines (theobromine + caffeine) in mg per gram, from the Merck Veterinary Manual (chocolate toxicosis).
+  // Dark chocolate with a cocoa % on the label uses Merck's rule: unsweetened chocolate (15.5 mg/g) × the percentage.
+  const CHOC = [['white', 'White chocolate', 0.04], ['milk', 'Milk chocolate', 2.3], ['semi', 'Semi-sweet chips / sweet dark chocolate', 5.6], ['dark', 'Dark chocolate with a cocoa % on the label', 15.5], ['baking', 'Unsweetened baking chocolate', 15.5], ['cocoa', 'Cocoa powder (dry)', 28.5]];
   Tools.define('dog-chocolate-toxicity-calculator', root => {
     UI.calc(root, {
       fields: [sysField, { id: 'w', label: 'Dog’s weight', type: 'number', value: 25 },
         { id: 'type', label: 'Type of chocolate', type: 'select', value: 'milk', options: CHOC.map(c => [c[0], c[1]]), full: true },
+        { id: 'pct', label: 'Cocoa % on the label', type: 'number', value: 70, min: 1, max: 100, unit: '%', show: v => v.type === 'dark', hint: 'For example 70 for a bar labelled “70% cocoa”' },
         { id: 'amt', label: 'Amount eaten', type: 'number', value: 1.5, hint: 'A standard milk chocolate bar is about 1.5 oz (43 g)' }],
       compute(v) {
         if (!(v.w > 0) || !(v.amt >= 0)) return null;
-        const kg = kgOf(v, v.w), g = v.sys === 'us' ? v.amt * 28.3495 : v.amt, c = CHOC.find(x => x[0] === v.type), dose = g * c[2] / kg;
+        const kg = kgOf(v, v.w), g = v.sys === 'us' ? v.amt * 28.3495 : v.amt, c = CHOC.find(x => x[0] === v.type), pct = Math.min(100, Math.max(1, v.pct || 70)), per = c[0] === 'dark' ? c[2] * pct / 100 : c[2], dose = g * per / kg;
         const lv = dose < 20 ? ['Low risk', 'success', 'Serious poisoning is unlikely at this dose, but upset stomach, vomiting or diarrhoea can still happen.']
           : dose < 40 ? ['Moderate risk', 'warn', 'Expect vomiting, diarrhoea, thirst, restlessness and a fast heart rate. Call your vet now — they may want to make your dog vomit.']
           : dose < 60 ? ['High risk', 'error', 'Heart effects (racing or irregular heartbeat) are likely. This is an emergency — go to a vet now.']
           : ['Severe — life-threatening', 'error', 'Tremors, seizures and heart failure are possible. Go to an emergency vet immediately.'];
-        const toxicAt = (kgDose) => { const amt = kgDose * kg / c[2]; return v.sys === 'us' ? `${fmt(amt / 28.3495, 1)} oz` : `${fmt(amt, 0)} g`; };
-        return { results: [{ k: 'Toxic dose received', v: `${fmt(dose, 1)} mg/kg`, main: true, s: `theobromine and caffeine, about ${fmt(g * c[2], 0)} mg in total` }, { k: 'Risk level', v: lv[0] },
-          { k: `Mild signs start at about`, v: v.type === 'white' ? 'very large amounts' : toxicAt(20), s: `of ${c[1].toLowerCase()} for this dog` }, { k: 'Severe signs at about', v: v.type === 'white' ? 'very large amounts' : toxicAt(40) }],
+        const toxicAt = (kgDose) => { const amt = kgDose * kg / per; return v.sys === 'us' ? `${fmt(amt / 28.3495, 1)} oz` : `${fmt(amt, 0)} g`; };
+        return { results: [{ k: 'Toxic dose received', v: `${fmt(dose, 1)} mg/kg`, main: true, s: `theobromine and caffeine, about ${fmt(g * per, 0)} mg in total (${fmt(per, per < 1 ? 2 : 1)} mg per gram)` }, { k: 'Risk level', v: lv[0] },
+          { k: `Mild signs start at about`, v: v.type === 'white' ? 'very large amounts' : toxicAt(20), s: `of ${c[0] === 'dark' ? `${fmt(pct, 0)}% dark chocolate` : c[1].toLowerCase()} for this dog` }, { k: 'Severe signs at about', v: v.type === 'white' ? 'very large amounts' : toxicAt(40) }],
           html: `<div class="notice ${lv[1]} mt">${lv[2]}</div><p class="small mt">Signs usually start 6–12 hours after eating and can last up to 3 days. If you are worried, call your vet, an emergency vet, or in the US the ASPCA Animal Poison Control Center (888-426-4435) or Pet Poison Helpline (855-764-7661) — both may charge a fee.</p>`,
           note: 'An estimate only. Chocolate brands vary a lot, and some dogs react at lower doses, especially those with heart problems. When in doubt, call a vet — do not wait for symptoms. Do not make your dog vomit unless a vet tells you to.' };
       },
@@ -243,16 +246,17 @@
       compute(v) {
         if (!(v.w > 0)) return null;
         const kg = kgOf(v, v.w), g = x => (x > 0 ? x : 0) * (v.sys === 'us' ? 28.3495 : 1);
-        const lo = 40 * kg, hi = 60 * kg, food = g(v.wet) * 0.78 + g(v.dry) * 0.1;
+        const lo = 45 * kg, hi = 65 * kg, food = g(v.wet) * 0.78 + g(v.dry) * 0.1;
         const bLo = Math.max(0, lo - food), bHi = Math.max(0, hi - food);
         const res = [{ k: 'Water from the bowl per day', v: bHi <= 0 ? 'Very little — food covers it' : `${ml(bLo, v.sys)} – ${ml(bHi, v.sys)}`, main: true, s: 'after the water already in the food' },
-          { k: 'Total water needed', v: `${ml(lo, v.sys)} – ${ml(hi, v.sys)}`, s: '40–60 ml per kg of body weight a day' },
+          { k: 'Total water needed', v: `${ml(lo, v.sys)} – ${ml(hi, v.sys)}`, s: 'about 45–65 ml per kg of body weight a day' },
           { k: 'Water already in the food', v: ml(food, v.sys), s: 'wet food ≈ 78% water, dry ≈ 10%' }];
         let html = '';
         if (v.drank > 0) {
           const d = v.sys === 'us' ? v.drank * 29.5735 : v.drank, perKg = (d + food) / kg;
           res.push({ k: 'Your cat’s total intake', v: `${fmt(perKg, 0)} ml per kg`, s: 'bowl plus food, over 24 hours' });
-          html = perKg > 100 ? '<div class="notice error mt">More than 100 ml per kg a day is excessive thirst (polydipsia). In cats it is often a sign of kidney disease, an overactive thyroid or diabetes — book a vet visit.</div>'
+          html = perKg > 100 ? '<div class="notice error mt">More than 100 ml per kg a day, counting food, is more than twice what healthy cats take in — excessive thirst (polydipsia). In cats it is often a sign of kidney disease, an overactive thyroid or diabetes — book a vet visit.</div>'
+            : d > Math.max(bHi, 45 * kg) ? '<div class="notice warn mt">This is more than the range above, and healthy cats rarely drink more than about 45 ml per kg a day from the bowl. Keep an eye on it and mention it to your vet, especially if your cat also pees more or loses weight.</div>'
             : perKg < 30 ? '<div class="notice warn mt">This is on the low side. Cats are prone to bladder and kidney problems when they drink too little — try a water fountain, more wet food or water added to meals.</div>' : '<div class="notice success mt">This is in the normal range.</div>';
         }
         return { results: res, html, note: 'Cats evolved to get most of their water from prey, so many drink very little from a bowl — especially on wet food. A sudden rise in drinking or peeing is worth a vet check, even if the cat seems well.' };
@@ -314,14 +318,15 @@
         return { results: [{ k: 'Raw food per day', v: amt(g), main: true, s: label }, { k: 'Per meal', v: amt(g / meals), s: `${meals} meal${meals > 1 ? 's' : ''} a day` },
           { k: 'Per week', v: amt(g * 7), s: 'handy for batch prep' }, { k: v.age === 'puppy' ? 'Normal range' : 'Adult range', v: `${amt(kg * 10 * lo)} – ${amt(kg * 10 * hi)}`, s: `${lo}–${hi}% of body weight` }],
           html: table(['Ingredient', 'Share', 'Per day', 'Per week'], rows),
-          note: 'Feeding by weight is a starting point: lean meats and fatty meats have very different calories. Weigh your dog every 2 weeks and adjust by about 10%. Raw diets must be balanced — especially calcium for puppies — so check the plan with your vet or a veterinary nutritionist, and handle raw meat with the same hygiene as your own food.' };
+          note: 'The 2–3% of body weight figure is a raw-feeding rule of thumb, not a veterinary standard, and lean and fatty meats have very different calories. Weigh your dog every 2 weeks and adjust by about 10%. Raw diets must be balanced — especially calcium for puppies — so check the plan with your vet or a veterinary nutritionist, and handle raw meat with the same hygiene as your own food: FDA testing has found Salmonella and Listeria in raw pet foods.' };
       },
     });
   });
 
   // ---------- Kitten weight ----------
-  // Typical domestic (non-pedigree) kitten weights in kg by age in weeks; about 1 lb per month from 2 to 6 months.
-  const KIT = [[0, 0.1], [1, 0.17], [2, 0.25], [3, 0.33], [4, 0.42], [5, 0.5], [6, 0.6], [8, 0.9], [10, 1.1], [12, 1.35], [16, 1.8], [20, 2.25], [26, 2.7], [39, 3.4], [52, 3.9], [78, 4.0]];
+  // Typical domestic (non-pedigree) kitten weights in kg by age in weeks. Birth to 8 weeks follows the ASPCA kitten age and
+  // weight chart (about 100 g a week); after that, the common rule of about 1 lb (450 g) a month from 2 to 6 months.
+  const KIT = [[0, 0.1], [1, 0.2], [2, 0.3], [3, 0.4], [4, 0.5], [5, 0.6], [6, 0.7], [7, 0.8], [8, 0.9], [10, 1.1], [12, 1.35], [16, 1.8], [20, 2.25], [26, 2.7], [39, 3.4], [52, 3.9], [78, 4.0]];
   const KIT_LARGE = [[8, 0.16], [12, 0.24], [16, 0.33], [26, 0.55], [39, 0.68], [52, 0.78], [78, 0.9], [104, 0.96], [156, 1]];
   Tools.define('kitten-weight-calculator', root => {
     UI.calc(root, {
@@ -353,9 +358,10 @@
     });
   });
   // ---------- Rabbit food ----------
-  // House Rabbit Society guidelines: unlimited grass hay; pellets 1/8–1/4 cup (≤6 lb), 1/4–1/2 cup (6–10 lb), max 1/2 cup (>10 lb);
-  // at least 1 packed cup of leafy greens per 2 lb; fruit/treats ≤1 tbsp per 2 lb. About 120 g of timothy pellets per cup.
-  const RAB_AGE = [['young', 'Under 7 months'], ['teen', '7 months to 1 year'], ['adult', 'Adult, 1–6 years'], ['senior', 'Senior, over 6 years']];
+  // House Rabbit Society diet guide (adults 1–5 years): unlimited grass hay; 1/4 cup of pellets per 6 lb, kept within 1/8–1/4 cup
+  // (≤6 lb), 1/4–1/2 cup (6–10 lb) and max 1/2 cup (>10 lb); at least 2 cups of chopped greens per 6 lb; fruit about 1 tsp per 2 lb.
+  // Water about 120 ml per kg a day (Merck Veterinary Manual). About 120 g of timothy pellets per cup.
+  const RAB_AGE = [['young', 'Under 7 months'], ['teen', '7 months to 1 year'], ['adult', 'Adult, 1–5 years'], ['senior', 'Senior, 6 years and over']];
   Tools.define('rabbit-food-calculator', root => {
     UI.calc(root, {
       fields: [sysField, { id: 'w', label: 'Rabbit’s weight', type: 'number', value: 5 },
@@ -367,19 +373,19 @@
         let lo, hi;
         if (lb <= 6) { lo = 1 / 8; hi = 1 / 4; } else if (lb <= 10) { lo = 1 / 4; hi = 1 / 2; } else { lo = 0.4; hi = 1 / 2; }
         if (v.age === 'teen') { lo = Math.max(lo, lb / 6 * 0.35); hi = Math.max(hi, lb / 6 * 0.5); }
-        let pel = v.bcs === 'fat' ? lo : v.bcs === 'thin' ? hi : (lo + hi) / 2;
+        let pel = v.bcs === 'fat' ? lo : v.bcs === 'thin' ? hi : v.age === 'teen' ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, lb / 6 * 0.25));
         const g = c => us ? `${fmt(c * 4.2, 1)} oz` : `${fmt(c * 120, 0)} g`;
-        const greens = lb / 2, fruit = lb / 2, water = [kg * 50, kg * 150];
+        const greens = lb / 3, fruit = lb / 2, water = kg * 120;
         const res = v.age === 'young'
           ? [{ k: 'Hay', v: 'Unlimited alfalfa hay', s: 'plus timothy or other grass hay so it learns to eat it' },
             { k: 'Pellets', v: 'Unlimited alfalfa-based pellets', s: 'young rabbits are still growing fast' },
             { k: 'Leafy greens', v: 'Introduce slowly from 12 weeks', s: 'one new green at a time, about ½ oz (15 g) to start' }]
           : [{ k: 'Hay', v: 'Unlimited grass hay', s: 'timothy, orchard or meadow hay — a pile about the size of your rabbit every day' },
             { k: 'Pellets per day', v: cups(pel), main: true, s: `about ${g(pel)} — range ${cups(lo)} to ${cups(hi)}${v.age === 'teen' ? ', switching from alfalfa to timothy pellets' : ''}` },
-            { k: 'Leafy greens per day', v: `at least ${cups(greens)}`, s: `packed, about ${us ? fmt(greens * 1, 1) + ' oz' : fmt(greens * 30, 0) + ' g'} — 3 or more kinds` },
-            { k: 'Fruit and treats per day', v: `up to ${fmt(fruit, 1)} tbsp`, s: 'apple, berries, banana; no sugary or starchy human snacks' }];
-        res.push({ k: 'Water per day', v: `${ml(water[0], v.sys)} – ${ml(water[1], v.sys)}`, s: 'always fresh and unlimited; a heavy bowl is easier to drink from than a bottle' });
-        const week = v.age === 'young' ? '' : table(['Per week', 'Amount'], [{ c: ['Pellets', `${cups(pel * 7)} (${g(pel * 7)})`] }, { c: ['Leafy greens', cups(greens * 7)] }, { c: ['Fruit and treats', `${fmt(fruit * 7, 0)} tbsp max`] }]);
+            { k: 'Leafy greens per day', v: `at least ${cups(greens)}`, s: `chopped, roughly ${us ? fmt(greens * 1, 1) + ' oz' : fmt(greens * 30, 0) + ' g'} — 3 or more kinds` },
+            { k: 'Fruit and treats per day', v: `up to ${fmt(fruit, 1)} tsp`, s: 'apple, berries, banana; no sugary or starchy human snacks' }];
+        res.push({ k: 'Water per day', v: `about ${ml(water, v.sys)}`, s: 'about 120 ml per kg; keep it fresh and unlimited — rabbits drink more from a heavy bowl than a bottle' });
+        const week = v.age === 'young' ? '' : table(['Per week', 'Amount'], [{ c: ['Pellets', `${cups(pel * 7)} (${g(pel * 7)})`] }, { c: ['Leafy greens', cups(greens * 7)] }, { c: ['Fruit and treats', `${fmt(fruit * 7, 0)} tsp max`] }]);
         return { results: res, html: week + (v.bcs === 'fat' ? '<div class="notice mt">For an overweight rabbit, cut pellets first (the low end or less), keep hay unlimited and swap treats for leafy herbs. Lose weight slowly — rabbits must never stop eating.</div>' : '') + (v.bcs === 'thin' ? '<div class="notice warn mt">Weight loss in a rabbit can be a sign of dental disease or illness. Ask a rabbit-savvy vet before simply feeding more.</div>' : ''),
           note: 'Based on House Rabbit Society feeding guidelines. Hay should make up about 80–85% of what a rabbit eats — it wears down the teeth and keeps the gut moving. A rabbit that stops eating or pooping for 12 hours needs a vet the same day.' };
       },

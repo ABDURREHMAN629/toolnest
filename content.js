@@ -2130,7 +2130,7 @@ module.exports = {
 
   'gst-calculator': `
       <h2>Add tax or take it out</h2>
-      <p>This online GST calculator works both ways. Choose <strong>Add tax</strong> to get the price including GST or VAT, or <strong>Remove tax</strong> to split a tax-inclusive price into its net amount and the tax. Ready-made rates include 5% (GST India, VAT UAE), 12%, 18% and 28% (GST India), 15% (VAT Saudi Arabia), 17% and 18% (GST Pakistan) and 20% (VAT UK), plus any custom rate.</p>
+      <p>This online GST calculator works both ways. Choose <strong>Add tax</strong> to get the price including GST or VAT, or <strong>Remove tax</strong> to split a tax-inclusive price into its net amount and the tax. Ready-made rates include 5%, 18% and 40% (GST India since 22 September 2025), India's old 12% and 28% rates for earlier invoices, 5% (VAT UAE), 15% (VAT Saudi Arabia), 18% (sales tax Pakistan; 17% before February 2023) and 20% (VAT UK), plus any custom rate.</p>
       <h2>The formulas</h2>
       <ul>
         <li><strong>Add tax:</strong> total = amount × (1 + rate). 1,000 + 18% = <strong>1,180</strong>.</li>
@@ -2315,7 +2315,7 @@ module.exports = {
       <h2>A daily water target for you</h2>
       <p>Enter your body weight, how many minutes you exercise a day, and whether you live in a hot or humid climate. The calculator starts from about 35 ml per kg of body weight and adds water for exercise and heat, giving a daily target in litres or ounces.</p>
       <h2>The formula</h2>
-      <p>Weight (kg) × 35 ml, plus extra for activity and heat. Example: 70 kg × 35 ml = <strong>2.45 litres</strong> a day before exercise. Food provides about 20% of most people's water, and tea, coffee and milk count too.</p>
+      <p>Weight (kg) × 35 ml, plus extra for activity and heat. Example: 70 kg × 35 ml = <strong>2.45 litres</strong> a day before exercise. That is your drinking target: food supplies roughly another 20% of the water you take in, and tea, coffee and milk count as drinks.</p>
       <h2>Men, women and age</h2>
       <p>Men usually get a higher figure than women because of body size; once weight is known, height makes little difference. Older adults feel less thirsty, so drinking regularly matters more with age.</p>
       <h2>Special situations</h2>
@@ -2360,7 +2360,7 @@ module.exports = {
         <tr><td>7:30 AM</td><td>11:45 PM</td><td>10:15 PM</td></tr>
         <tr><td>8:00 AM</td><td>12:15 AM</td><td>10:45 PM</td></tr>
       </tbody></table></div>
-      <p>These times include 15 minutes to fall asleep. Ninety minutes is an average: real cycles vary from about 70 to 120 minutes and change through the night. If you keep waking up groggy at a suggested time, move your bedtime 15 minutes earlier or later for a week and see what works for you.</p>
+      <p>These times include 15 minutes to fall asleep. Ninety minutes is an average: the US National Heart, Lung, and Blood Institute puts a full cycle at 80–100 minutes, repeated four to six times a night. If you keep waking up groggy at a suggested time, move your bedtime 15 minutes earlier or later for a week and see what works for you.</p>
     `,
 
   'scientific-calculator': `
@@ -3816,13 +3816,14 @@ Sitemap: https://example.com/wp-sitemap.xml</pre>
         <li><strong>2 years</strong> = 24 human years.</li>
         <li><strong>Each year after that</strong> = about 4 human years.</li>
       </ul>
-      <p>So a 10-year-old cat is about 24 + 8 × 4 = <strong>56 human years</strong>, and a 15-year-old cat about 76. Unlike dogs, cats vary little in size, so one chart fits almost all breeds. This is the scale used by the American Animal Hospital Association (AAHA) and the American Association of Feline Practitioners (AAFP).</p>
+      <p>So a 10-year-old cat is about 24 + 8 × 4 = <strong>56 human years</strong>, and a 15-year-old cat about 76. Unlike dogs, cats vary little in size, so one chart fits almost all breeds. This is the chart published by International Cat Care. The life stages below follow the AAHA/AAFP feline guidelines, plus International Cat Care's super-senior stage.</p>
       <h2>Cat life stages</h2>
       <ul>
         <li><strong>Kitten</strong>: birth to 1 year — fast growth, vaccines, neutering.</li>
         <li><strong>Young adult</strong>: 1–6 years — yearly check-ups, keep weight in check.</li>
         <li><strong>Mature adult</strong>: 7–10 years — the age when weight gain and dental disease often appear.</li>
-        <li><strong>Senior</strong>: over 10 years — vet visits every 6 months, blood and blood pressure checks for kidney and thyroid disease.</li>
+        <li><strong>Senior</strong>: 11–14 years — vet visits every 6 months, blood and blood pressure checks for kidney and thyroid disease.</li>
+        <li><strong>Super senior</strong>: 15 years and over — keep up the 6-monthly checks and watch weight, mobility and litter-box habits.</li>
       </ul>
       <h2>How long do cats live?</h2>
       <p>Indoor cats commonly live 13–17 years and many reach 20. Outdoor cats tend to live shorter lives because of traffic, fights and disease. The oldest cat on record, Creme Puff, lived to 38.</p>
@@ -3833,7 +3834,7 @@ Sitemap: https://example.com/wp-sitemap.xml</pre>
       <h2>Find your dog's due date</h2>
       <p>Choose whether you know the mating date or the ovulation date (from a progesterone blood test), pick the date, and the calculator gives the estimated whelping date, the normal range, how far along your dog is, and a timeline of what happens when.</p>
       <h2>How long are dogs pregnant?</h2>
-      <p>About <strong>63 days</strong> (9 weeks). Counted from <strong>ovulation</strong> the date is very reliable — most dogs whelp 62–64 days later. Counted from <strong>mating</strong> the range is wider, <strong>58–68 days</strong>, because sperm can live in the female for up to a week and eggs need a couple of days to mature after ovulation. If there were several matings, use the first one.</p>
+      <p>About <strong>63 days</strong> (9 weeks). Counted from <strong>ovulation</strong> the date is very reliable — most dogs whelp 62–64 days later. Counted from <strong>mating</strong> the range is much wider, <strong>58–72 days</strong>, because sperm can live in the female for up to a week and eggs need a couple of days to mature after ovulation. If there were several matings, use the first one.</p>
       <h2>Pregnancy week by week</h2>
       <ul>
         <li><strong>Weeks 1–3</strong>: few outward signs. Embryos implant around day 18.</li>
@@ -3843,13 +3844,13 @@ Sitemap: https://example.com/wp-sitemap.xml</pre>
         <li><strong>Weeks 8–9</strong>: set up the whelping box, start taking her temperature twice a day.</li>
       </ul>
       <h2>Signs labour is close</h2>
-      <p>Rectal temperature drops below 99 °F (37.2 °C) — normally 101–102.5 °F — usually 12–24 hours before labour. Restlessness, nesting, panting, shivering and refusing food are common in the last day.</p>
+      <p>Rectal temperature drops to about 98–100 °F (36.7–37.8 °C) — from a normal 101–102.5 °F — in most dogs 8–24 hours before labour. Restlessness, nesting, panting, shivering and refusing food are common in the last day.</p>
       <h2>When to call the vet</h2>
       <ul>
         <li>Strong straining for 30–60 minutes without a puppy.</li>
         <li>More than 2–4 hours between puppies when you know more are inside.</li>
         <li>Green or black discharge before the first puppy, or heavy bleeding.</li>
-        <li>No signs of labour by day 68 after mating (or day 65 after ovulation).</li>
+        <li>No signs of labour by day 72 after the first mating (or day 65 after ovulation), or none within 24 hours of her temperature dropping.</li>
       </ul>
       <p class="small muted">For general information only — your vet can confirm the pregnancy and plan a safe whelping.</p>`,
 
@@ -3857,7 +3858,7 @@ Sitemap: https://example.com/wp-sitemap.xml</pre>
       <h2>Find your cat's due date</h2>
       <p>Enter the date your cat mated and the calculator gives the estimated birth date, the normal range, how many days pregnant she is and a timeline of the pregnancy.</p>
       <h2>How long are cats pregnant?</h2>
-      <p>The average is <strong>63–67 days</strong> (about 9 weeks), and anything from <strong>61 to 72 days</strong> can be normal. Cats ovulate only after mating, so the mating date is a good starting point; if your cat mated over several days, use the first day and expect kittens towards the later end.</p>
+      <p>The average is <strong>about 65 days</strong> (just over 9 weeks) from mating, and most cats give birth between day 64 and day 66. Pregnancies from 52 to 74 days have been recorded, but kittens born before about day 60 are often too premature to survive, so the calculator treats <strong>days 60–72</strong> as the normal window. Cats ovulate only after mating, so the mating date is a good starting point; if your cat mated over several days, use the first day and expect kittens towards the later end.</p>
       <h2>Is my cat pregnant?</h2>
       <ul>
         <li><strong>Pinking up</strong> — around days 15–18 the nipples turn pink and become larger. This is often the first sign.</li>
@@ -3869,7 +3870,7 @@ Sitemap: https://example.com/wp-sitemap.xml</pre>
       <h2>Caring for a pregnant cat</h2>
       <p>Switch gradually to kitten food from the second half of the pregnancy — it has the extra calories and nutrients she needs — and let her eat little and often. In the last 2 weeks offer a quiet, warm nesting box lined with towels in a calm room.</p>
       <h2>Signs of labour and when to get help</h2>
-      <p>In the last day she may become restless, stop eating, groom her belly and go to the nest. Kittens usually arrive 10–60 minutes apart. Call a vet if she strains hard for 20–30 minutes with no kitten, more than 2 hours pass between kittens when more are expected, there is green or bloody discharge before the first kitten, or she is past day 72.</p>
+      <p>In the last day she may become restless, stop eating, groom her belly and go to the nest. Kittens usually arrive 10–60 minutes apart. Call a vet if she strains hard for 20–30 minutes with no kitten, more than 2 hours pass between kittens when more are expected, there is green or bloody discharge before the first kitten, labour starts before day 60, or she is past day 72.</p>
       <p class="small muted">For general information only. If you are not planning a litter, ask your vet about spaying after this pregnancy.</p>`,
 
   'dog-chocolate-toxicity-calculator': `
@@ -3884,16 +3885,16 @@ Sitemap: https://example.com/wp-sitemap.xml</pre>
         <li><strong>Over 60 mg/kg</strong>: tremors and seizures; can be fatal.</li>
       </ul>
       <h2>How much theobromine is in chocolate?</h2>
-      <p>The calculator uses typical upper values (theobromine plus caffeine) so it errs on the side of caution:</p>
+      <p>The calculator uses the Merck Veterinary Manual's figures for theobromine plus caffeine (together called methylxanthines):</p>
       <ul>
         <li>White chocolate: almost none — but the fat and sugar can still cause an upset stomach or pancreatitis.</li>
-        <li>Milk chocolate: about 2.4 mg per gram (70 mg per ounce).</li>
-        <li>Semi-sweet and ordinary dark chocolate: about 5.6 mg per gram.</li>
-        <li>Dark chocolate 60–85%: about 9 mg per gram.</li>
-        <li>Unsweetened baking chocolate: about 16 mg per gram.</li>
-        <li>Cocoa powder: up to 26 mg per gram — the most dangerous.</li>
+        <li>Milk chocolate: about 2.3 mg per gram (64 mg per ounce).</li>
+        <li>Semi-sweet and sweet dark chocolate: 5.3–5.6 mg per gram.</li>
+        <li>Dark chocolate with a cocoa percentage on the label: 15.5 mg × the percentage — about 10 mg per gram at 65% and 13 mg at 85%.</li>
+        <li>Unsweetened baking chocolate: about 15.5 mg per gram.</li>
+        <li>Cocoa powder: about 28.5 mg per gram — the most dangerous.</li>
       </ul>
-      <p>Example: a 25 lb (11 kg) dog that eats a 1.5 oz (43 g) milk chocolate bar gets about 9 mg/kg — usually only an upset stomach. The same dog eating the same weight of 70% dark chocolate gets about 34 mg/kg, which needs a vet.</p>
+      <p>Example: a 25 lb (11 kg) dog that eats a 1.5 oz (43 g) milk chocolate bar gets about 9 mg/kg — usually only an upset stomach. The same dog eating the same weight of 70% dark chocolate gets about 41 mg/kg — enough to affect the heart, so it needs a vet straight away.</p>
       <h2>Signs and timing</h2>
       <p>Signs usually start <strong>6–12 hours</strong> after eating and can last up to 72 hours: vomiting, diarrhoea, drinking and peeing a lot, panting, hyperactivity, a fast heartbeat, tremors and seizures.</p>
       <h2>What the vet may do</h2>
@@ -3968,7 +3969,7 @@ Sitemap: https://example.com/wp-sitemap.xml</pre>
       <h2>How much water should my cat drink?</h2>
       <p>Enter your cat's weight and roughly how much wet and dry food it eats in a day. The calculator works out the total water a cat needs, subtracts the water already in its food, and tells you how much should come from the bowl. If you have measured what your cat actually drinks, add it to see whether that is normal.</p>
       <h2>The numbers behind it</h2>
-      <p>A healthy adult cat needs about <strong>40–60 ml of water per kg</strong> of body weight a day — around 6–9 fl oz for a 10 lb cat. Food counts towards that total:</p>
+      <p>A healthy adult cat needs about <strong>45–65 ml of water per kg</strong> of body weight a day in total — around 7–10 fl oz (200–300 ml) for a 10 lb cat. Food counts towards that total:</p>
       <ul>
         <li><strong>Wet food</strong> is about 75–80% water, so a 3 oz can provides more than 2 fl oz.</li>
         <li><strong>Dry food</strong> is only about 10% water, so dry-fed cats must drink most of their water.</li>
@@ -3977,7 +3978,7 @@ Sitemap: https://example.com/wp-sitemap.xml</pre>
       <h2>Example</h2>
       <p>A 10 lb (4.5 kg) cat needs about 180–270 ml a day. If it eats one 3 oz can of wet food (about 66 ml of water) and 1 oz of kibble (about 3 ml), the bowl only needs to supply roughly 110–200 ml, or 4–7 fl oz.</p>
       <h2>When to worry</h2>
-      <p>Total intake above about <strong>100 ml per kg a day</strong> counts as excessive thirst. In cats the usual causes are kidney disease, an overactive thyroid and diabetes, all of which are much easier to manage when caught early. Watch for bigger clumps in the litter box too. Drinking too little matters as well: cats that eat only dry food and drink little are more prone to bladder crystals and urinary problems.</p>
+      <p>Healthy cats rarely drink more than about 45 ml per kg a day from the bowl, and total intake above about <strong>100 ml per kg a day</strong> counts as excessive thirst. In cats the usual causes are kidney disease, an overactive thyroid and diabetes, all of which are much easier to manage when caught early. Watch for bigger clumps in the litter box too. Drinking too little matters as well: cats that eat only dry food and drink little are more prone to bladder crystals and urinary problems.</p>
       <h2>Ways to help a cat drink more</h2>
       <ul>
         <li>Feed some wet food every day, or add a spoonful of water to meals.</li>
@@ -4004,7 +4005,7 @@ Sitemap: https://example.com/wp-sitemap.xml</pre>
       <h2>How much raw food to feed</h2>
       <p>Enter your dog's weight and whether it is an adult or a puppy. For adults, pick an activity level; for puppies, pick an age band. Then choose a raw diet model to see the daily amount, the amount per meal, a weekly total for batch prep, and how much of each ingredient to use.</p>
       <h2>Adults: 2–3% of body weight</h2>
-      <p>Most adult dogs eat about <strong>2–3% of their ideal body weight</strong> in raw food a day. The calculator uses 2% for dogs that need to lose weight, 2.25% for low activity or seniors, 2.5% for normal activity, 3% for very active dogs and 3.5% for working dogs. A 50 lb dog at 2.5% eats about 1¼ lb a day.</p>
+      <p>Most adult dogs eat about <strong>2–3% of their ideal body weight</strong> in raw food a day. That figure is a rule of thumb from raw-feeding practice, not a veterinary standard, so treat it as a starting point. The calculator uses 2% for dogs that need to lose weight, 2.25% for low activity or seniors, 2.5% for normal activity, 3% for very active dogs and 3.5% for working dogs. A 50 lb dog at 2.5% eats about 1¼ lb a day.</p>
       <h2>Puppies: a share of current weight</h2>
       <p>Puppies grow fast and need much more for their size: roughly <strong>8–10%</strong> of current weight at 2–3 months, <strong>6–8%</strong> at 4–6 months and <strong>4–6%</strong> at 7–12 months. Because these figures follow the puppy's current weight, the amount rises as it grows. Feed puppies 3–4 meals a day.</p>
       <h2>Prey model vs BARF</h2>
@@ -4030,7 +4031,7 @@ Sitemap: https://example.com/wp-sitemap.xml</pre>
       </ul>
       <p>Most domestic cats reach close to their adult weight by their first birthday. Large breeds keep filling out until they are 3–4 years old.</p>
       <h2>Newborn kittens</h2>
-      <p>Newborns usually weigh 3–4 oz (85–115 g) and should gain about <strong>10–15 g a day</strong>, doubling their birth weight within 7–10 days. If you are caring for very young kittens, weigh them every day at the same time on a kitchen scale. A kitten that loses weight, or stays the same for a day, needs attention quickly.</p>
+      <p>Newborns usually weigh 3–4 oz (85–115 g) and should gain about <strong>10–15 g a day</strong>, doubling their birth weight within 7–10 days. The ASPCA's kitten chart puts healthy kittens at about 205–295 g (7–10 oz) in their second week and 835–925 g (about 2 lb) by the end of week 8. If you are caring for very young kittens, weigh them every day at the same time on a kitchen scale. A kitten that loses weight, or stays the same for a day, needs attention quickly.</p>
       <h2>If your kitten is small</h2>
       <p>Kittens vary, and a small but steadily growing kitten is usually fine. Being well under the typical range can be a sign of worms, fleas, an infection or not getting enough food — your vet can check. Steady gain from week to week matters more than matching a chart exactly.</p>
       <p class="small muted">For general information only. The adult estimate has a margin of about 15% either way.</p>`,
@@ -4045,17 +4046,17 @@ Sitemap: https://example.com/wp-sitemap.xml</pre>
         <li><strong>6–10 lb (2.7–4.5 kg):</strong> 1/4–1/2 cup a day.</li>
         <li><strong>Over 10 lb:</strong> no more than 1/2 cup a day.</li>
       </ul>
-      <p>Choose plain timothy-based pellets without seeds, dried fruit or coloured pieces. Overweight rabbits should get the lower amount; underweight rabbits the higher one, after a vet check.</p>
+      <p>That works out at about 1/4 cup per 6 lb of body weight, the House Rabbit Society's guide for adults. Choose plain timothy-based pellets without seeds, dried fruit or coloured pieces. Overweight rabbits should get the lower amount; underweight rabbits the higher one, after a vet check.</p>
       <h2>Leafy greens and treats</h2>
-      <p>Adults need at least one packed cup of leafy greens for every 2 lb of body weight each day — for example romaine lettuce, coriander, parsley, basil, dill and bok choy. Use three or more kinds and add new ones one at a time. Fruit is a treat: no more than one tablespoon per 2 lb a day.</p>
+      <p>Adults need at least 2 cups of chopped leafy greens for every 6 lb (2.7 kg) of body weight each day — for example romaine lettuce, coriander, parsley, basil, dill and bok choy. Use three or more kinds and add new ones one at a time. Fruit is a treat: no more than about 1 teaspoon per 2 lb of body weight a day.</p>
       <h2>Young and older rabbits</h2>
       <p>Rabbits under 7 months can eat unlimited alfalfa hay and alfalfa pellets to support growth. From 7 months to a year, switch gradually to grass hay and timothy pellets and cut pellets to about 1/2 cup per 6 lb. Older rabbits usually stay on the adult diet; if they lose weight, ask a vet whether to add more pellets.</p>
       <h2>Water</h2>
-      <p>Rabbits drink about 50–150 ml per kg of body weight a day — more in hot weather and on dry food. Always provide fresh water; many rabbits drink more from a heavy bowl than from a bottle.</p>
+      <p>Rabbits drink about 120 ml per kg of body weight a day — around 270 ml (9 fl oz) for a 5 lb rabbit — and more in hot weather. Always provide fresh water; many rabbits drink more from a heavy bowl than from a bottle.</p>
       <p class="small muted">For general information only. A rabbit that stops eating or stops passing droppings for 12 hours needs a vet urgently.</p>`,
   'crawl-space-encapsulation-cost-calculator': `
       <h2>What will encapsulating my crawl space cost?</h2>
-      <p>Enter the length and width of your crawl space and the height of its walls, choose a vapor barrier and describe the current condition. Then tick the extras you need — a dehumidifier, wall insulation, debris removal, mold treatment or a sump pump. The calculator gives a cost range, the price per square foot of floor, a line-by-line breakdown and a materials-only figure if you plan to do it yourself.</p>
+      <p>Enter the length and width of your crawl space and the height of its walls, choose a vapor barrier and describe the current condition. Then tick the extras you need — a dehumidifier, wall insulation, debris removal, mold remediation or a sump pump. The calculator gives a cost range, the price per square foot of floor, a line-by-line breakdown and a materials-only figure if you plan to do it yourself.</p>
       <h2>How the estimate is built</h2>
       <p>The prices are US national averages from 2024–2025 home cost guides, for installed work (labour and materials):</p>
       <ul>
@@ -4064,7 +4065,7 @@ Sitemap: https://example.com/wp-sitemap.xml</pre>
         <li><strong>Dehumidifier</strong>: about $1,200–$3,000 installed.</li>
         <li><strong>Rigid foam wall insulation</strong>: about $1.50–$3 per sq ft of wall.</li>
         <li><strong>Debris and old insulation removal</strong>: about $1–$2 per sq ft of floor.</li>
-        <li><strong>Mold treatment</strong>: about $500–$2,000. <strong>Sump pump and drainage</strong>: about $1,000–$3,000.</li>
+        <li><strong>Mold remediation</strong>: about $1,500–$4,000. <strong>Sump pump and drainage</strong>: about $1,000–$3,000.</li>
       </ul>
       <h2>Example</h2>
       <p>A 50 × 30 ft crawl space with 3 ft walls has 1,500 sq ft of floor and 480 sq ft of wall. With a 12 mil liner, a damp starting condition and a dehumidifier, the estimate comes to roughly $6,300–$12,300 — about $4.20–$8.20 per square foot of floor.</p>
@@ -4077,7 +4078,7 @@ Sitemap: https://example.com/wp-sitemap.xml</pre>
       <h2>How much will mold removal cost?</h2>
       <p>Enter the size of the moldy area, where it is and how bad it is. Add a professional inspection, HVAC duct cleaning or the cost of replacing drywall and insulation if you need them. The calculator gives a total range, a typical figure and a breakdown of each part of the job.</p>
       <h2>How the estimate works</h2>
-      <p>Professional remediation usually costs about <strong>$10–$25 per square foot</strong> of affected area, and the average job is about $2,200. The calculator adjusts for:</p>
+      <p>Professional remediation usually costs about <strong>$10–$25 per square foot</strong> of affected area, and the average job is about $2,300. The calculator adjusts for:</p>
       <ul>
         <li><strong>Location</strong>: attics and mold inside walls take more work and access, so they cost about 15–20% more. Every job also has a minimum — around $500 for a bathroom, basement or crawl space and around $1,000 for an attic.</li>
         <li><strong>Severity</strong>: surface mold on hard surfaces costs less; heavy growth where wood, insulation and drywall must be removed costs about 30% more.</li>
@@ -4105,11 +4106,11 @@ Sitemap: https://example.com/wp-sitemap.xml</pre>
         <li><strong>Crack sealing</strong> (epoxy or polyurethane injection): about $250–$800 per crack.</li>
         <li><strong>Piers</strong> to lift and support a sinking foundation: about $1,000–$3,000 each, depending on the type — concrete, steel push or helical — and the soil.</li>
         <li><strong>Carbon fiber straps</strong> for walls bowed less than about 2 inches: about $350–$1,000 each, usually one every 4–6 ft.</li>
-        <li><strong>Wall anchors</strong> for more serious bowing: about $500–$1,500 each, usually one every 5–7 ft.</li>
+        <li><strong>Wall anchors</strong> for more serious bowing: about $400–$700 each, usually one every 5–7 ft.</li>
         <li><strong>Slab lifting</strong> (mudjacking or foam): about $3–$6 per sq ft, with a minimum of around $500.</li>
         <li><strong>Structural engineer's report</strong>: about $300–$1,000.</li>
       </ul>
-      <p>The national average foundation repair is about $5,000, and most fall between about $2,200 and $8,100.</p>
+      <p>The national average foundation repair is about $5,100, and most fall between about $2,200 and $8,100.</p>
       <h2>Example</h2>
       <p>Two cracks sealed, 24 ft of bowing wall fixed with carbon fiber straps and an engineer's report come to about $2,550–$7,600: $500–$1,600 for the cracks, $1,750–$5,000 for five straps and $300–$1,000 for the report.</p>
       <h2>Signs you need a professional</h2>
@@ -4157,7 +4158,7 @@ Sitemap: https://example.com/wp-sitemap.xml</pre>
       <ul>
         <li><strong>Interior sealant or waterproof coating — $3–$9 per sq ft of wall.</strong> Works for walls that feel damp or show white powder (efflorescence), but not for water that runs in.</li>
         <li><strong>Interior drainage system — $40–$100 per linear foot.</strong> A channel is cut along the floor beside the wall, perforated pipe is laid in gravel, and the water is led to a sump pump. This is the most common fix for water seeping in where the wall meets the floor.</li>
-        <li><strong>Exterior waterproofing — $80–$200 per linear foot.</strong> The soil is dug out down to the footings, the wall is coated with a membrane and a footing drain is added. It costs the most, but it keeps water off the wall entirely.</li>
+        <li><strong>Exterior waterproofing — $70–$150 per linear foot.</strong> The soil is dug out down to the footings, the wall is coated with a membrane and a footing drain is added. It costs the most, but it keeps water off the wall entirely.</li>
       </ul>
       <h2>Find the cause first</h2>
       <p>Many wet basements are caused by water dumped right beside the house. Before paying for a big system, check that gutters are clear, downspouts discharge at least 4–6 ft from the wall, and the ground slopes away from the foundation. Water that appears only during heavy rain often points to these problems. Water that rises from the floor or stays for days suggests a high water table, which usually needs drainage and a sump pump.</p>
@@ -4171,8 +4172,8 @@ Sitemap: https://example.com/wp-sitemap.xml</pre>
       <p>Choose where the drain is going — the yard, along the outside of the foundation or inside the basement — and enter its length, depth and width. You get the installed price range, plus the materials for doing it yourself: tons of drain rock, feet of perforated pipe and square feet of filter fabric. It also shows how much the drain must fall over its length.</p>
       <h2>French drain cost per foot</h2>
       <ul>
-        <li><strong>Yard or lawn drain:</strong> about $15–$35 per foot installed.</li>
-        <li><strong>Exterior footing drain along the foundation:</strong> about $25–$60 per foot, because the trench is deeper and sits next to the house.</li>
+        <li><strong>Yard or lawn drain:</strong> about $10–$35 per foot installed.</li>
+        <li><strong>Exterior footing drain along the foundation:</strong> about $30–$90 per foot, because the trench is deeper and sits next to the house.</li>
         <li><strong>Interior basement drain:</strong> about $40–$100 per foot, because the concrete floor has to be cut and patched.</li>
       </ul>
       <p>Cutting through a driveway or patio, a long run to a distant outlet, rocky soil or tree roots all raise the price.</p>

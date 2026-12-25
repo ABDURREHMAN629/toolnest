@@ -494,7 +494,7 @@
         { id: 'skip', label: 'Skip first page (cover)', type: 'checkbox', value: false },
       ],
       async run(ctx, o) {
-        const { StandardFonts, rgb } = await UI.lib('pdflib');
+        const { StandardFonts, rgb, degrees } = await UI.lib('pdflib');
         const doc = await ctx.pdflib(), font = await doc.embedFont(StandardFonts.Helvetica);
         const pages = doc.getPages(), [r, g, b] = [1, 3, 5].map(i => parseInt(o.color.slice(i, i + 2), 16) / 255);
         const counted = pages.length - (o.skip ? 1 : 0);
@@ -502,16 +502,30 @@
           if (o.skip && i === 0) return;
           const n = (o.start || 1) + i - (o.skip ? 1 : 0);
           const text = o.fmt.replace('{n}', n).replace('{t}', counted + (o.start || 1) - 1);
-          const { x: bx, y: by, width, height } = p.getMediaBox();
-          const tw = font.widthOfTextAtSize(text, o.size), m = o.margin;
-          const x = bx + (o.pos[1] === 'c' ? (width - tw) / 2 : o.pos[1] === 'r' ? width - m - tw : m);
-          const y = by + (o.pos[0] === 'b' ? m : height - m - o.size);
-          p.drawText(text, { x, y, size: o.size, font, color: rgb(r, g, b) });
+          const v = visible(p), tw = font.widthOfTextAtSize(text, o.size), m = o.margin;
+          const x = o.pos[1] === 'c' ? (v.w - tw) / 2 : o.pos[1] === 'r' ? v.w - m - tw : m;
+          const y = o.pos[0] === 'b' ? m : v.h - m - o.size;
+          p.drawText(text, { ...v.at(x, y), size: o.size, font, color: rgb(r, g, b), rotate: degrees(v.r) });
         });
         showResult(ctx, await pdfBlob(doc), outName(ctx.file, '-numbered'), 'Page numbers added.');
       },
     });
   });
+
+  // The part of a page people actually see. Pages can be cropped, and phone scanners often add a "turn this page" flag,
+  // so a spot on the visible page has to be turned back into the page's own coordinates before anything is drawn there.
+  const visible = p => {
+    const norm = b => [Math.min(b.x, b.x + b.width), Math.min(b.y, b.y + b.height), Math.max(b.x, b.x + b.width), Math.max(b.y, b.y + b.height)];
+    const m = norm(p.getMediaBox()), c = norm(p.getCropBox());
+    let b = [Math.max(m[0], c[0]), Math.max(m[1], c[1]), Math.min(m[2], c[2]), Math.min(m[3], c[3])];
+    if (b[2] - b[0] < 1 || b[3] - b[1] < 1) b = m;
+    const W = b[2] - b[0], H = b[3] - b[1], r = ((p.getRotation().angle % 360) + 360) % 360;
+    return {
+      w: r % 180 ? H : W, h: r % 180 ? W : H, r, box: { left: b[0], bottom: b[1], right: b[2], top: b[3] },
+      // vx and vy are measured from the bottom left corner of the page as it is displayed
+      at: (vx, vy) => { const [x, y] = { 90: [W - vy, vx], 180: [W - vx, H - vy], 270: [vy, H - vx] }[r] || [vx, vy]; return { x: b[0] + x, y: b[1] + y }; },
+    };
+  };
 
   // Booklet imposition: pages are placed two per sheet side so that a double-sided print, folded in the middle,
   // reads in order (saddle stitch). Optional signatures split thick documents into several nested booklets.
@@ -545,16 +559,18 @@
       async run(ctx, o) {
         const { PDFDocument, degrees } = await UI.lib('pdflib');
         const src = await ctx.pdflib(), out = await PDFDocument.create();
-        const srcPages = src.getPages(), emb = await out.embedPages(srcPages);
-        const first = srcPages[0], rot0 = first.getRotation().angle % 180;
-        const [SW, SH] = SHEETS[o.paper] || (rot0 ? [first.getHeight() * 2, first.getWidth()] : [first.getWidth() * 2, first.getHeight()]);
+        const srcPages = src.getPages(), seen = srcPages.map(visible), emb = [];
+        // a page with nothing on it has no content to copy: leave its place empty
+        const full = srcPages.map((p, i) => i).filter(i => srcPages[i].node.Contents());
+        (await out.embedPages(full.map(i => srcPages[i]), full.map(i => seen[i].box))).forEach((e, k) => { emb[full[k]] = e; });
+        const [SW, SH] = SHEETS[o.paper] || [seen[0].w * 2, seen[0].h];
         const gap = Math.max(0, o.gap || 0), half = (SW - gap) / 2;
         const sides = bookletSides(srcPages.length, +o.sig);
         for (const side of sides) {
           const page = out.addPage([SW, SH]);
           (o.dir === 'rtl' ? [...side].reverse() : side).forEach((num, slot) => {
-            if (!num) return;
-            const e = emb[num - 1], r = ((srcPages[num - 1].getRotation().angle % 360) + 360) % 360;
+            if (!num || !emb[num - 1]) return;
+            const e = emb[num - 1], r = seen[num - 1].r;
             const [dw, dh] = r % 180 ? [e.height, e.width] : [e.width, e.height];
             const s = Math.min(half / dw, SH / dh), w = e.width * s, h = e.height * s;
             const X = slot ? half + gap + (half - dw * s) / 2 : (half - dw * s) / 2, Y = (SH - dh * s) / 2;
@@ -585,11 +601,11 @@
         const ti = await textImage(o.text, { size: o.size, color: o.color });
         const img = await doc.embedPng(ti.bytes);
         const th = o.angle * Math.PI / 180, cos = Math.cos(th), sin = Math.sin(th);
-        const place = (p, cx, cy) => p.drawImage(img, { x: cx - (ti.w / 2) * cos + (ti.h / 2) * sin, y: cy - (ti.w / 2) * sin - (ti.h / 2) * cos, width: ti.w, height: ti.h, rotate: degrees(o.angle), opacity: o.opacity / 100 });
+        const place = (p, v, cx, cy) => p.drawImage(img, { ...v.at(cx - (ti.w / 2) * cos + (ti.h / 2) * sin, cy - (ti.w / 2) * sin - (ti.h / 2) * cos), width: ti.w, height: ti.h, rotate: degrees(o.angle + v.r), opacity: o.opacity / 100 });
         doc.getPages().forEach(p => {
-          const { x, y, width, height } = p.getMediaBox();
-          if (o.layout === 'center') place(p, x + width / 2, y + height / 2);
-          else { const sx = ti.w * 0.9 + 60, sy = ti.h * 3 + 40; let row = 0; for (let yy = y + sy / 2; yy < y + height + sy / 2; yy += sy, row++) for (let xx = x + (row % 2 ? 0 : sx / 2); xx < x + width + sx / 2; xx += sx) place(p, xx, yy); }
+          const v = visible(p);
+          if (o.layout === 'center') place(p, v, v.w / 2, v.h / 2);
+          else { const sx = ti.w * 0.9 + 60, sy = ti.h * 3 + 40; let row = 0; for (let yy = sy / 2; yy < v.h + sy / 2; yy += sy, row++) for (let xx = row % 2 ? 0 : sx / 2; xx < v.w + sx / 2; xx += sx) place(p, v, xx, yy); }
         });
         showResult(ctx, await pdfBlob(doc), outName(ctx.file, '-watermarked'), 'Watermark added.');
       },
@@ -698,13 +714,14 @@
       },
       async run(ctx) {
         if (!placements.length) throw new Error('Click on the page to place your signature first.');
+        const { degrees } = await UI.lib('pdflib');
         const doc = await ctx.pdflib();
         const cache = {};
         for (const p of placements) {
           const img = cache[p.url] || (cache[p.url] = await doc.embedPng(await (await fetch(p.url)).arrayBuffer()));
-          const page = doc.getPage(p.page - 1), { x: bx, y: by, width, height } = page.getMediaBox();
-          const w = p.w * width, h = w / p.ratio;
-          page.drawImage(img, { x: bx + p.x * width, y: by + height - p.y * height - h, width: w, height: h });
+          const page = doc.getPage(p.page - 1), v = visible(page);
+          const w = p.w * v.w, h = w / p.ratio;
+          page.drawImage(img, { ...v.at(p.x * v.w, v.h - p.y * v.h - h), width: w, height: h, rotate: degrees(v.r) });
         }
         showResult(ctx, await pdfBlob(doc), outName(ctx.file, '-signed'), `Signature applied in ${placements.length} place(s).`);
       },

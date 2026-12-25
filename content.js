@@ -460,12 +460,13 @@ module.exports = {
   'discord-timestamp-generator': `
       <h2>How Discord timestamps work</h2>
       <p>If you type “game night at 8 PM” in a Discord server, everyone reads it in their own time zone and half of them show up at the wrong time. A Discord timestamp fixes that. You paste a short code like <code>&lt;t:1792540800:F&gt;</code>, and Discord shows each reader the time converted to <em>their</em> time zone and language. The number is a Unix timestamp — the seconds since 1 January 1970 UTC.</p>
-      <h2>The 7 styles</h2>
+      <h2>The 9 styles</h2>
       <ul>
-        <li><code>:t</code> short time (8:00 PM) and <code>:T</code> long time (8:00:00 PM)</li>
+        <li><code>:t</code> short time (8:00 PM) and <code>:T</code> medium time (8:00:00 PM)</li>
         <li><code>:d</code> short date (10/20/2026) and <code>:D</code> long date (October 20, 2026)</li>
-        <li><code>:f</code> date and time — the default if you leave the style out</li>
-        <li><code>:F</code> full date with weekday and time</li>
+        <li><code>:f</code> long date and short time (October 20, 2026 at 8:00 PM), the default if you leave the style out</li>
+        <li><code>:F</code> full date with the weekday, and the time</li>
+        <li><code>:s</code> short date and time (10/20/2026, 8:00 PM) and <code>:S</code> the same with seconds. These two are newer, so older guides list only seven styles.</li>
         <li><code>:R</code> relative time (“in 3 hours”, “2 days ago”), which keeps updating in Discord — perfect for countdowns</li>
       </ul>
       <h2>Tips</h2>
@@ -771,7 +772,7 @@ module.exports = {
 
   'instagram-unfollowers-tracker': `
       <h2>Why this tracker never asks for your password</h2>
-      <p>Most “unfollowers” apps ask you to log in with your Instagram password. That gives a stranger full access to your account, and Instagram regularly restricts or locks accounts that use them. This tracker works differently: it reads the copy of your followers and following lists that <strong>Instagram itself</strong> gives you through <em>Download your information</em>. You never log in here, and the file is read inside your browser — it is not uploaded.</p>
+      <p>Most “unfollowers” apps ask you to log in with your Instagram password. That gives a stranger full access to your account, and Instagram regularly restricts or locks accounts that use them. This tracker works differently: it reads the copy of your followers and following lists that <strong>Instagram itself</strong> gives you when you export your information. You never log in here, and the file is read inside your browser — it is not uploaded.</p>
       <h2>What the three lists mean</h2>
       <ul>
         <li><strong>Don't follow you back</strong> — accounts you follow that don't follow you. This is the list most people want.</li>
@@ -802,9 +803,9 @@ module.exports = {
       <p>Instagram doesn't show a “not following back” list, and third-party apps that promise one usually want your password. This page uses Instagram's own data download instead: request your <em>Followers and following</em> data in JSON format, drop the ZIP file here, and you instantly get the list of accounts you follow that don't follow you.</p>
       <h2>Step by step</h2>
       <ol>
-        <li>Instagram → <strong>Settings → Accounts Center → Your information and permissions → Download your information</strong>.</li>
-        <li><strong>Download or transfer information</strong> → your account → <strong>Some of your information</strong> → tick <strong>Followers and following</strong>.</li>
-        <li><strong>Download to device</strong>, date range <strong>All time</strong>, format <strong>JSON</strong> → <strong>Create files</strong>.</li>
+        <li>Instagram → <strong>Settings → Accounts Center</strong> (or <strong>Meta Account</strong>) <strong>→ Your information and permissions → Export your information → Create export</strong>.</li>
+        <li>Your profile → <strong>Export to device</strong> → keep only <strong>Followers and following</strong>.</li>
+        <li>Date range <strong>All time</strong>, format <strong>JSON</strong> → <strong>Start export</strong>.</li>
         <li>When Instagram's email arrives, download the ZIP and drop it on this page.</li>
       </ol>
       <p>Everything is processed in your browser; nothing is sent to us or to anyone else.</p>
@@ -1056,7 +1057,7 @@ module.exports = {
 
   'remove-background': `
       <h2>AI background removal in your browser</h2>
-      <p>A small AI model trained to separate people and objects from their background runs directly in your browser. The first time, it downloads the model (a few MB); after that, removing a background takes a few seconds. You get a transparent PNG, or you can fill the background with a solid colour such as white for ID and passport photos.</p>
+      <p>A small AI model trained to separate people and objects from their background runs directly in your browser. The first time, it downloads the model (a few MB); after that, removing a background takes a few seconds. You get a transparent PNG, or you can fill the background with a solid colour such as white for product pictures and profile photos.</p>
       <h2>For the cleanest cut-out</h2>
       <ul>
         <li>Use a photo where the subject is in focus and clearly separated from the background.</li>
@@ -1066,7 +1067,7 @@ module.exports = {
       <h2>Four kinds of background</h2>
       <ul>
         <li><strong>Transparent</strong> — a PNG cut-out you can place on any design, slide or product listing.</li>
-        <li><strong>White</strong> — the usual requirement for marketplace product photos and many ID photos.</li>
+        <li><strong>White</strong> — the usual requirement for marketplace product photos.</li>
         <li><strong>Color</strong> — any colour from the picker, for profile pictures and branded images.</li>
         <li><strong>Blur</strong> — keeps the original scene but softens it behind the subject, like a portrait-mode photo.</li>
       </ul>
@@ -1074,7 +1075,7 @@ module.exports = {
       <h2>The first run takes longer</h2>
       <p>The first time you use the tool, your browser downloads the AI model, and a progress bar shows how much is left. After that it stays cached, so later photos are processed in seconds. A recent version of Chrome, Edge or Firefox on a laptop or desktop gives the fastest results; on older phones it can take a little while.</p>
       <h2>Passport and ID photos</h2>
-      <p>Removing the background is only one requirement — the photo also has to be the right size with the head in the right position. The <a href="/passport-photo-maker">Passport Photo Maker</a> handles the sizing; use a plain white or light background here first if your original was taken against a busy wall.</p>`,
+      <p>Don't use this tool for a passport photo. The US State Department refuses photos changed with apps, filters or AI, and the UK asks for photos that are unaltered by computer software. If the wall behind you is too busy, hang up a white sheet and take the picture again, then size it with the <a href="/passport-photo-maker">Passport Photo Maker</a>. For a staff badge, a library card or a CV, where nobody checks, a replaced background is fine.</p>`,
 
   'image-to-text': `
       <h2>Extract text from images and scans (OCR)</h2>
@@ -1645,21 +1646,28 @@ module.exports = {
 
   'passport-photo-maker': `
       <h2>Official passport photo sizes at home</h2>
-      <p>Take a photo against a plain wall and upload it. The tool crops it to the official size for your country, lets you set the background colour (white is standard), and prepares a sheet for printing — no studio fee and no app.</p>
+      <p>Take a photo against a plain wall and upload it. The tool crops it to the size you choose and prepares a sheet for printing, with no app to install. It does not change your face or the background, because an edited photo can be refused.</p>
       <h2>Sizes included</h2>
       <ul>
         <li><strong>35 × 45 mm</strong> — UK, EU, Pakistan, India, Australia and most countries.</li>
         <li><strong>2 × 2 in (51 × 51 mm)</strong> — USA and Indian visas.</li>
-        <li><strong>50 × 70 mm</strong> Canada · <strong>33 × 48 mm</strong> China · <strong>40 × 60 mm</strong> Saudi Arabia · <strong>35 × 50 mm</strong> Malaysia · <strong>40 × 50 mm</strong> UAE visa.</li>
+        <li><strong>50 × 70 mm</strong> Canada · <strong>33 × 48 mm</strong> China · <strong>40 × 60 mm</strong> Saudi passport · <strong>35 × 50 mm</strong> Malaysia · <strong>43 × 55 mm</strong> UAE visa.</li>
+        <li><strong>Custom</strong> — type the width and height in millimetres if your form asks for another size.</li>
       </ul>
-      <p>The same sizes work for visa applications and many ID cards.</p>
+      <p>The same sizes work for visa applications and many ID cards. Rules change, so compare with the form you are filling in.</p>
+      <h2>Where a home photo is not accepted</h2>
+      <ul>
+        <li><strong>Canada:</strong> passport photos must be taken in person by a commercial photographer or studio.</li>
+        <li><strong>Germany:</strong> since 1 May 2025 only digital photos from a certified studio, or taken at the passport office, are accepted.</li>
+        <li><strong>Australia:</strong> prints must be made with dye sublimation, not an inkjet printer.</li>
+      </ul>
       <h2>Printing</h2>
-      <p>Download a 4 × 6 inch (10 × 15 cm) sheet to print cheaply at any photo kiosk, or an A4 sheet for a home printer. Print at 100% scale so the size stays exact.</p>
+      <p>Download a 4 × 6 inch (10 × 15 cm) sheet to print cheaply at any photo kiosk, or an A4 sheet for a home printer (it keeps a 4 mm edge free, because most printers can't print there). Print at 100% scale so the size stays exact.</p>
       <h2>Tips for a photo that gets accepted</h2>
       <ul>
         <li>Use even lighting, with no shadows on your face or the background.</li>
         <li>Look straight at the camera with a neutral expression, and avoid glare on glasses.</li>
-        <li>Need a white background? Use the <a href="/remove-background">Background Remover</a> first.</li>
+        <li>Stand in front of a plain white or light wall. Don't swap the background with an app: the US and the UK want an unedited photo.</li>
       </ul>
       <p>It runs in the browser on Windows, Mac and phones.</p>`,
 

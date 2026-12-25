@@ -369,6 +369,53 @@
     });
     has('Density: "green tea" 3 times in 15 words = 40% as a phrase, "green" 20%', kd, /TOTAL WORDS 15/i, 'green tea 3 40.0%', 'green 3 20.0%');
 
+    // Contacts from Excel: a 12-digit number shows as 9.23E+11 in the sheet but must reach the contact with every digit
+    const toVcf = async (name, make) => calcOut('vcf-converter', {}, {
+      preset: { dir: 'to-vcf' },
+      inspect: async el => {
+        const dt = new DataTransfer(); dt.items.add(new File([await make()], name));
+        const inp = el.querySelector('input[type=file]'); inp.files = dt.files; inp.dispatchEvent(new Event('change', { bubbles: true }));
+        for (let i = 0; i < 60 && !el.querySelector('.preview').textContent; i++) await sleep(50);
+        return flat(el.querySelector('.preview').innerText);
+      },
+    });
+    o = await toVcf('phones.xlsx', async () => { const X = await UI.lib('xlsx'), wb = X.utils.book_new(); X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet([['Name', 'Phone'], ['Sara Ahmed', 923001234567]]), 'S'); return X.write(wb, { type: 'array', bookType: 'xlsx' }); });
+    ok('Excel contacts: 12-digit phone keeps every digit', /TEL;TYPE=CELL:923001234567\b/.test(o) && !/E\+|cut short/.test(o), o);
+    o = await toVcf('phones.csv', async () => 'Name,Phone\nSara Ahmed,9.23E+11\nJohn Miller,07700900123\n');
+    has('Excel contacts: a CSV with a shortened number gives a warning', o, '1 phone number is cut short', 'original Excel file');
+
+    // PDF pages with a rotation flag (phone scans) or a crop: whatever we draw must land where the person sees it
+    if (!Tools.has('sign-pdf')) await UI.script('/assets/js/tools/pdf.js');
+    {
+      const { PDFDocument, degrees } = await UI.lib('pdflib');
+      const page = async (rot, crop) => { const d = await PDFDocument.create(), p = d.addPage([595, 842]); p.setRotation(degrees(rot)); if (crop) p.setCropBox(...crop); return new File([await d.save()], 'p.pdf', { type: 'application/pdf' }); };
+      // centre of everything that is not white, in % of the visible page: [across, down]
+      const ink = async blob => {
+        const c = await UI.renderPage(await UI.openPdf(blob), 1, 1), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let sx = 0, sy = 0, n = 0;
+        for (let i = 0; i < d.length; i += 4) { const w = 765 - d[i] - d[i + 1] - d[i + 2]; if (w > 60) { const p = i / 4; sx += (p % c.width) * w; sy += Math.floor(p / c.width) * w; n += w; } }
+        return n ? [Math.round(sx / n / c.width * 100), Math.round(sy / n / c.height * 100)] : [-1, -1];
+      };
+      const near = (a, x, y) => Math.abs(a[0] - x) <= 3 && Math.abs(a[1] - y) <= 3;
+      const sign = f => runTool('sign-pdf', [f], async el => {
+        [...el.querySelectorAll('.seg-wrap button')].find(b => /Type/.test(b.textContent)).click(); setVal(el, '.tname', 'Test Person');
+        const st = el.querySelector('.stage'); for (let i = 0; i < 60 && !st.querySelector('canvas'); i++) await sleep(50);
+        const r = st.getBoundingClientRect(); st.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: r.left + r.width * 0.7, clientY: r.top + r.height * 0.85 })); await settle();
+      });
+      const cases = [[0], [90], [180], [270], [0, [100, 200, 300, 400]], [90, [100, 200, 300, 400]]], bad = { sign: [], num: [], mark: [] };
+      for (const [rot, crop] of cases) {
+        const f = await page(rot, crop), tag = rot + (crop ? ' cropped' : '');
+        await sign(f); let at = await ink(__dl[0].d); if (!near(at, 70, 85)) bad.sign.push(tag + ': ' + at);
+        await runTool('add-page-numbers', [f]); at = await ink(__dl[0].d); if (Math.abs(at[0] - 50) > 2 || at[1] < 88) bad.num.push(tag + ': ' + at);
+        await runTool('watermark-pdf', [f]); at = await ink(__dl[0].d); if (!near(at, 50, 50)) bad.mark.push(tag + ': ' + at);
+      }
+      ok('Sign PDF: signature lands where you click, also on rotated and cropped pages', !bad.sign.length, bad.sign.join(' | '));
+      ok('Page numbers: bottom centre of the page as displayed, also rotated and cropped', !bad.num.length, bad.num.join(' | '));
+      ok('Watermark: centred on the page as displayed, also rotated and cropped', !bad.mark.length, bad.mark.join(' | '));
+      await runTool('pdf-booklet-maker', [await page(90, [100, 200, 300, 400])]);
+      const bk = await (await UI.openPdf(__dl[0].d)).getPage(1);
+      ok('Booklet: an empty, cropped, rotated 300 x 400 page still makes an 800 x 300 sheet', Math.round(bk.view[2]) === 800 && Math.round(bk.view[3]) === 300, bk.view.join(' '));
+    }
+
     const fails = R.filter(r => !r.pass);
     return { passed: R.length - fails.length, total: R.length, fails };
   };

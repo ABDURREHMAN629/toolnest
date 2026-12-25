@@ -108,6 +108,7 @@
         { id: 'kb', label: 'Max size per image', type: 'number', value: 100, min: 5, unit: 'KB', show: v => v.mode === 'target' },
         { id: 'format', label: 'Output format', type: 'select', value: 'same', options: [['same', 'Same as input'], ...FORMAT_OPTS] },
         { id: 'maxw', label: 'Max width (optional)', type: 'number', value: '', placeholder: 'e.g. 1920', unit: 'px' },
+        { id: 'keep', label: 'Keep the pixel size (even if it gets blurry)', type: 'checkbox', value: false, show: v => v.mode === 'target' },
       ],
       async process(file, o) {
         const img = await UI.loadImage(file);
@@ -117,16 +118,25 @@
         let c = resample(img, w, h), blob;
         if (o.mode === 'target') {
           const target = Math.max(1, o.kb || 100) * 1024;
-          for (let attempt = 0; attempt < 10; attempt++) {
+          for (let attempt = 0; attempt < 12; attempt++) {
+            const long = Math.max(c.width, c.height);
             if (type === 'image/png') {
               for (const colors of [256, 128, 64, 32, 16]) { blob = await encode(c, type, 1, colors); if (blob.size <= target) break; }
-            } else {
-              let lo = 0.05, hi = 0.95, best = null;
-              for (let i = 0; i < 7; i++) { const m = (lo + hi) / 2; const b = await encode(c, type, m); if (b.size <= target) { best = b; lo = m; } else hi = m; }
-              blob = best || await encode(c, type, 0.05);
+              if (blob.size <= target || o.keep) break;
+              c = resample(c, c.width * 0.8, c.height * 0.8);
+              continue;
             }
-            if (blob.size <= target) break;
-            c = resample(c, c.width * 0.8, c.height * 0.8);
+            // A 4K photo forced into 100 KB needs quality 7 and turns into blocks; at 1,200 px the same 100 KB allows quality 85.
+            // So while the picture is over 1,000 px, don't go below quality 50: make it smaller instead.
+            const floor = !o.keep && long > 1000 ? 0.5 : 0.05;
+            blob = await encode(c, type, floor);
+            if (blob.size <= target) {
+              for (let i = 0, lo = floor, hi = 0.95; i < 6; i++) { const m = (lo + hi) / 2, b = await encode(c, type, m); if (b.size <= target) { blob = b; lo = m; } else hi = m; }
+              break;
+            }
+            if (o.keep) break;
+            const s = Math.max(0.5, Math.min(0.9, Math.sqrt(target / blob.size))), k = long > 1000 && long * s < 1000 ? 1000 / long : s;
+            c = resample(img, c.width * k, c.height * k); // always from the original, so it stays sharp
           }
         } else {
           const colors = o.q >= 95 ? 0 : o.q >= 60 ? 256 : o.q >= 40 ? 128 : o.q >= 25 ? 64 : 32;
@@ -134,7 +144,8 @@
         }
         let note = '';
         if (o.mode === 'quality' && blob.size >= file.size && type === file.type && c.width === img.naturalWidth) { blob = file; note = 'already optimized — kept original'; }
-        if (o.mode === 'target' && blob.size > Math.max(1, o.kb) * 1024) note = 'could not reach target size';
+        if (o.mode === 'target' && blob.size > Math.max(1, o.kb) * 1024) note = o.keep ? 'could not reach the target at this pixel size' : 'could not reach target size';
+        else if (o.mode === 'target' && c.width < Math.round(w)) note = `made smaller from ${Math.round(w)}×${Math.round(h)} so it stays clear`;
         return { blob, orig: file.size, name: `${UI.baseName(file.name)}-compressed.${UI.ext(type)}`, dim: `${c.width}×${c.height}`, note };
       },
     });
@@ -721,7 +732,13 @@
     $('.go').onclick = async () => { if (!canvas) return UI.toast('Add an SVG first'); const t = form.get().fmt; UI.download(await UI.canvasBlob(canvas, t, 0.95), `image-${canvas.width}x${canvas.height}.${UI.ext(t)}`); };
   });
 
-  const PASSPORT = [['35x45', '35 × 45 mm — UK, EU, Pakistan, India, Australia, most countries'], ['50.8x50.8', '2 × 2 in (51 × 51 mm) — USA, India visa'], ['50x70', '50 × 70 mm — Canada'], ['33x48', '33 × 48 mm — China'], ['40x60', '40 × 60 mm — Saudi Arabia'], ['35x50', '35 × 50 mm — Malaysia'], ['40x50', '40 × 50 mm — UAE visa']];
+  const PASSPORT = [['35x45', '35 × 45 mm — UK, EU, Pakistan, India, Australia, most countries'], ['50.8x50.8', '2 × 2 in (51 × 51 mm) — USA, India visa'], ['50x70', '50 × 70 mm — Canada'], ['33x48', '33 × 48 mm — China'], ['40x60', '40 × 60 mm — Saudi passport'], ['35x50', '35 × 50 mm — Malaysia'], ['43x55', '43 × 55 mm — UAE visa'], ['custom', 'Custom size (mm)']];
+  const PASSPORT_NOTE = {
+    '35x45': '<strong>UK:</strong> printed photos must be unedited and not cut down from a larger picture. <strong>Germany:</strong> since May 2025 only digital photos from a certified studio or the passport office are accepted.',
+    '50.8x50.8': '<strong>US:</strong> the real background must be white or off-white. The State Department refuses photos changed with apps, filters or AI, so retake the photo instead of replacing the background.',
+    '50x70': '<strong>Canada:</strong> passport photos must be taken in person by a commercial photographer or studio. A home print is not accepted.',
+    custom: 'Type the size your form asks for, in millimetres (1 inch = 25.4 mm).',
+  };
   Tools.define('passport-photo-maker', root => {
     singleImage(root, {
       title: 'Choose a clear, front-facing photo',
@@ -729,17 +746,21 @@
         work.innerHTML = `<div class="row opts"></div><div class="grid-2" style="align-items:start">
           <div class="stack" style="align-items:center"><div class="stage" style="position:relative;touch-action:none;cursor:grab;line-height:0;box-shadow:var(--shadow-lg)"><canvas class="cv"></canvas></div><div class="small muted text-center">Drag the photo to position it. Fit the head inside the oval, eyes on the line.</div></div>
           <div class="stack"><div class="field"><label>Zoom</label><input type="range" class="zoom" min="0.3" max="4" step="0.01" value="1"></div>
-          <div class="notice small">Tips: plain white or light background, even lighting, neutral expression, no glasses glare. Need a white background? Use our <a href="remove-background">Background Remover</a> first.</div>
+          <div class="notice small">Tips: stand in front of a plain white or light wall in even light, with a neutral expression and no glasses. Don't edit the face or swap the background with an app: several countries refuse edited photos.</div><div class="notice small rule" hidden></div>
           <div class="btn-row"><button class="btn lg one">⬇ Single photo</button><button class="btn lg success sheet">⬇ Print sheet</button></div><button class="btn ghost chg">Choose another photo</button></div></div>`;
         const $ = UI.q(work);
         const form = UI.fields($('.opts'), [
           { id: 'size', label: 'Photo size', type: 'select', value: '35x45', options: PASSPORT, cls: 'grow' },
+          { id: 'cw', label: 'Width', type: 'number', value: 35, min: 10, max: 150, unit: 'mm', show: v => v.size === 'custom' },
+          { id: 'ch', label: 'Height', type: 'number', value: 45, min: 10, max: 150, unit: 'mm', show: v => v.size === 'custom' },
           { id: 'sheet', label: 'Print sheet', type: 'select', value: '4x6', options: [['4x6', '4 × 6 in (10 × 15 cm)'], ['a4', 'A4 paper']] },
           { id: 'bg', label: 'Fill color', type: 'color', value: '#ffffff' },
         ], () => { setup(); draw(); });
         let pw, ph, Vw, Vh, zoom = 1, ox = 0, oy = 0;
         const setup = () => {
-          [pw, ph] = form.get().size.split('x').map(Number);
+          const o = form.get(), lim = n => Math.min(150, Math.max(10, +n || 10));
+          [pw, ph] = o.size === 'custom' ? [lim(o.cw), lim(o.ch)] : o.size.split('x').map(Number);
+          $('.rule').hidden = !PASSPORT_NOTE[o.size]; $('.rule').innerHTML = PASSPORT_NOTE[o.size] || '';
           Vh = 380; Vw = Math.round(Vh * pw / ph);
           const c = $('.cv'); c.width = Vw * 2; c.height = Vh * 2; c.style.width = Vw + 'px'; c.style.height = Vh + 'px';
           const base = Math.max(Vw / img.naturalWidth, Vh / img.naturalHeight); zoom = base; $('.zoom').min = base * 0.5; $('.zoom').max = base * 5; $('.zoom').value = base;
@@ -765,11 +786,12 @@
           st.addEventListener('pointermove', mv); st.addEventListener('pointerup', up);
         });
         const photo = () => { const W = Math.round(pw / 25.4 * 300), H = Math.round(ph / 25.4 * 300); const c = UI.canvas(W, H); paint(c.getContext('2d'), W, H, false); return c; };
-        $('.one').onclick = async () => UI.download(await UI.canvasBlob(photo(), 'image/jpeg', 0.95), `passport-photo-${form.get().size}mm.jpg`);
+        $('.one').onclick = async () => UI.download(await UI.canvasBlob(photo(), 'image/jpeg', 0.95), `passport-photo-${pw}x${ph}mm.jpg`);
         $('.sheet').onclick = async () => {
           const p = photo(), [SW, SH] = form.get().sheet === 'a4' ? [2480, 3508] : [1200, 1800];
-          const cols = Math.floor(SW / p.width), rows = Math.floor(SH / p.height);
-          const gap = Math.max(0, Math.min(24, (SW - cols * p.width) / (cols + 1), (SH - rows * p.height) / (rows + 1)));
+          const edge = SW === 2480 ? 50 : 0; // home printers can't print the outer 4 mm of an A4 page; photo labs print 4 × 6 in to the edge
+          const cols = Math.floor((SW - 2 * edge) / p.width), rows = Math.floor((SH - 2 * edge) / p.height);
+          const gap = Math.max(0, Math.min(24, (SW - 2 * edge - cols * p.width) / (cols + (edge ? -1 : 1) || 1), (SH - 2 * edge - rows * p.height) / (rows + (edge ? -1 : 1) || 1)));
           if (!cols || !rows) return UI.toast('This photo size does not fit on the selected sheet');
           const s = UI.canvas(SW, SH), x = s.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, SW, SH);
           const mx = (SW - cols * p.width - (cols - 1) * gap) / 2, my = (SH - rows * p.height - (rows - 1) * gap) / 2;

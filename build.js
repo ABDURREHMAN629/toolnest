@@ -579,9 +579,15 @@ write('404.html', head({ title: `Page not found | ${config.name}`, desc: 'Page n
 
 // Hidden (noindex) tool pages stay out of the sitemap.
 const urls = pages.filter(p => p !== '404.html' && !NOINDEX.has(p.replace(/.html$/, '')));
+// Posts that were still in Google's index when their text was reworked on Dec 25, 2026. The page itself shows the new date;
+// the sitemap leaves it out so that nothing asks Google to hurry. Review on Dec 31, 2026: empty this list if the dropped posts recover.
+const NO_LASTMOD = new Set(['how-to-calculate-gpa', 'how-to-make-a-qr-code', 'how-to-reduce-image-size-in-kb', 'how-to-reduce-pdf-size-for-email',
+  'how-to-remove-background-from-image', 'how-to-screen-record', 'how-to-see-who-unfollowed-you-on-instagram', 'how-to-take-a-passport-photo-at-home',
+  'how-to-test-a-laptop-keyboard', 'import-contacts-from-excel-to-iphone-android', 'military-time-chart', 'mouse-double-clicking-fix',
+  'what-is-a-good-typing-speed'].map(s => `blog/${s}.html`));
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(p => `  <url><loc>${esc(abs(p))}</loc><lastmod>${lastmod[p] || dates[p][0]}</lastmod></url>`).join('\n')}
+${urls.map(p => `  <url><loc>${esc(abs(p))}</loc>${NO_LASTMOD.has(p) ? '' : `<lastmod>${lastmod[p] || dates[p][0]}</lastmod>`}</url>`).join('\n')}
 </urlset>
 `);
 pageDates.save(dates);

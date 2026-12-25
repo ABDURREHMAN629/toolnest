@@ -630,8 +630,10 @@
       $('.err').innerHTML = '';
       if (dir === 'to-vcf') {
         if (/\.(xlsx|xls|ods)$/i.test(f.name)) {
-          const XLSX = await UI.lib('xlsx'), wb = XLSX.read(await f.arrayBuffer(), { type: 'array' });
-          rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: '' }).filter(r => r.some(x => String(x).trim()));
+          const XLSX = await UI.lib('xlsx'), wb = XLSX.read(await f.arrayBuffer(), { type: 'array' }), ws = wb.Sheets[wb.SheetNames[0]];
+          // Excel shows a long phone number as 9.23E+11, but the file still holds every digit: use the digits, not the display text.
+          for (const k in ws) { const c = ws[k]; if (c && c.t === 'n' && /E\+/i.test(c.w || '')) c.w = String(c.v); }
+          rows = XLSX.utils.sheet_to_json(ws, { header: 1, raw: false, defval: '' }).filter(r => r.some(x => String(x).trim()));
         } else {
           const t = (await UI.readFile(f)).replace(/^\uFEFF/, ''), first = t.split('\n')[0] || '';
           rows = csvParse(t, [',', ';', '\t', '|'].map(c => [c, first.split(c).length]).sort((a, b) => b[1] - a[1])[0][0]);
@@ -658,8 +660,8 @@
       $('.zipb').hidden = false; preview();
     }
     function preview() {
-      const list = built(), ver = opts.get().ver;
-      $('.preview').innerHTML = list.length ? `<div class="notice success">✓ ${list.length} contact${list.length > 1 ? 's' : ''} ready. Preview of the first one:</div><pre class="small mono card-sub" style="white-space:pre-wrap;margin:0">${esc(toVcard(list[0], ver))}</pre>` : '<div class="notice error">No contacts found yet — choose which columns hold the name and phone number.</div>';
+      const list = built(), ver = opts.get().ver, cut = list.filter(c => [c.tel, c.tel2].some(t => /^\+?\d([.,]\d+)?E\+\d+$/i.test(t))).length;
+      $('.preview').innerHTML = (cut ? `<div class="notice error">⚠️ ${cut} phone number${cut > 1 ? 's are' : ' is'} cut short (like 9.23E+11). Excel did this when it saved the CSV, and the missing digits are not in the file any more. Choose the original Excel file (.xlsx) instead: it still has the full numbers.</div>` : '') + (list.length ? `<div class="notice success">✓ ${list.length} contact${list.length > 1 ? 's' : ''} ready. Preview of the first one:</div><pre class="small mono card-sub" style="white-space:pre-wrap;margin:0">${esc(toVcard(list[0], ver))}</pre>` : '<div class="notice error">No contacts found yet — choose which columns hold the name and phone number.</div>');
     }
     const toRows = list => {
       const nt = Math.min(5, Math.max(1, ...list.map(c => c.tel.length))), ne = Math.min(3, Math.max(1, ...list.map(c => c.email.length)));
@@ -814,10 +816,10 @@ ${g.lines.map(l => o.asRoute ? `<rte><name>${xmlEsc(l.name)}</name>${l.pts.map(q
     root.innerHTML = `<div class="stack">
       <div class="notice small">🔒 No Instagram login needed. Your file is read inside your browser and never uploaded — unlike apps that ask for your password and can get your account restricted.</div>
       <details class="card-sub"><summary><strong>How to get your Instagram data file (2 minutes)</strong></summary><ol class="small mt">
-        <li>In the Instagram app open <strong>Settings → Accounts Center → Your information and permissions → Download your information</strong>.</li>
-        <li>Choose <strong>Download or transfer information</strong>, pick your account, then <strong>Some of your information</strong>.</li>
-        <li>Tick only <strong>Followers and following</strong> → <strong>Download to device</strong>.</li>
-        <li>Set <strong>Date range: All time</strong> and <strong>Format: JSON</strong>, then <strong>Create files</strong>. Instagram emails you when the ZIP is ready (usually within minutes).</li>
+        <li>In the Instagram app open <strong>Settings → Accounts Center</strong> (some accounts show <strong>Meta Account</strong>) <strong>→ Your information and permissions → Export your information → Create export</strong>. Older versions call it “Download your information”.</li>
+        <li>Pick your profile, then <strong>Export to device</strong>.</li>
+        <li>In the info to export, keep only <strong>Followers and following</strong>.</li>
+        <li>Set the <strong>date range to All time</strong> and the <strong>format to JSON</strong>, then <strong>Start export</strong>. Instagram emails you when the ZIP is ready. A small export is often quick, but Instagram says it can take longer.</li>
         <li>Drop that ZIP file below — or the <em>followers_1.json</em> and <em>following.json</em> files from inside it.</li></ol></details>
       <div class="dz"></div><div class="err"></div><div class="out stack"></div></div>`;
     const $ = UI.q(root);

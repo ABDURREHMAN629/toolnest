@@ -252,6 +252,123 @@ const PAGES = {
     { n: 'Search Engine Roundtable — No optimal keyword density', u: 'https://www.seroundtable.com/google-search-optimal-keyword-density-34826.html', s: 'Google’s 2023 answer' },
   ], note: 'The percentage ranges are rules of thumb, not Google rules.' },
 
+  'blog/discord-timestamps': { list: [
+    { n: 'Discord Developers — Message formatting', u: 'https://docs.discord.com/developers/reference', s: 'the nine timestamp styles and their names' },
+  ], note: 'The example codes were made and decoded with our own timestamp generator.' },
+  'blog/how-many-words-is-a-5-minute-speech': { list: [
+    { n: 'Ronald Reagan Library — Address on the Space Shuttle Challenger', u: 'https://www.reaganlibrary.gov/archives/speech/address-nation-explosion-space-shuttle-challenger', s: 'the transcript we counted' },
+    { n: 'Ronald Reagan Library — Major speeches, 1985–1989', u: 'https://www.reaganlibrary.gov/archives/major-speeches-1964-1989/major-presidential-speeches-second-term-1985-1989', s: 'the length of the recording' },
+    { n: 'Toastmasters International — Ice Breaker evaluation (PDF)', u: 'https://www.toastmasters.org/websiteapps/pathways/tm100101_scorm12_20151004/tm100101/resources/8101e%20evaluation%20resource.pdf', s: 'the 4–6 minute first speech' },
+    { n: 'Brysbaert (2019) — How many words do we read per minute?', u: 'https://doi.org/10.1016/j.jml.2019.104047', s: 'average speeds for silent reading and reading aloud' },
+    { n: 'Wingrove (2017) — How suitable are TED talks for academic listening?', u: 'https://research.chalmers.se/en/publication/547664', s: 'the comparison of TED speakers with lecturers' },
+  ], note: 'The word count of the speech is our own.' },
+  'blog/how-many-pages-is-1000-words': { list: [
+    { n: 'Purdue OWL — APA general format', u: 'https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/general_format.html', s: 'the accepted fonts and sizes' },
+    { n: 'Brysbaert (2019) — How many words do we read per minute?', u: 'https://doi.org/10.1016/j.jml.2019.104047', s: 'the average silent reading speed' },
+  ], note: 'The page counts were measured in Microsoft Word with three different texts of exactly 1,000 words.' },
+  'blog/how-to-make-a-booklet-from-a-pdf': { list: [
+    { n: 'Microsoft Support — Create a booklet or book in Word', u: 'https://support.microsoft.com/en-us/word/create-a-booklet-or-book-in-word', s: 'the Book fold layout and flipping on the short edge' },
+  ], note: 'The sheet and blank-page counts come from test PDFs in our booklet maker.' },
+  'blog/how-to-calculate-hours-worked': { list: [
+    { n: 'Cornell Law School — 29 CFR § 785.18', u: 'https://www.law.cornell.edu/cfr/text/29/785.18', s: 'short breaks of 5 to about 20 minutes count as work time' },
+    { n: 'Cornell Law School — 29 CFR § 785.19', u: 'https://www.law.cornell.edu/cfr/text/29/785.19', s: 'meal breaks and being completely relieved from duty' },
+    { n: 'Cornell Law School — 29 CFR § 785.48', u: 'https://www.law.cornell.edu/cfr/text/29/785.48', s: 'rounding of clock times' },
+    { n: 'Cornell Law School — 29 U.S. Code § 207', u: 'https://www.law.cornell.edu/uscode/text/29/207', s: 'overtime after 40 hours' },
+    { n: 'California Department of Industrial Relations — Overtime', u: 'https://www.dir.ca.gov/dlse/faq_overtime.htm', s: 'daily overtime after 8 and 12 hours' },
+  ], note: 'All Excel results were checked in Microsoft Excel. This is general information, not legal advice.' },
+  'blog/stick-drift-test-and-fix': { list: [
+    { n: 'Xbox Wire — February 2024 update', u: 'https://news.xbox.com/en-us/2024/02/14/xbox-february-update-rolls-out-2024/', s: 'the thumbstick calibration tool and what it cannot fix' },
+    { n: 'Microsoft Learn — Getting started with XInput', u: 'https://learn.microsoft.com/en-us/windows/win32/xinput/getting-started-with-xinput', s: 'the suggested deadzones' },
+    { n: 'Nintendo Support — Calibrate the control sticks', u: 'https://en-americas-support.nintendo.com/app/answers/detail/a_id/68192', s: 'the Switch 2 menu' },
+    { n: 'Nintendo UK — Joy-Con control sticks', u: 'https://www.nintendo.com/en-gb/Support/Nintendo-Switch/Joy-Con-Control-Sticks-Are-Not-Responding-or-Respond-Incorrectly-responsiveness-syndrome-or-so-called-drifting--1908347.html', s: 'free repairs in the EEA, the UK and Switzerland' },
+    { n: 'PlayStation Support — DualSense troubleshooting', u: 'https://www.playstation.com/en-us/support/hardware/troubleshoot-dualsense/', s: 'the reset button' },
+  ] },
+  'blog/how-to-test-your-microphone': { list: [
+    { n: 'Microsoft — Cutting the wire without cutting the audio quality', u: 'https://techcommunity.microsoft.com/blog/windowsosplatform/cutting-the-wire-without-cutting-the-audio-quality/4447942', s: 'why Bluetooth headsets lose quality when the microphone is on' },
+    { n: 'Microsoft Support — Call settings in Teams', u: 'https://support.microsoft.com/en-us/teams/calls-devices/manage-your-call-settings-in-microsoft-teams', s: 'the test call' },
+    { n: 'Google Meet Help — Check your mic and camera', u: 'https://support.google.com/meet/answer/10409699?hl=en', s: 'testing before you join' },
+    { n: 'Apple Support — Change the sound input settings', u: 'https://support.apple.com/guide/mac-help/change-the-sound-input-settings-mchlp2567/mac', s: 'the Mac settings' },
+  ] },
+  'blog/what-is-a-good-internet-speed': { list: [
+    { n: 'Netflix Help — Recommended speeds', u: 'https://help.netflix.com/en/node/306', s: '3, 5 and 15 Mbps' },
+    { n: 'YouTube Help — System requirements', u: 'https://support.google.com/youtube/answer/78358?hl=en', s: 'speeds for watching in 1080p and 4K' },
+    { n: 'YouTube Help — Live encoder settings', u: 'https://support.google.com/youtube/answer/2853702?hl=en', s: 'recommended bitrates for live streaming' },
+    { n: 'FCC — 2026 broadband report, news release', u: 'https://docs.fcc.gov/public/attachments/DOC-424190A1.txt', s: 'the 100/20 Mbps benchmark and 96.9% availability' },
+  ], note: 'Download times are calculated from file size and speed; the household table is our own rule of thumb.' },
+  'blog/how-to-convert-heic-to-jpg': { list: [
+    { n: 'Apple Support — Using HEIF or HEVC media', u: 'https://support.apple.com/en-us/116944', s: 'which iPhones use the format, and the camera and transfer settings' },
+    { n: 'Microsoft Support — “Can’t view this file type” in Photos', u: 'https://support.microsoft.com/en-us/windows/apps/photos/photos-app-video-editor-error-can-t-view-this-file-type', s: 'the two extensions, their price and the alternatives' },
+  ] },
+  'blog/how-to-sign-a-pdf': { list: [
+    { n: 'Cornell Law School — 15 U.S. Code § 7001 (ESIGN Act)', u: 'https://www.law.cornell.edu/uscode/text/15/7001', s: 'the general rule for electronic signatures' },
+    { n: 'Cornell Law School — 15 U.S. Code § 7003', u: 'https://www.law.cornell.edu/uscode/text/15/7003', s: 'the exceptions' },
+    { n: 'EUR-Lex — Regulation (EU) No 910/2014 (eIDAS), Article 25', u: 'https://eur-lex.europa.eu/eli/reg/2014/910/oj/eng', s: 'electronic and qualified electronic signatures in the EU' },
+    { n: 'legislation.gov.uk — Electronic Communications Act 2000, section 7', u: 'https://www.legislation.gov.uk/ukpga/2000/7/section/7', s: 'electronic signatures as evidence in the UK' },
+    { n: 'Apple Support — Sign documents on iPhone', u: 'https://support.apple.com/guide/iphone/fill-forms-sign-documents-create-signatures-iph1d3607e5c/ios', s: 'the iPhone steps' },
+    { n: 'Apple Support — Sign PDFs in Preview on Mac', u: 'https://support.apple.com/guide/preview/fill-out-and-sign-pdf-forms-prvw35725/mac', s: 'the Mac steps' },
+  ], note: 'This is general information, not legal advice.' },
+  'blog/how-to-take-a-passport-photo-at-home': { list: [
+    { n: 'U.S. Department of State — Passport photos', u: 'https://travel.state.gov/en/passports/apply/help/photos.html', s: 'size, background, glasses and the ban on edited photos' },
+    { n: 'GOV.UK — Printed passport photos', u: 'https://www.gov.uk/photos-for-passports/photo-requirements', s: 'the rules for paper applications' },
+    { n: 'GOV.UK — Digital passport photos', u: 'https://www.gov.uk/photos-for-passports', s: 'the rules for online applications' },
+    { n: 'Government of Canada — Passport photos', u: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html', s: 'the commercial photographer rule' },
+    { n: 'City of Munich — Digital passport photos', u: 'https://stadt.muenchen.de/en-old/info/digital-passport-photos.html', s: 'the German rule since May 2025' },
+    { n: 'Australian Passport Office — Passport photos', u: 'https://www.passports.gov.au/help/passport-photos', s: 'print quality and photo apps' },
+  ], note: 'The number of copies per sheet was counted in our passport photo maker.' },
+  'blog/how-to-remove-background-from-image': { list: [
+    { n: 'Apple Support — Lift a subject from the photo background', u: 'https://support.apple.com/en-us/102460', s: 'which iPhones can do it' },
+    { n: 'Microsoft Support — Edit photos and videos in Windows', u: 'https://support.microsoft.com/en-us/windows/apps/photos/edit-photos-and-videos-in-windows', s: 'blur, remove or replace a background in Photos' },
+    { n: 'Windows Insider Blog — Background removal in Paint', u: 'https://blogs.windows.com/windows-insider/2023/09/07/background-removal-in-paint-begins-rolling-out-to-windows-insiders/', s: 'the button in Paint' },
+    { n: 'Google Docs Editors Help — Remove an image background', u: 'https://support.google.com/docs/answer/14665097?hl=en', s: 'the plans that include it' },
+    { n: 'GOV.UK — Digital passport photos', u: 'https://www.gov.uk/photos-for-passports', s: 'photos must be unaltered by software' },
+  ], note: 'The file sizes are from our own test with one photo saved in three formats.' },
+  'blog/how-to-reduce-pdf-size-for-email': { list: [
+    { n: 'Gmail Help — Send attachments', u: 'https://support.google.com/mail/answer/6584?hl=en', s: 'the 25 MB limit' },
+    { n: 'Microsoft Support — Sending limits in Outlook.com', u: 'https://support.microsoft.com/en-gb/outlook/sending-limits-in-outlook-com', s: '25 MB, or 2 GB through OneDrive' },
+    { n: 'Microsoft Support — Attachment size in Outlook', u: 'https://support.microsoft.com/en-us/outlook/reduce-attachment-size-to-send-large-files-with-outlook', s: 'the 20 MB and 10 MB defaults' },
+    { n: 'Apple Support — iCloud Mail limits', u: 'https://support.apple.com/en-us/102198', s: '20 MB, or 5 GB with Mail Drop' },
+    { n: 'RFC 2045 — Internet message bodies', u: 'https://www.rfc-editor.org/rfc/rfc2045.txt', s: 'why attachments grow by about 33%' },
+  ], note: 'The compression results are from our own test with a 10.2 MB scan.' },
+  'blog/how-to-make-a-qr-code': { list: [
+    { n: 'DENSO WAVE — Versions of the QR code', u: 'https://www.qrcode.com/en/about/version.html', s: 'how the number of squares grows with the data' },
+    { n: 'DENSO WAVE — Deciding the area of a QR code', u: 'https://www.qrcode.com/en/howto/code.html', s: 'the empty margin of four squares' },
+    { n: 'Microsoft Support — DisplayBarcode field', u: 'https://support.microsoft.com/en-us/word/field-codes-displaybarcode', s: 'QR codes in Word' },
+    { n: 'FBI — Cybercriminals tampering with QR codes', u: 'https://www.ic3.gov/PSA/2022/PSA220118', s: 'the safety advice' },
+  ], note: 'The square counts come from codes made with our own generator.' },
+  'blog/import-contacts-from-excel-to-iphone-android': { list: [
+    { n: 'Google Contacts Help — Import contacts', u: 'https://support.google.com/contacts/answer/15147365?hl=en', s: 'file types and the 3,000 and 25,000 limits' },
+    { n: 'Apple Support — Import contacts on iCloud.com', u: 'https://support.apple.com/guide/icloud/import-export-and-print-contacts-mmfba748b2/icloud', s: 'the Import vCard steps' },
+    { n: 'Microsoft Support — Numbers in scientific notation', u: 'https://support.microsoft.com/en-us/excel/display-numbers-in-scientific-exponential-notation', s: 'why Excel shortens long numbers' },
+  ], note: 'The table of phone numbers shows what we saw in Microsoft Excel.' },
+  'blog/how-to-see-who-unfollowed-you-on-instagram': { list: [
+    { n: 'Instagram Help Center — Export your information', u: 'https://help.instagram.com/181231772500920', s: 'the menu, the 30 days and the 4 days to download' },
+  ] },
+  'blog/how-to-screen-record': { list: [
+    { n: 'Microsoft Support — Snipping Tool', u: 'https://support.microsoft.com/en-us/windows/apps/use-snipping-tool-to-capture-screenshots', s: 'the shortcut, the save folder and GIFs' },
+    { n: 'Apple Support — Record the screen on Mac', u: 'https://support.apple.com/en-us/102618', s: 'system audio in macOS 27 and window recording in macOS 26' },
+    { n: 'Apple Support — Record the screen on iPhone', u: 'https://support.apple.com/en-us/102653', s: 'the microphone button' },
+    { n: 'Android Help — Take a screenshot or record your screen', u: 'https://support.google.com/android/answer/9075928?hl=en', s: 'the Android steps' },
+  ] },
+  'blog/how-to-test-a-laptop-keyboard': { list: [
+    { n: 'Microsoft Support — Make your keyboard easier to use', u: 'https://support.microsoft.com/en-us/accessibility/windows/make-your-mouse-keyboard-and-other-input-devices-easier-to-use', s: 'what Filter Keys does' },
+    { n: 'Apple Support — Clean the keyboard of a Mac notebook', u: 'https://support.apple.com/en-us/102365', s: 'the compressed-air method' },
+  ], note: 'The 25-millisecond limit was checked in our tester with simulated key presses.' },
+  'blog/mouse-double-clicking-fix': { list: [
+    { n: 'Microsoft Learn — GetDoubleClickTime', u: 'https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getdoubleclicktime', s: 'what a double-click is for Windows, and the 5-second maximum' },
+  ], note: 'The 80-millisecond limit was checked in our tester with simulated clicks.' },
+  'blog/military-time-chart': { list: [
+    { n: 'NIST — Times of day FAQs', u: 'https://www.nist.gov/pml/time-and-frequency-division/times-day-faqs', s: '0000 and 2400 for midnight' },
+    { n: 'U.S. Bureau of Reclamation — 24-hour clock', u: 'https://www.usbr.gov/gp/info/24_hour_clock.html', s: 'a government conversion chart' },
+  ], note: 'The Excel formulas were checked in Microsoft Excel.' },
+  'blog/what-is-a-good-typing-speed': { list: [
+    { n: 'Aalto University — Observations on typing from 136 million keystrokes', u: 'https://userinterfaces.aalto.fi/136Mkeystrokes/', s: 'average speed, mistakes and rollover' },
+    { n: 'U.S. Office of Personnel Management — Clerical qualification standards', u: 'https://www.opm.gov/policy-data-oversight/classification-qualifications/general-schedule-qualification-standards/#url=GS-ADMIN', s: '40 words per minute, 5 minutes, at most three errors' },
+  ] },
+  'blog/how-to-calculate-gpa': { list: [
+    { n: 'College Board — How to convert your GPA to a 4.0 scale', u: 'https://bigfuture.collegeboard.org/plan-for-college/get-started/how-to-calculate-gpa-4.0-scale', s: 'letter grades, percentages and points' },
+    { n: 'National Assessment Governing Board — High School Transcript Study', u: 'https://www.nagb.gov/content/dam/nagb/en/documents/newsroom/press-releases/2022/20220311_NAGB_HSTSpressrelease_vF.pdf', s: 'the average GPA of 3.11 in 2019' },
+  ], note: 'The examples were calculated with our GPA calculator.' },
+
   'robots-txt-generator': { list: [
     { n: 'Google — How Google interprets robots.txt', u: 'https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec', s: 'the rules, wildcards and order of precedence' },
     { n: 'OpenAI — Crawlers', u: 'https://developers.openai.com/api/docs/bots', s: 'which crawler is for training and which is for search' },

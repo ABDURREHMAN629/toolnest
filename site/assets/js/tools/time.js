@@ -435,10 +435,13 @@
   });
 
   // Discord renders <t:UNIX:STYLE> in each reader's own time zone and language; previews here use the visitor's locale.
+  // The nine styles and their names: https://docs.discord.com/developers/reference#message-formatting-timestamp-styles
+  const D_NUM = { year: 'numeric', month: '2-digit', day: '2-digit' };
   const DISCORD_STYLES = [
-    ['t', 'Short time', { timeStyle: 'short' }], ['T', 'Long time', { timeStyle: 'medium' }],
-    ['d', 'Short date', { dateStyle: 'short' }], ['D', 'Long date', { dateStyle: 'long' }],
-    ['f', 'Short date & time (default)', { dateStyle: 'long', timeStyle: 'short' }], ['F', 'Long date & time', { dateStyle: 'full', timeStyle: 'short' }],
+    ['t', 'Short time', { timeStyle: 'short' }], ['T', 'Medium time', { timeStyle: 'medium' }],
+    ['d', 'Short date', { ...D_NUM }], ['D', 'Long date', { dateStyle: 'long' }],
+    ['f', 'Long date, short time (default)', { dateStyle: 'long', timeStyle: 'short' }], ['F', 'Full date, short time', { dateStyle: 'full', timeStyle: 'short' }],
+    ['s', 'Short date, short time', { ...D_NUM, hour: 'numeric', minute: '2-digit' }], ['S', 'Short date, medium time', { ...D_NUM, hour: 'numeric', minute: '2-digit', second: '2-digit' }],
     ['R', 'Relative time', null],
   ];
   const relTime = ms => {
@@ -475,11 +478,11 @@
     root.querySelectorAll('.plus').forEach(b => b.onclick = () => setDate(new Date(unix * 1000 + +b.dataset.h * 3.6e6)));
     $('.dt').oninput = calc; $('.tz').onchange = calc;
     $('.dec').oninput = () => {
-      const v = $('.dec').value.trim(), m = v.match(/<?t:(-?\d+)(?::([tTdDfFR]))?>?/) || v.match(/^(-?\d{9,13})$/);
+      const v = $('.dec').value.trim(), m = v.match(/<?t:(-?\d+)(?::([tTdDfFsSR]))?>?/) || v.match(/^(-?\d{9,13})$/);
       if (!v) { $('.decout').innerHTML = ''; return; }
       if (!m) { $('.decout').innerHTML = '<span style="color:var(--danger)">Paste something like &lt;t:1792500000:F&gt; or a Unix time.</span>'; return; }
-      let ms = +m[1]; if (String(Math.abs(ms)).length <= 11) ms *= 1000;
-      $('.decout').innerHTML = `📅 <strong>${esc(new Date(ms).toLocaleString('en', { dateStyle: 'full', timeStyle: 'long' }))}</strong> (${esc(relTime(ms))}) · UTC: ${esc(new Date(ms).toISOString().replace('T', ' ').slice(0, 19))}`;
+      let ms = +m[1]; const inMs = String(Math.abs(ms)).length > 11; if (!inMs) ms *= 1000;
+      $('.decout').innerHTML = `📅 <strong>${esc(new Date(ms).toLocaleString('en', { dateStyle: 'full', timeStyle: 'long' }))}</strong> (${esc(relTime(ms))}) · UTC: ${esc(new Date(ms).toISOString().replace('T', ' ').slice(0, 19))}${inMs && /t:/.test(v) ? `<br>⚠️ This code is in milliseconds, so Discord would show a wrong year. Use <strong class="mono">&lt;t:${Math.floor(ms / 1000)}${m[2] ? ':' + m[2] : ''}&gt;</strong> instead.` : ''}`;
     };
     calc();
     const tick = setInterval(() => { if (!root.isConnected) return clearInterval(tick); calc(); }, 30000);

@@ -110,6 +110,33 @@
     has('Pass/fail or W course left out: A + not counted = 4.00 (grade A)', o, '4.00', 'Grade A ', '3 not counted');
     o = await gpa({ scale: 'custom', custom: { 'A+': 4.3, A: 4, 'A-': 3.7, 'B+': 3.3, B: 3, 'B-': 2.7, 'C+': 2.3, C: 2, 'C-': 1.7, 'D+': 1.3, D: 1, 'D-': 0.7, F: 0 }, courses: [{ n: '', g: 'A+', cr: 3 }, { n: '', g: 'B', cr: 3 }] });
     has('Custom scale with A+ = 4.3: A+ and B (3 cr each) = 3.65 out of 4.3', o, '3.65', '/ 4.3');
+    // School scales: each school's own worked example from its GPA page (Dec 2026) must give the school's answer.
+    const C = (...a) => a.map(([g, cr]) => ({ n: '', g, cr }));
+    o = await gpa({ scale: 's:pdx', courses: C(['B-', 3], ['C', 3], ['A', 2], ['C-', 3], ['D+', 4]) });
+    ok('Portland State example: 32.34 / 15 = 2.15 (truncated, not 2.16)', o.includes('2.15') && !o.includes('2.16') && o.includes('32.34'), o);
+    has('Washington and Lee example: 39.33 / 14 = 2.809 (3 decimals)', await gpa({ scale: 's:wlu', courses: C(['A-', 3], ['C', 3], ['B+', 4], ['B', 3], ['F', 1]) }), '2.809', '39.33');
+    o = await gpa({ scale: 's:umw', courses: C(['A', 3], ['B-', 3], ['D', 3], ['F', 4]) });
+    ok('Mary Washington example: 23.10 / 13 = 1.77 (cut off, not 1.78)', o.includes('1.77') && !o.includes('1.78'), o);
+    has('Wooster example: 12.33375 / 4.25 = 2.90, with a 1.25-credit course', await gpa({ scale: 's:wooster', courses: C(['C', 1], ['B+', 1], ['B-', 1.25], ['A-', 1]) }), '2.90', '12.33375');
+    has('Southern Indiana example: 48 / 15 = 3.20 (B+ = 3.5, C+ = 2.5)', await gpa({ scale: 's:usi', courses: C(['A', 6], ['B+', 3], ['C+', 3], ['C', 3]) }), '3.20', /grade points 48/i);
+    has('Rutgers–Newark example: 42 / 12 = 3.50', await gpa({ scale: 's:rutgers-newark', courses: C(['A', 3], ['A', 3], ['B', 3], ['B', 3]) }), '3.50', /grade points 42/i);
+    has('Compton example: 24 / 11 = 2.18', await gpa({ scale: 's:compton', courses: C(['A', 4], ['C', 4], ['F', 3]) }), '2.18');
+    has('CCNY example: 72.00 / 24 = 3.00', await gpa({ scale: 's:ccny', courses: C(['A', 9], ['A-', 3], ['B+', 3], ['B', 3], ['C', 3], ['F', 3]) }), '3.00', /grade points 72/i);
+    has('Mount Holyoke example: 54.68 / 17 = 3.22 (rounded)', await gpa({ scale: 's:mhc', courses: C(['A-', 4], ['B', 4], ['B+', 4], ['A', 1], ['B-', 4]) }), '3.22', '54.68');
+    has('Mount Holyoke semester 2: A+ = 4.0, CR not counted: 29.32 / 12 = 2.44', await gpa({ scale: 's:mhc', courses: C(['F', 4], ['A+', 4], ['X', 4], ['B+', 4]) }), '2.44', '29.32', '4 not counted');
+    has('Toledo example: 21.00 / 6 = 3.50, a B+ average, PS not counted', await gpa({ scale: 's:toledo', courses: C(['B', 3], ['X', 3], ['A', 3]) }), '3.50', 'Grade B+');
+    has('West Chester example: 40.68 / 15 = 2.71, P not counted', await gpa({ scale: 's:wcupa', courses: C(['A', 3], ['C+', 3], ['B-', 4], ['F', 2], ['A-', 3], ['X', 3]) }), '2.71', '40.68');
+    o = await gpa({ scale: 's:unca', courses: C(['B+', 4], ['A', 3], ['U', 1], ['C+', 3], ['B-', 3]), prevCgpa: '2.27', prevCr: '79' });
+    has('UNC Asheville what-if: U counts as 0, 40.32 this term, cumulative 219.65 / 93 = 2.36', o, '40.32', '2.36');
+    o = await gpa({ scale: 's:uga', courses: C(['A-', 3], ['B', 3], ['C', 1]) });
+    ok('Georgia truncates: 22.1 / 7 = 3.157 shows 3.15', o.includes('3.15') && !o.includes('3.16'), o);
+    o = await gpa({ scale: 's:augusta', courses: C(['A', 3], ['B', 3], ['C', 1]) });
+    ok('Augusta truncates: 23 / 7 = 3.286 shows 3.28', o.includes('3.28') && !o.includes('3.29'), o);
+    has('CSUN: WU counts as 0 (A and WU, 3 cr each = 2.00, grade C)', await gpa({ scale: 's:csun', courses: C(['A', 3], ['WU', 3]) }), '2.00', 'Grade C');
+    try { localStorage.removeItem('tn:gpa'); } catch (e) { }
+    o = await calcOut('gpa-calculator', {}, { out: '.out', inspect: async el => { const s = el.querySelector('select.scale'); s.value = 's:augusta'; s.dispatchEvent(new Event('change', { bubbles: true })); await sleep(30); return flat(el.querySelector('.out').innerText) + ' | ' + [...el.querySelectorAll('[data-k="g"]')].map(x => x.value).join(',') + ' | ' + flat(el.querySelector('.school').innerText); } });
+    has('Switching to Augusta keeps the plain letters (B+ to B, A- to A): 45 / 13 = 3.46, with the school note', o, '3.46', 'A,B,A,B', 'Augusta University:', 'truncated');
+    try { localStorage.removeItem('tn:gpa'); } catch (e) { }
     o = await calcOut('cgpa-calculator', {}, { out: '.out' });
     has('CGPA 3.4×18 + 3.6×17 = 3.50', o, '3.50');
     o = await calcOut('grade-calculator', {}, { out: '.out' });

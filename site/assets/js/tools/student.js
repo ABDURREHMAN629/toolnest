@@ -86,20 +86,61 @@
   const maxOf = m => Number.isInteger(m) ? m.toFixed(1) : pts2(m); // 4 → "4.0", 4.3 → "4.3"
   // Letter for a GPA: the highest grade whose points it reaches. When two letters share the points (A+ and A = 4.0), the plain one wins.
   const letterIn = (g, grades) => { const m = new Map(); grades.forEach(([l, p]) => m.set(p, l)); const s = [...m].sort((a, b) => b[0] - a[0]); return (s.find(([p]) => g >= p - 0.005) || s[s.length - 1])[1]; };
+  // School scales, copied from each school's own GPA page in December 2026 (keep in step with the table in content.js).
+  // [key, name, page, label for the page link, grades, other marks that count as 0, options, note]
+  // Options: t = GPA truncated (cut off), not rounded; dp = decimals the school reports. The marks that count as 0 are listed after F and
+  // are never shown as the letter for a GPA.
+  const PLUS_MINUS_67 = 'A 4|A- 3.67|B+ 3.33|B 3|B- 2.67|C+ 2.33|C 2|C- 1.67|D+ 1.33|D 1|D- 0.67|F 0';
+  const PLUS_MINUS_7 = 'A 4|A- 3.7|B+ 3.3|B 3|B- 2.7|C+ 2.3|C 2|C- 1.7|D+ 1.3|D 1|D- 0.7|F 0';
+  const SCHOOL_LIST = [
+    ['augusta', 'Augusta University', 'https://www.augusta.edu/advising/university-101.php', 'Academic Advisement page', 'A 4|B 3|C 2|D 1|F 0', '', { t: 1 }, 'Whole letter grades only, with no plus or minus. GPA truncated (not rounded) to 2 decimals. I, W, S, U, V, K and NR are not counted.'],
+    ['csun', 'California State University, Northridge (CSUN)', 'https://www.csun.edu/mike-curb-arts-media-communication/music/advising-resources/advisement', 'Music advisement page', PLUS_MINUS_7, 'WU', {}, 'No A+. WU counts as 0.0, and CR/NC courses are not counted.'],
+    ['ccny', 'City College of New York (CUNY)', 'https://www.ccny.cuny.edu/registrar/calculate-your-gpa', 'Registrar\'s GPA page', 'A+ 4|' + PLUS_MINUS_7, 'FIN WF WU', {}, 'A+ counts as 4.00. F, FIN, WF and WU all count as 0.00.'],
+    ['wooster', 'College of Wooster', 'https://inside.wooster.edu/registrar/gpa/', 'Registrar\'s GPA page', 'A 4|A- 3.667|B+ 3.333|B 3|B- 2.667|C+ 2.333|C 2|C- 1.667|D 1|F 0', '', {}, 'Grade values have 3 decimals (A− = 3.667), and there is no D+ or D−. Enter course credits as Wooster lists them (0.5, 1.0, 1.25 and so on). H, G, S, SP, W, L, NC and I are not counted.'],
+    ['compton', 'Compton College', 'https://www.compton.edu/admissions-aid/counseling/faqs.aspx', 'Counseling FAQs', 'A 4|B 3|C 2|D 1|F 0', '', {}, 'Whole letter grades, as listed in the Counseling FAQs. Enter units attempted as credits.'],
+    ['mhc', 'Mount Holyoke College', 'https://www.mtholyoke.edu/directory/departments-offices-centers/registrar/how-calculate-your-gpa', 'Registrar\'s GPA page', 'A+ 4|' + PLUS_MINUS_67, '', {}, 'Five College courses use the same values, and an A+ counts as 4.0, as in the registrar\'s example. Courses taken under the ungraded option (CR) and passed PE courses are not counted. GPA rounded to 2 decimals.'],
+    ['pdx', 'Portland State University', 'https://www.pdx.edu/registration/calculating-grade-point-average', 'Registrar\'s GPA page', PLUS_MINUS_67, '', { t: 1 }, 'No A+. GPA truncated at 2 decimals (no rounding up). Pass/No Pass, credit-by-exam, correspondence and audit courses are not counted, and neither is transfer work.'],
+    ['rutgers-newark', 'Rutgers University–Newark', 'https://myrun.newark.rutgers.edu/how-calculate-your-cumulative-gpa', 'MyRun GPA page', 'A 4|B+ 3.5|B 3|C+ 2.5|C 2|D 1|F 0', '', {}, 'Undergraduate grades have no minus: B+ = 3.5 and C+ = 2.5. Only grades from Rutgers and NJIT count.'],
+    ['unca', 'UNC Asheville', 'https://www.unca.edu/academics/registrar/current-students/grades-credit-hours/', 'Registrar\'s GPA page', 'A 4|A- 3.67|B+ 3.33|B 3|B- 2.67|C+ 2.33|C 2|C- 1.67|D+ 1.33|D 1|F 0', 'U', {}, 'No A+ or D−. U counts as 0 points, while S, X/Y, W, I and IP are not counted. Only UNC Asheville coursework counts.'],
+    ['uga', 'University of Georgia', 'https://reg.uga.edu/student-records/grades/', 'Registrar\'s grades page', 'A 4|A- 3.7|B+ 3.3|B 3|B- 2.7|C+ 2.3|C 2|C- 1.7|D 1|F 0', '', { t: 1 }, 'No A+, D+ or D−. GPA truncated to 2 decimals. WP, W, I, S, U, V, K, NG, ER, NR and WM are not counted.'],
+    ['umw', 'University of Mary Washington', 'https://academics.umw.edu/registrar/degree-completion-requirements/babs-and-bls/computing-my-gpa/', 'Registrar\'s "Computing my GPA" page', 'A 4|A- 3.7|B+ 3.3|B 3|B- 2.7|C+ 2.3|C 2|C- 1.7|D+ 1.3|D 1|F 0', '', { t: 1 }, 'Undergraduate scale with no A+ or D−. GPA cut off at 2 decimals, as in the registrar\'s example (23.10 ÷ 13 = 1.77). PA, FA, SA, UN, W, I and the other marks listed there carry no quality points.'],
+    ['usi', 'University of Southern Indiana', 'https://www.usi.edu/registrar/grades-grading-policies/grade-point-average', 'Registrar\'s GPA page', 'A 4|B+ 3.5|B 3|C+ 2.5|C 2|D+ 1.5|D 1|F 0', '', {}, 'Half-point scale with no minus grades: B+ = 3.5, C+ = 2.5 and D+ = 1.5. P, NP, DP, DNP, S, U, IN and W are not counted, and transfer courses are left out of the GPA.'],
+    ['toledo', 'University of Toledo', 'https://www.utoledo.edu/offices/registrar/student_records/calculating_gpa.html', 'Registrar\'s GPA page', PLUS_MINUS_67, '', {}, 'No A+. IN, IW, NC, PR, W and Z are not counted, and PS credits count toward hours earned but not the GPA.'],
+    ['wlu', 'Washington and Lee University', 'https://www.wlu.edu/university-registrar/policies-and-procedures/grading/gpa-calculations', 'Registrar\'s GPA page', 'A+ 4|' + PLUS_MINUS_67, 'E', { dp: 3 }, 'Undergraduate scale: an A+ counts as 4.00 (it was 4.33 until spring 2009) and E counts as 0. GPA shown to 3 decimals, as W&L reports it. Pass, I, WIP and NGR are not counted.'],
+    ['wcupa', 'West Chester University', 'https://www.wcupa.edu/registrar/gpa.aspx', 'Registrar\'s GPA page', PLUS_MINUS_67, '', {}, 'No A+. A P grade counts toward credits earned but not the GPA.'],
+  ];
+  const SCHOOLS = Object.fromEntries(SCHOOL_LIST.map(([key, name, url, src, g, extra, o, note]) => {
+    const letters = g.split('|').map(s => { const [l, p] = s.split(' '); return [l, +p]; });
+    return ['s:' + key, { name, url, src, note, letters, grades: letters.concat(extra ? extra.split(' ').map(l => [l, 0]) : []), max: 4, t: !!o.t, dp: o.dp || 2 }];
+  }));
   Tools.define('gpa-calculator', root => {
     const fresh = () => ({ scale: '4us', courses: [{ n: 'Mathematics', g: 'A', cr: 3 }, { n: 'Physics', g: 'B+', cr: 4 }, { n: 'English', g: 'A-', cr: 3 }, { n: '', g: 'B', cr: 3 }], prevCgpa: '', prevCr: '', target: '', weighted: false, hb: 0.5, ab: 1, custom: { ...CUSTOM_DEFAULT } });
     let st = Object.assign(fresh(), UI.store.get('gpa', null) || {});
     const scale = () => {
+      if (SCHOOLS[st.scale]) return SCHOOLS[st.scale];
       if (st.scale !== 'custom') return SCALES[st.scale] || SCALES['4us'];
       const grades = Object.keys(CUSTOM_DEFAULT).map(g => { const v = UI.num(st.custom[g]); return [g, isFinite(v) && v >= 0 ? v : 0]; });
       return { max: Math.max(...grades.map(([, p]) => p)) || 4, grades };
     };
-    const canWeight = () => st.scale !== '5' && st.scale !== '10';
+    const canWeight = () => ['4', '4us', 'custom'].includes(st.scale); // high-school weighting: not for the 5- and 10-point scales or college scales
     const firstGrade = () => { const gs = scale().grades; return (gs.find(([g]) => g === 'A') || gs[0])[0]; };
+    // After a scale change, keep each grade if the new scale has it; otherwise use the plain letter (B+ → B) or, for a failing mark, F.
+    const fitGrades = () => {
+      const gs = scale().grades, has = g => gs.some(([x]) => x === g);
+      st.courses.forEach(c => {
+        if (c.g === NC || has(c.g)) return;
+        const plain = String(c.g).replace(/[+-]$/, '');
+        c.g = has(plain) ? plain : /^(F|E|U|WU|WF|FIN)$/.test(c.g) && has('F') ? 'F' : firstGrade();
+      });
+    };
+    const school = (() => { try { return new URLSearchParams(location.search).get('school'); } catch (e) { return null; } })();
+    if (school && SCHOOLS['s:' + school]) { st.scale = 's:' + school; fitGrades(); } // a link such as /gpa-calculator?school=pdx opens on that school's scale
     const opts = [...['4us', '4', '5', '10'].map(k => [k, SCALES[k].label]), ['custom', "Custom: enter your school's grade points"]];
+    const opt = ([k, l]) => `<option value="${k}" ${k === st.scale ? 'selected' : ''}>${esc(l)}</option>`;
     const $ = UI.q(root);
     const render = () => {
-      root.innerHTML = `<div class="stack"><div class="row"><div class="field"><label>Grading scale</label><select aria-label="Grading scale" class="select scale">${opts.map(([k, l]) => `<option value="${k}" ${k === st.scale ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></div></div>
+      root.innerHTML = `<div class="stack"><div class="row"><div class="field"><label>Grading scale or school</label><select aria-label="Grading scale or school" class="select scale"><optgroup label="General scales">${opts.map(opt).join('')}</optgroup><optgroup label="School scales (from each school's GPA page)">${SCHOOL_LIST.map(([k]) => ['s:' + k, SCHOOLS['s:' + k].name]).map(opt).join('')}</optgroup></select></div></div>
+      <div class="card-sub school" hidden></div>
       <div class="card-sub custom" hidden></div>
       <label class="check wt"><input type="checkbox" class="wtd" ${st.weighted ? 'checked' : ''}> Weighted GPA: extra points for honors and AP / IB classes (high school)</label>
       <div class="row wrow" hidden><div class="field"><label>Honors bonus</label><input class="input hb" type="number" step="0.1" min="0" value="${esc(st.hb)}"></div><div class="field"><label>AP / IB / dual-enrollment bonus</label><input class="input ab" type="number" step="0.1" min="0" value="${esc(st.ab)}"></div></div>
@@ -107,7 +148,11 @@
       <div class="btn-row"><button class="btn secondary add">+ Add course</button><button class="btn ghost reset">Reset</button></div>
       <details class="card-sub" ${st.prevCgpa !== '' || st.target !== '' ? 'open' : ''}><summary style="cursor:pointer;font-weight:600">Also calculate my new cumulative GPA and the GPA I need for a target (optional)</summary><div class="row mt"><div class="field"><label>Current cumulative GPA</label><input class="input pc" type="number" step="0.01" min="0" value="${esc(st.prevCgpa)}"></div><div class="field"><label>Credits completed so far</label><input class="input pcr" type="number" min="0" value="${esc(st.prevCr)}"></div><div class="field"><label>Target cumulative GPA</label><input class="input tg" type="number" step="0.01" min="0" placeholder="e.g. 3.5" value="${esc(st.target)}"></div></div></details>
       <div class="out"></div></div>`;
-      drawCustom(); draw();
+      drawSchool(); drawCustom(); draw();
+    };
+    const drawSchool = () => {
+      const box = $('.school'), s = SCHOOLS[st.scale]; box.hidden = !s; if (!s) { box.innerHTML = ''; return; }
+      box.innerHTML = `<div class="small"><strong>${esc(s.name)}:</strong> grade points from its <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.src)}</a> (copied December 2026). ${esc(s.note)}</div><div class="small muted mt">Mark pass/fail, withdrawn and other ungraded courses as "not counted". If the school's page now says something different, go by the page.</div>`;
     };
     const drawCustom = () => {
       const box = $('.custom'); box.hidden = st.scale !== 'custom'; if (box.hidden) { box.innerHTML = ''; return; }
@@ -117,7 +162,7 @@
       const gs = scale().grades, w = st.weighted && canWeight();
       $('.wt').hidden = !canWeight(); $('.wrow').hidden = !w;
       const F = { n: 'flex:2 1 150px;min-width:0', g: 'flex:1 1 90px;min-width:0', cr: 'flex:0 0 64px', t: 'flex:0 0 96px', x: 'flex:0 0 46px' };
-      $('.list').innerHTML = `<div class="row small muted"><span style="${F.n}">Course</span><span style="${F.g}">Grade</span><span style="${F.cr}">Credits</span>${w ? `<span style="${F.t}">Type</span>` : ''}<span style="${F.x}"></span></div>` + st.courses.map((c, i) => `<div class="row"><input class="input" placeholder="Course ${i + 1}" data-i="${i}" data-k="n" value="${esc(c.n)}" style="${F.n}"><select class="select" data-i="${i}" data-k="g" style="${F.g}" aria-label="Grade">${gs.map(([g, p]) => `<option value="${g}" ${g === c.g ? 'selected' : ''}>${g} (${pts2(p)})</option>`).join('')}<option value="${NC}" ${c.g === NC ? 'selected' : ''}>Pass/fail or W: not counted</option></select><input class="input" type="number" min="0" data-i="${i}" data-k="cr" value="${esc(c.cr)}" placeholder="Credits" style="${F.cr}" aria-label="Credits">${w ? `<select class="select" data-i="${i}" data-k="t" style="${F.t}" aria-label="Class type"><option value="">Regular</option><option value="h" ${c.t === 'h' ? 'selected' : ''}>Honors</option><option value="ap" ${c.t === 'ap' ? 'selected' : ''}>AP / IB</option></select>` : ''}<button class="btn sm ghost" data-rm="${i}" aria-label="Remove course" style="${F.x}">✕</button></div>`).join('');
+      $('.list').innerHTML = `<div class="row small muted"><span style="${F.n}">Course</span><span style="${F.g}">Grade</span><span style="${F.cr}">Credits</span>${w ? `<span style="${F.t}">Type</span>` : ''}<span style="${F.x}"></span></div>` + st.courses.map((c, i) => `<div class="row"><input class="input" placeholder="Course ${i + 1}" data-i="${i}" data-k="n" value="${esc(c.n)}" style="${F.n}"><select class="select" data-i="${i}" data-k="g" style="${F.g}" aria-label="Grade">${gs.map(([g, p]) => `<option value="${g}" ${g === c.g ? 'selected' : ''}>${g} (${+(+p).toFixed(3)})</option>`).join('')}<option value="${NC}" ${c.g === NC ? 'selected' : ''}>Pass/fail or W: not counted</option></select><input class="input" type="number" min="0" step="any" data-i="${i}" data-k="cr" value="${esc(c.cr)}" placeholder="Credits" style="${F.cr}" aria-label="Credits">${w ? `<select class="select" data-i="${i}" data-k="t" style="${F.t}" aria-label="Class type"><option value="">Regular</option><option value="h" ${c.t === 'h' ? 'selected' : ''}>Honors</option><option value="ap" ${c.t === 'ap' ? 'selected' : ''}>AP / IB</option></select>` : ''}<button class="btn sm ghost" data-rm="${i}" aria-label="Remove course" style="${F.x}">✕</button></div>`).join('');
       calc();
     };
     const calc = () => {
@@ -134,7 +179,10 @@
       UI.store.set('gpa', st);
       if (!cr) { $('.out').innerHTML = `<div class="notice">${skip ? 'Courses marked "not counted" are left out of the GPA. Add at least one graded course.' : 'Add at least one course with credit hours.'}</div>`; return; }
       const ug = p / cr, g = w ? wp / cr : ug, total = w ? wp : p, max = sc.max + (w ? Math.max(hb, ab) : 0);
-      const pct = st.scale === 'custom' ? ug / sc.max * 100 : toPct(ug, st.scale);
+      const pct = st.scale === '10' ? toPct(ug, '10') : ug / sc.max * 100;
+      const isSchool = !!SCHOOLS[st.scale], dp = sc.dp || 2, L = sc.letters || sc.grades;
+      const G = x => (sc.t ? Math.floor(x * 10 ** dp + 1e-9) / 10 ** dp : x).toFixed(dp); // a GPA as the school reports it: truncated or rounded, 2 or 3 decimals
+      const how = isSchool ? (sc.t ? ' · truncated, not rounded' : '') + (dp === 3 ? ' · 3 decimals' : '') : ` · ${pct.toFixed(1)}%`;
       const pc = UI.num(st.prevCgpa), pcr = UI.num(st.prevCr), tg = UI.num(st.target);
       const hasPrev = pc >= 0 && pcr > 0;
       const cum = hasPrev ? (pc * pcr + total) / (pcr + cr) : null;
@@ -146,10 +194,10 @@
           : { k: `GPA needed this term for a ${tg.toFixed(2)}`, v: n.toFixed(2), s: `over this term's ${UI.fmt(cr)} credits` };
       }
       $('.out').innerHTML = UI.resultsHTML([
-        { k: w ? 'Weighted GPA' : 'Semester GPA', v: g.toFixed(2) + ` <small style="font-size:1rem;opacity:.8">/ ${maxOf(max)}</small>`, main: true, s: w ? `Unweighted ${ug.toFixed(2)} · grade ${letterIn(ug, sc.grades)}` : `Grade ${letterIn(ug, sc.grades)} · ${pct.toFixed(1)}%` },
+        { k: w ? 'Weighted GPA' : 'Semester GPA', v: G(g) + ` <small style="font-size:1rem;opacity:.8">/ ${maxOf(max)}</small>`, main: true, s: w ? `Unweighted ${G(ug)} · grade ${letterIn(ug, L)}` : `Grade ${letterIn(ug, L)}${how}` },
         { k: 'Credits', v: UI.fmt(cr), s: skip ? `+ ${UI.fmt(skip)} not counted (pass/fail, W)` : '' },
-        { k: 'Grade points', v: UI.fmt(total, 2) },
-        cum != null && { k: 'New cumulative GPA', v: cum.toFixed(2), s: `${UI.fmt(pcr + cr)} total credits` },
+        { k: 'Grade points', v: UI.fmt(total, isSchool ? 5 : 2) },
+        cum != null && { k: 'New cumulative GPA', v: G(cum), s: `${UI.fmt(pcr + cr)} total credits` },
         need,
       ]) + (tg > 0 && !hasPrev ? '<p class="small muted mt">Enter your current cumulative GPA and the credits you have completed to see the GPA you need this term.</p>' : '');
     };
@@ -164,7 +212,7 @@
     });
     root.addEventListener('change', e => {
       const t = e.target;
-      if (t.classList.contains('scale')) { st.scale = t.value; const gs = scale().grades; st.courses.forEach(c => { if (c.g !== NC && !gs.some(([g]) => g === c.g)) c.g = firstGrade(); }); drawCustom(); draw(); }
+      if (t.classList.contains('scale')) { st.scale = t.value; fitGrades(); drawSchool(); drawCustom(); draw(); }
       else if (t.classList.contains('wtd')) { st.weighted = t.checked; draw(); }
       else if (t.dataset.k === 'g' || t.dataset.k === 't') { st.courses[+t.dataset.i][t.dataset.k] = t.value; calc(); }
     });

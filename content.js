@@ -1912,7 +1912,7 @@ module.exports = {
 
   'gpa-calculator': `
       <h2>Semester and cumulative GPA</h2>
-      <p>Choose your school's <strong>grading scale</strong>, then add each course with its <strong>grade</strong> and <strong>credits</strong> to get your semester GPA. Open the optional panel and enter your <strong>current cumulative GPA</strong> and the <strong>credits completed so far</strong> to see your new cumulative GPA. Add a <strong>target</strong> and it shows the GPA you need this term to reach it.</p>
+      <p>Choose your school's <strong>grading scale</strong> (15 colleges are listed by name, with their own rounding rules), then add each course with its <strong>grade</strong> and <strong>credits</strong> to get your semester GPA. Open the optional panel and enter your <strong>current cumulative GPA</strong> and the <strong>credits completed so far</strong> to see your new cumulative GPA. Add a <strong>target</strong> and it shows the GPA you need this term to reach it.</p>
       <h2>How GPA is calculated</h2>
       <p>Multiply each course's grade points by its credits, add them up, and divide by the total credits. The courses filled in above (an A and an A− in 3-credit classes, a B+ in a 4-credit class and a B in a 3-credit class) make 45.3 grade points over 13 credits on the A− = 3.7 scale: 45.3 ÷ 13 = <strong>3.48</strong>. On the A− = 3.67 scale the same grades give 45.33 points and a <strong>3.49</strong>, which is why it pays to pick your school's scale.</p>
       <h2>GPA scale chart</h2>
@@ -1932,6 +1932,26 @@ module.exports = {
         <tr><td>F</td><td>0.0</td><td>0.0</td></tr>
       </tbody></table></div>
       <p>The A− = 3.67 scale is the one HEC Pakistan uses, and some US universities use it too. The <a href="https://bigfuture.collegeboard.org/plan-for-college/college-basics/how-to-convert-gpa-4.0-scale" target="_blank" rel="noopener">College Board's GPA guide</a> counts whole letter grades (A = 4.0 down to F = 0.0) and notes that schools differ on pluses, minuses and cut-offs. If yours gives an A+ 4.3, or uses other values, choose <strong>Custom</strong> and type in your school's points.</p>
+      <h2>School grading scales</h2>
+      <p>Schools differ in more than the value of an A−. Some have no minus grades, some count extra marks such as WU as zero, and some cut the GPA off at two decimals instead of rounding it, so a 2.156 shows as 2.15. Pick one of these schools in the <strong>Grading scale or school</strong> menu and the calculator follows its rules. Each scale was copied from the school's own GPA page in December 2026:</p>
+      <div class="table-wrap" style="max-height:none;margin:14px 0 20px"><table class="table"><thead><tr><th>School</th><th>A−</th><th>What is different</th></tr></thead><tbody>
+        <tr><td><a href="https://www.augusta.edu/advising/university-101.php" target="_blank" rel="noopener">Augusta University</a></td><td>no minus</td><td>Whole letter grades only (A = 4 down to F = 0); GPA truncated to 2 decimals</td></tr>
+        <tr><td><a href="https://www.csun.edu/mike-curb-arts-media-communication/music/advising-resources/advisement" target="_blank" rel="noopener">Cal State Northridge (CSUN)</a></td><td>3.7</td><td>No A+; WU counts as 0</td></tr>
+        <tr><td><a href="https://www.ccny.cuny.edu/registrar/calculate-your-gpa" target="_blank" rel="noopener">City College of New York (CUNY)</a></td><td>3.7</td><td>A+ = 4.0; FIN, WF and WU count as 0</td></tr>
+        <tr><td><a href="https://inside.wooster.edu/registrar/gpa/" target="_blank" rel="noopener">College of Wooster</a></td><td>3.667</td><td>No D+ or D−; fractional course credits such as 1.25</td></tr>
+        <tr><td><a href="https://www.compton.edu/admissions-aid/counseling/faqs.aspx" target="_blank" rel="noopener">Compton College</a></td><td>no minus</td><td>Whole letter grades only</td></tr>
+        <tr><td><a href="https://www.mtholyoke.edu/directory/departments-offices-centers/registrar/how-calculate-your-gpa" target="_blank" rel="noopener">Mount Holyoke College</a></td><td>3.67</td><td>A+ = 4.0; GPA rounded to 2 decimals</td></tr>
+        <tr><td><a href="https://www.pdx.edu/registration/calculating-grade-point-average" target="_blank" rel="noopener">Portland State University</a></td><td>3.67</td><td>No A+; GPA truncated at 2 decimals</td></tr>
+        <tr><td><a href="https://myrun.newark.rutgers.edu/how-calculate-your-cumulative-gpa" target="_blank" rel="noopener">Rutgers University–Newark</a></td><td>no minus</td><td>B+ = 3.5 and C+ = 2.5</td></tr>
+        <tr><td><a href="https://www.unca.edu/academics/registrar/current-students/grades-credit-hours/" target="_blank" rel="noopener">UNC Asheville</a></td><td>3.67</td><td>No A+ or D−; U counts as 0</td></tr>
+        <tr><td><a href="https://reg.uga.edu/student-records/grades/" target="_blank" rel="noopener">University of Georgia</a></td><td>3.7</td><td>No A+, D+ or D−; GPA truncated to 2 decimals</td></tr>
+        <tr><td><a href="https://academics.umw.edu/registrar/degree-completion-requirements/babs-and-bls/computing-my-gpa/" target="_blank" rel="noopener">University of Mary Washington</a></td><td>3.7</td><td>No A+ or D−; GPA cut off at 2 decimals, as in the registrar's example</td></tr>
+        <tr><td><a href="https://www.usi.edu/registrar/grades-grading-policies/grade-point-average" target="_blank" rel="noopener">University of Southern Indiana</a></td><td>no minus</td><td>B+ = 3.5, C+ = 2.5 and D+ = 1.5</td></tr>
+        <tr><td><a href="https://www.utoledo.edu/offices/registrar/student_records/calculating_gpa.html" target="_blank" rel="noopener">University of Toledo</a></td><td>3.67</td><td>No A+; PS credits count toward hours but not the GPA</td></tr>
+        <tr><td><a href="https://www.wlu.edu/university-registrar/policies-and-procedures/grading/gpa-calculations" target="_blank" rel="noopener">Washington and Lee University</a></td><td>3.67</td><td>A+ = 4.0 (4.33 until 2009); E counts as 0; GPA to 3 decimals</td></tr>
+        <tr><td><a href="https://www.wcupa.edu/registrar/gpa.aspx" target="_blank" rel="noopener">West Chester University</a></td><td>3.67</td><td>No A+; a P grade counts toward credits earned but not the GPA</td></tr>
+      </tbody></table></div>
+      <p>Policies change, so if a value here differs from your school's page, go by the page, and email <a href="mailto:contact@webtoolnest.com">contact@webtoolnest.com</a> so we can update it.</p>
       <h2>Courses that don't count</h2>
       <p>Pass/fail classes, withdrawals (W), incompletes and audited classes usually appear on your transcript but don't count toward your GPA. Set their grade to <strong>Pass/fail or W: not counted</strong> and they are left out. If you repeated a course, follow your school's policy: where the new grade replaces the old one, enter only the new attempt; where both are averaged, enter both.</p>
       <h2>Weighted GPA for high school</h2>
@@ -1946,7 +1966,7 @@ module.exports = {
         <li><strong>Percentages:</strong> <a href="/cgpa-to-percentage">CGPA to Percentage</a> converts both ways.</li>
       </ul>
       <h2>For advisors and schools</h2>
-      <p>Advisors and registrars are welcome to link to this calculator from a GPA guide or advising page. If your school uses its own grade points, students can choose <strong>Custom</strong> and copy your scale. There is also free code under the calculator to embed it on your own site.</p>`,
+      <p>Advisors and registrars are welcome to link to this calculator from a GPA guide or advising page. To open it on a listed school's scale, add <code>?school=</code> and the school's short name to the link, for example <code>https://www.webtoolnest.com/gpa-calculator?school=uga</code>. If your school isn't listed yet, send us the link to your GPA page and we'll add your scale, rounding rule included. Until then, students can choose <strong>Custom</strong> and copy your points. There is also free code under the calculator to embed it on your own site.</p>`,
 
   'grade-calculator': `
       <h2>Your current weighted grade</h2>

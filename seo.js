@@ -239,6 +239,7 @@ const FAQ = {
     ['How do I calculate a weighted GPA?', 'Tick Weighted GPA and set each class to Regular, Honors or AP / IB. By default honors adds 0.5 and AP or IB adds 1.0, so an A in an AP class counts as 5.0; change the bonuses if your school uses other values. You see the weighted and unweighted GPA side by side.'],
     ['What GPA do I need to raise my cumulative GPA?', 'Open the optional panel, enter your current cumulative GPA, the credits you have completed and your target. The calculator divides the grade points you still need by this term\'s credits, and tells you if the target is out of reach in one term.'],
     ['Do pass/fail classes and withdrawals count toward GPA?', 'Usually not. Set their grade to "Pass/fail or W: not counted" and they are left out of the GPA, while the credits are still shown separately.'],
+    ['Does it have my school\'s exact grading scale?', 'It has the scales of 15 US colleges, each copied from the school\'s own GPA page with its own rules: scales with no minus grades, such as Rutgers–Newark\'s, extra zero marks such as WU at CUNY City College, and GPAs truncated rather than rounded, as at Portland State and the University of Georgia. If your school isn\'t listed, choose the 3.7 or 3.67 scale, or Custom to type in its points.'],
   ],
   'words-to-minutes': [
     ['How many words is a 5-minute speech?', 'About 650 words at an average 130 words per minute: around 500 if you speak slowly (100 wpm) and 800 if you speak fast (160 wpm).'],

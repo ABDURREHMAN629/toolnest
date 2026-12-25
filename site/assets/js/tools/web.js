@@ -117,17 +117,19 @@
     $('.cp').onclick = () => UI.copy($('.out').value); draw();
   });
 
-  const AI_BOTS = ['GPTBot', 'ChatGPT-User', 'OAI-SearchBot', 'ClaudeBot', 'anthropic-ai', 'Google-Extended', 'CCBot', 'PerplexityBot', 'Bytespider', 'Applebot-Extended', 'meta-externalagent'];
+  // Two kinds, as each company's own crawler page describes them: collecting text for AI training, or fetching pages for AI search and answers.
+  const AI_TRAIN = ['GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'meta-externalagent', 'Amazonbot', 'CCBot', 'Bytespider'];
+  const AI_SEARCH = ['OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Amzn-SearchBot', 'Amzn-User'];
   Tools.define('robots-txt-generator', root => {
     root.innerHTML = '<div class="grid-2" style="align-items:start"><div class="row opts"></div><div class="stack"><div class="field"><label>robots.txt</label><textarea class="textarea mono out" style="min-height:360px" readonly></textarea></div><div class="btn-row"><button class="btn dl">⬇ Download robots.txt</button><button class="btn ghost cp">📋 Copy</button></div><p class="small muted">Upload the file to the root of your website, e.g. https://example.com/robots.txt</p></div></div>';
     const $ = UI.q(root);
-    const form = UI.fields($('.opts'), [{ id: 'def', label: 'Default for all robots', type: 'seg', value: 'allow', options: [['allow', 'Allow all'], ['block', 'Block all']], full: true }, { id: 'dis', label: 'Disallowed paths (one per line)', type: 'textarea', rows: 5, value: '/admin/\n/cgi-bin/\n/search\n/*?sessionid=', full: true }, { id: 'allow', label: 'Always allowed paths (optional)', type: 'textarea', rows: 2, value: '', full: true }, { id: 'delay', label: 'Crawl delay', type: 'select', value: '', options: [['', 'None'], ['5', '5 seconds'], ['10', '10 seconds'], ['30', '30 seconds']] }, { id: 'ai', label: 'Block AI training crawlers (GPTBot, ClaudeBot, CCBot…)', type: 'checkbox', value: false, full: true }, { id: 'sitemap', label: 'Sitemap URL', type: 'text', value: 'https://example.com/sitemap.xml', full: true }], () => draw());
+    const form = UI.fields($('.opts'), [{ id: 'def', label: 'Default for all robots', type: 'seg', value: 'allow', options: [['allow', 'Allow all'], ['block', 'Block all']], full: true }, { id: 'dis', label: 'Disallowed paths (one per line)', type: 'textarea', rows: 5, value: '/admin/\n/cgi-bin/\n/search\n/*?sessionid=', full: true }, { id: 'allow', label: 'Always allowed paths (optional)', type: 'textarea', rows: 2, value: '', full: true }, { id: 'delay', label: 'Crawl delay', type: 'select', value: '', options: [['', 'None'], ['5', '5 seconds'], ['10', '10 seconds'], ['30', '30 seconds']] }, { id: 'ai', label: 'Block AI training crawlers (GPTBot, ClaudeBot, CCBot…)', type: 'checkbox', value: false, full: true }, { id: 'ais', label: 'Block AI search and assistants too (ChatGPT search, Perplexity…)', type: 'checkbox', value: false, full: true }, { id: 'sitemap', label: 'Sitemap URL', type: 'text', value: 'https://example.com/sitemap.xml', full: true }], () => draw());
     const draw = () => {
       const o = form.get(), lines = ['User-agent: *'];
       if (o.def === 'block') lines.push('Disallow: /'); else { const d = o.dis.split('\n').map(x => x.trim()).filter(Boolean); d.length ? d.forEach(p => lines.push('Disallow: ' + p)) : lines.push('Disallow:'); }
       o.allow.split('\n').map(x => x.trim()).filter(Boolean).forEach(p => lines.push('Allow: ' + p));
       if (o.delay) lines.push('Crawl-delay: ' + o.delay);
-      if (o.ai) AI_BOTS.forEach(b => lines.push('', 'User-agent: ' + b, 'Disallow: /'));
+      [...(o.ai ? AI_TRAIN : []), ...(o.ais ? AI_SEARCH : [])].forEach(b => lines.push('', 'User-agent: ' + b, 'Disallow: /'));
       if (o.sitemap.trim()) lines.push('', 'Sitemap: ' + o.sitemap.trim());
       $('.out').value = lines.join('\n') + '\n';
     };

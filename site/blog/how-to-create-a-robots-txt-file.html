@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to Create a Robots.txt File (With Examples for WordPress and Shopify) | WebToolNest</title>
-<meta name="description" content="What robots.txt does, how to create one in minutes, ready-to-copy examples, how to block AI crawlers, where to upload it on WordPress and Shopify, and the…">
+<meta name="description" content="What robots.txt does, how to create one in minutes, examples to copy (including ours), how to block AI training but stay in AI search, and common mistakes.">
 <link rel="canonical" href="https://www.webtoolnest.com/blog/how-to-create-a-robots-txt-file">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="WebToolNest">
 <meta property="og:title" content="How to Create a Robots.txt File (With Examples for WordPress and Shopify) | WebToolNest">
-<meta property="og:description" content="What robots.txt does, how to create one in minutes, ready-to-copy examples, how to block AI crawlers, where to upload it on WordPress and Shopify, and the…">
+<meta property="og:description" content="What robots.txt does, how to create one in minutes, examples to copy (including ours), how to block AI training but stay in AI search, and common mistakes.">
 <meta property="og:url" content="https://www.webtoolnest.com/blog/how-to-create-a-robots-txt-file">
 <meta property="og:image" content="https://www.webtoolnest.com/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,19 +21,19 @@
 <link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/style.css?v=my2lj3ci">
-<link rel="stylesheet" href="/assets/css/fx.css?v=my2lj3ci">
-<script src="/assets/js/fx.js?v=my2lj3ci" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=my2vo2be">
+<link rel="stylesheet" href="/assets/css/fx.css?v=my2vo2be">
+<script src="/assets/js/fx.js?v=my2vo2be" defer></script>
 <script>window.BASE="/";try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SEZ8T8ZK6B"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-SEZ8T8ZK6B');</script>
 <meta name="google-adsense-account" content="ca-pub-2580309541293686">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2580309541293686" crossorigin="anonymous"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Create a Robots.txt File (With Examples for WordPress and Shopify)","description":"What robots.txt does, how to create one in minutes, ready-to-copy examples, how to block AI crawlers, where to upload it on WordPress and Shopify, and the mistakes that hide sites from Google.","url":"https://www.webtoolnest.com/blog/how-to-create-a-robots-txt-file","mainEntityOfPage":"https://www.webtoolnest.com/blog/how-to-create-a-robots-txt-file","image":"https://www.webtoolnest.com/assets/img/og.jpg","datePublished":"2026-11-01","dateModified":"2026-11-01","wordCount":769,"author":{"@type":"Person","name":"Abdur Rehman","url":"https://www.webtoolnest.com/about","sameAs":["https://abdurrehman629.github.io","https://github.com/ABDURREHMAN629/case-studies","https://www.linkedin.com/in/abdur-rehman-ar03247440629","https://github.com/ABDURREHMAN629"]},"publisher":{"@type":"Organization","name":"WebToolNest","url":"https://www.webtoolnest.com/","logo":{"@type":"ImageObject","url":"https://www.webtoolnest.com/assets/img/logo.png"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Create a Robots.txt File (With Examples for WordPress and Shopify)","description":"What robots.txt does, how to create one in minutes, examples to copy (including ours), how to block AI training but stay in AI search, and common mistakes.","url":"https://www.webtoolnest.com/blog/how-to-create-a-robots-txt-file","mainEntityOfPage":"https://www.webtoolnest.com/blog/how-to-create-a-robots-txt-file","image":"https://www.webtoolnest.com/assets/img/og.jpg","datePublished":"2026-11-01","dateModified":"2026-12-25","wordCount":1043,"author":{"@type":"Person","name":"Abdur Rehman","url":"https://www.webtoolnest.com/about","sameAs":["https://abdurrehman629.github.io","https://github.com/ABDURREHMAN629/case-studies","https://www.linkedin.com/in/abdur-rehman-ar03247440629","https://github.com/ABDURREHMAN629"]},"publisher":{"@type":"Organization","name":"WebToolNest","url":"https://www.webtoolnest.com/","logo":{"@type":"ImageObject","url":"https://www.webtoolnest.com/assets/img/logo.png"}}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.webtoolnest.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.webtoolnest.com/blog"},{"@type":"ListItem","position":3,"name":"How to Create a Robots.txt File (With Examples for WordPress and Shopify)","item":"https://www.webtoolnest.com/blog/how-to-create-a-robots-txt-file"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where do I put robots.txt?","acceptedAnswer":{"@type":"Answer","text":"In the root of your domain, so it loads at https://yourdomain.com/robots.txt. A robots.txt file in a subfolder is ignored. Each subdomain (like blog.yourdomain.com) needs its own file."}},{"@type":"Question","name":"Does robots.txt stop a page from appearing in Google?","acceptedAnswer":{"@type":"Answer","text":"Not reliably. It stops Google from crawling the page, but a blocked URL can still be indexed (without a description) if other sites link to it. To keep a page out of search results, allow crawling and add a noindex meta tag instead."}},{"@type":"Question","name":"Do I need a robots.txt file?","acceptedAnswer":{"@type":"Answer","text":"It's not required — without one, search engines crawl everything they can find. But a simple file that allows everything and lists your sitemap is recommended, and it stops 404 errors in your logs."}},{"@type":"Question","name":"How do I block ChatGPT and other AI crawlers?","acceptedAnswer":{"@type":"Answer","text":"Add a separate group for each AI crawler, such as \"User-agent: GPTBot\" followed by \"Disallow: /\". The robots.txt generator can add the common AI crawlers (GPTBot, ClaudeBot, CCBot, Google-Extended and others) with one checkbox."}},{"@type":"Question","name":"How do I test my robots.txt?","acceptedAnswer":{"@type":"Answer","text":"Open yourdomain.com/robots.txt in a browser to check it is live, then check Google Search Console under Settings → robots.txt, which shows the version Google fetched and any errors."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where do I put robots.txt?","acceptedAnswer":{"@type":"Answer","text":"In the root of your domain, so it loads at https://yourdomain.com/robots.txt. A robots.txt file in a subfolder is ignored. Each subdomain (like blog.yourdomain.com) needs its own file."}},{"@type":"Question","name":"Does robots.txt stop a page from appearing in Google?","acceptedAnswer":{"@type":"Answer","text":"Not reliably. It stops Google from crawling the page, but a blocked URL can still be indexed (without a description) if other sites link to it. To keep a page out of search results, allow crawling and add a noindex meta tag instead."}},{"@type":"Question","name":"Do I need a robots.txt file?","acceptedAnswer":{"@type":"Answer","text":"It's not required. Without one, search engines crawl everything they can find. A simple file that allows everything and lists your sitemap is still a good idea, and it stops 404 errors in your logs."}},{"@type":"Question","name":"How do I block ChatGPT and other AI crawlers?","acceptedAnswer":{"@type":"Answer","text":"Add a group for each crawler, such as \"User-agent: GPTBot\" followed by \"Disallow: /\". Block GPTBot, ClaudeBot, CCBot and Google-Extended to keep your content out of AI training. Blocking OAI-SearchBot or PerplexityBot as well takes your pages out of AI search answers. The robots.txt generator has a separate checkbox for each kind."}},{"@type":"Question","name":"How do I test my robots.txt?","acceptedAnswer":{"@type":"Answer","text":"Open yourdomain.com/robots.txt in a browser to check it is live, then check Google Search Console under Settings → robots.txt, which shows the version Google fetched and any errors."}}]}</script>
 <meta property="article:published_time" content="2026-11-01">
-<meta property="article:modified_time" content="2026-11-01">
+<meta property="article:modified_time" content="2026-12-25">
 <link rel="alternate" type="application/rss+xml" title="WebToolNest Blog" href="https://www.webtoolnest.com/blog/rss.xml">
 </head>
 <body>
@@ -63,27 +63,27 @@
   <div class="content-grid">
     <article class="prose post">
       <h1>How to Create a Robots.txt File (With Examples for WordPress and Shopify)</h1>
-      <p class="post-meta"><span>By <a href="/about">Abdur Rehman</a></span><span>November 1, 2026</span><span>3 min read</span><button type="button" class="link-btn print-btn" onclick="print()">🖨 Print</button></p>
+      <p class="post-meta"><span>By <a href="/about">Abdur Rehman</a></span><span>Updated December 25, 2026</span><span>5 min read</span><button type="button" class="link-btn print-btn" onclick="print()">🖨 Print</button></p>
       <nav class="toc" aria-label="Contents"><strong>In this article</strong><ol><li><a href="#how-robots-txt-works">How robots.txt works</a></li><li><a href="#how-to-create-a-robots-txt-file-in-3-steps">How to create a robots.txt file in 3 steps</a></li><li><a href="#robots-txt-examples-you-can-copy">Robots.txt examples you can copy</a></li><li><a href="#robots-txt-on-wordpress">Robots.txt on WordPress</a></li><li><a href="#robots-txt-on-shopify">Robots.txt on Shopify</a></li><li><a href="#common-robots-txt-mistakes">Common robots.txt mistakes</a></li><li><a href="#how-to-check-your-robots-txt-is-working">How to check your robots.txt is working</a></li><li><a href="#faq">Frequently asked questions</a></li></ol></nav>
       
 <blockquote><p><strong>Quick answer:</strong> robots.txt is a plain text file at <code>yourdomain.com/robots.txt</code> that tells search engine crawlers which parts of your site they may visit. A safe file for most sites is just three lines: <code>User-agent: *</code>, <code>Disallow:</code> (with nothing after it, meaning "allow everything"), and <code>Sitemap: https://yourdomain.com/sitemap.xml</code>.</p></blockquote>
 
-<p>Every time Googlebot, Bingbot or another crawler visits your site, it checks robots.txt first. Getting this one small file right helps search engines spend their time on your important pages. Getting it wrong can hide your whole website from Google. Here's how to create one safely.</p>
+<p>One wrong slash in this file can take a whole website out of Google, and the file itself is often only a few lines long. Below is what each line does, versions you can copy, and the one we use ourselves.</p>
 <div class="tool-cta"><span class="tool-icon" style="--c:#3b82f6">🤖</span><div><strong>Robots.txt Generator</strong><p>Create a robots.txt file for your website, with rules for search engines and AI crawlers and your sitemap.</p></div><a class="btn" href="/robots-txt-generator">Open the tool →</a></div>
 
 <h2 id="how-robots-txt-works">How robots.txt works</h2>
 <p>A robots.txt file is made of <strong>groups</strong>. Each group starts with a <code>User-agent</code> line naming the crawler (or <code>*</code> for all crawlers), followed by rules:</p>
 <ul>
-<li><code>Disallow: /path/</code> — don't crawl anything that starts with this path.</li>
-<li><code>Allow: /path/</code> — an exception inside a disallowed folder.</li>
-<li><code>Sitemap: https://…</code> — where your XML sitemap lives (can go anywhere in the file).</li>
-<li><code>Crawl-delay: 10</code> — seconds between requests. Bing and Yandex respect it; <strong>Google ignores it</strong>.</li>
+<li><code>Disallow: /path/</code> means: don't crawl anything that starts with this path.</li>
+<li><code>Allow: /path/</code> makes an exception inside a disallowed folder.</li>
+<li><code>Sitemap: https://…</code> says where your XML sitemap lives. It can go anywhere in the file.</li>
+<li><code>Crawl-delay: 10</code> asks for ten seconds between requests. <strong>Google ignores it</strong>, and Yandex stopped using it in February 2018. Bing still respects it, and so does Anthropic's ClaudeBot.</li>
 </ul>
 <p>Paths are case-sensitive and match from the start of the URL. <code>Disallow: /admin</code> also blocks <code>/admin-login</code> and <code>/administrator</code>, so end folder paths with a slash when you mean just the folder.</p>
 
 <h2 id="how-to-create-a-robots-txt-file-in-3-steps">How to create a robots.txt file in 3 steps</h2>
 <ol>
-<li><strong>Generate it.</strong> In the <a href="/robots-txt-generator">robots.txt generator</a>, choose whether to allow or block all robots by default, list any folders to keep crawlers out of, add your sitemap URL, and optionally tick the box to block AI training crawlers.</li>
+<li><strong>Generate it.</strong> In the <a href="/robots-txt-generator">robots.txt generator</a>, choose whether to allow or block all robots by default, list any folders to keep crawlers out of, add your sitemap URL, and tick the boxes for AI crawlers if you want them kept out.</li>
 <li><strong>Download it.</strong> Click download to get a file named exactly <code>robots.txt</code> (all lowercase, plain text, UTF-8).</li>
 <li><strong>Upload it to the root of your site</strong> so it opens at <code>https://yourdomain.com/robots.txt</code>, then open that address in your browser to check.</li>
 </ol>
@@ -94,6 +94,15 @@
 Disallow:
 
 Sitemap: https://www.example.com/sitemap.xml</code></pre>
+
+<h3>The one we use</h3>
+<p>Every robots.txt is public, ours included. You can read it at webtoolnest.com/robots.txt. This is the core of it:</p>
+<pre><code>User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+Sitemap: https://www.webtoolnest.com/sitemap.xml</code></pre>
+<p>We let AI crawlers in on purpose, because an assistant that can read a page can also link to it. The <code>Content-Signal</code> line is a newer, optional one from contentsignals.org that says what the content may be used for. It's a request, not a lock. If you'd choose differently, the AI example further down is for you.</p>
 
 <h3>Block a few private folders</h3>
 <pre><code>User-agent: *
@@ -118,7 +127,17 @@ User-agent: Google-Extended
 Disallow: /
 
 Sitemap: https://www.example.com/sitemap.xml</code></pre>
-<p>Google-Extended controls whether Google can use your content for its Gemini models; blocking it does <strong>not</strong> affect your Google Search rankings. Blocking AI crawlers is a business choice — some sites want the visibility that AI answers can bring, others don't want their content used for training.</p>
+<p>Two kinds of AI crawler get mixed up all the time, and it matters which one you block:</p>
+<div class="table-wrap"><table class="table">
+<thead><tr><th>Company</th><th>Collects for AI training</th><th>Fetches for search and answers</th></tr></thead>
+<tbody>
+<tr><td>OpenAI</td><td>GPTBot</td><td>OAI-SearchBot, ChatGPT-User</td></tr>
+<tr><td>Anthropic</td><td>ClaudeBot</td><td>Claude-SearchBot, Claude-User</td></tr>
+<tr><td>Perplexity</td><td>None, according to Perplexity</td><td>PerplexityBot, Perplexity-User</td></tr>
+<tr><td>Amazon</td><td>Amazonbot</td><td>Amzn-SearchBot, Amzn-User</td></tr>
+</tbody></table></div>
+<p>Block the middle column and ChatGPT, Claude and Perplexity can still quote and link your pages. Block the right one too and you give most of that up. OpenAI says that sites which opt out of OAI-SearchBot aren't shown in ChatGPT's search answers, although a plain link can still appear. OpenAI and Perplexity also say that visits made for a person who asked a question (ChatGPT-User and Perplexity-User) may ignore robots.txt.</p>
+<p><strong>Google-Extended</strong> is different again. It isn't a crawler, only a name you can use in the file to keep your content out of Gemini training. Google says it has no effect on whether you appear in Search or how you rank. For AI Overviews and AI Mode there is a separate control in Search Console.</p>
 
 <h3>Block the whole site (staging or development sites only)</h3>
 <pre><code>User-agent: *
@@ -132,29 +151,33 @@ Disallow: /</code></pre>
 <li><strong>Rank Math:</strong> Rank Math → General Settings → Edit robots.txt.</li>
 <li><strong>Without a plugin:</strong> upload a robots.txt file to your site's root folder (where wp-config.php is) with your host's file manager or FTP. A real file overrides the virtual one.</li>
 </ul>
-<p>A typical WordPress file blocks <code>/wp-admin/</code> but allows <code>/wp-admin/admin-ajax.php</code>, because some themes and plugins need it. Don't block <code>/wp-content/</code> or <code>/wp-includes/</code> — Google needs your CSS and JavaScript to render pages properly.</p>
+<p>A typical WordPress file blocks <code>/wp-admin/</code> but allows <code>/wp-admin/admin-ajax.php</code>, because some themes and plugins need it. Don't block <code>/wp-content/</code> or <code>/wp-includes/</code>, because Google needs your CSS and JavaScript to render pages properly.</p>
 
 <h2 id="robots-txt-on-shopify">Robots.txt on Shopify</h2>
-<p>Shopify generates a sensible robots.txt for every store, blocking cart, checkout and internal search pages. To change it, go to Online Store → Themes → Edit code → Add a new template → choose <strong>robots.txt</strong>. This creates <code>robots.txt.liquid</code>, where you can add rules. Most stores never need to.</p>
+<p>Shopify generates a sensible robots.txt for every store, blocking cart, checkout and internal search pages. To change it, go to Online Store, open the menu next to your theme and choose <strong>Edit code</strong>. Then click <strong>Add a new template</strong>, select <strong>robots</strong> and create it. You get a file called <code>robots.txt.liquid</code> where you can add rules.</p>
+<p>Think twice first. Shopify calls this an unsupported customization, so its support team won't help if a rule goes wrong, and it warns that a mistake can cost you all your traffic. Most stores never need to touch it.</p>
 
 <h2 id="common-robots-txt-mistakes">Common robots.txt mistakes</h2>
 <ul>
-<li><strong>Using robots.txt to hide a page from Google.</strong> Blocked pages can still be indexed from links. Use a <code>noindex</code> meta tag instead — the <a href="/meta-tag-generator">meta tag generator</a> can create one — and make sure the page is <em>not</em> blocked, or Google will never see the tag.</li>
+<li><strong>Using robots.txt to hide a page from Google.</strong> Blocked pages can still be indexed from links. Use a <code>noindex</code> meta tag instead (the <a href="/meta-tag-generator">meta tag generator</a> can create one) and make sure the page is <em>not</em> blocked, or Google will never see the tag.</li>
 <li><strong>Blocking CSS, JavaScript or images</strong> that pages need to render.</li>
-<li><strong>Putting the file in the wrong place</strong> — it must be at the root, not <code>/blog/robots.txt</code>.</li>
-<li><strong>Wrong file name</strong> — it must be <code>robots.txt</code>, lowercase, not <code>Robots.TXT</code> or <code>robots.txt.txt</code>.</li>
+<li><strong>Putting the file in the wrong place.</strong> It must be at the root, not at <code>/blog/robots.txt</code>.</li>
+<li><strong>Getting the file name wrong.</strong> It must be <code>robots.txt</code> in lowercase, not <code>Robots.TXT</code> or <code>robots.txt.txt</code>.</li>
 <li><strong>Treating it as security.</strong> robots.txt is public and only well-behaved bots follow it. Protect private areas with a password, not a Disallow line.</li>
 </ul>
 
 <h2 id="how-to-check-your-robots-txt-is-working">How to check your robots.txt is working</h2>
 <ol>
-<li>Visit <code>yourdomain.com/robots.txt</code> — you should see your rules as plain text.</li>
+<li>Visit <code>yourdomain.com/robots.txt</code>. You should see your rules as plain text.</li>
 <li>In Google Search Console, open <strong>Settings → robots.txt</strong> to see when Google last fetched it and whether there were errors.</li>
 <li>Use <strong>URL Inspection</strong> on an important page; it tells you if robots.txt is blocking it.</li>
 </ol>
 
       <h2 id="faq">Frequently asked questions</h2>
-      <div class="faq"><details><summary>Where do I put robots.txt?</summary><p>In the root of your domain, so it loads at https://yourdomain.com/robots.txt. A robots.txt file in a subfolder is ignored. Each subdomain (like blog.yourdomain.com) needs its own file.</p></details><details><summary>Does robots.txt stop a page from appearing in Google?</summary><p>Not reliably. It stops Google from crawling the page, but a blocked URL can still be indexed (without a description) if other sites link to it. To keep a page out of search results, allow crawling and add a noindex meta tag instead.</p></details><details><summary>Do I need a robots.txt file?</summary><p>It&#39;s not required — without one, search engines crawl everything they can find. But a simple file that allows everything and lists your sitemap is recommended, and it stops 404 errors in your logs.</p></details><details><summary>How do I block ChatGPT and other AI crawlers?</summary><p>Add a separate group for each AI crawler, such as &quot;User-agent: GPTBot&quot; followed by &quot;Disallow: /&quot;. The robots.txt generator can add the common AI crawlers (GPTBot, ClaudeBot, CCBot, Google-Extended and others) with one checkbox.</p></details><details><summary>How do I test my robots.txt?</summary><p>Open yourdomain.com/robots.txt in a browser to check it is live, then check Google Search Console under Settings → robots.txt, which shows the version Google fetched and any errors.</p></details></div>
+      <div class="faq"><details><summary>Where do I put robots.txt?</summary><p>In the root of your domain, so it loads at https://yourdomain.com/robots.txt. A robots.txt file in a subfolder is ignored. Each subdomain (like blog.yourdomain.com) needs its own file.</p></details><details><summary>Does robots.txt stop a page from appearing in Google?</summary><p>Not reliably. It stops Google from crawling the page, but a blocked URL can still be indexed (without a description) if other sites link to it. To keep a page out of search results, allow crawling and add a noindex meta tag instead.</p></details><details><summary>Do I need a robots.txt file?</summary><p>It&#39;s not required. Without one, search engines crawl everything they can find. A simple file that allows everything and lists your sitemap is still a good idea, and it stops 404 errors in your logs.</p></details><details><summary>How do I block ChatGPT and other AI crawlers?</summary><p>Add a group for each crawler, such as &quot;User-agent: GPTBot&quot; followed by &quot;Disallow: /&quot;. Block GPTBot, ClaudeBot, CCBot and Google-Extended to keep your content out of AI training. Blocking OAI-SearchBot or PerplexityBot as well takes your pages out of AI search answers. The robots.txt generator has a separate checkbox for each kind.</p></details><details><summary>How do I test my robots.txt?</summary><p>Open yourdomain.com/robots.txt in a browser to check it is live, then check Google Search Console under Settings → robots.txt, which shows the version Google fetched and any errors.</p></details></div>
+      <h2 id="sources">Sources</h2>
+      <ul class="sources small"><li><a href="https://developers.google.com/crawling/docs/robots-txt/create-robots-txt" target="_blank" rel="noopener">Google — How to write and submit a robots.txt file</a> — where the file goes and how to test it.</li><li><a href="https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec" target="_blank" rel="noopener">Google — How Google interprets robots.txt</a> — supported rules, case-sensitive paths and no Crawl-delay.</li><li><a href="https://developers.google.com/crawling/docs/google-extended" target="_blank" rel="noopener">Google — Overview of the Google-Extended token</a> — what blocking it does and does not do.</li><li><a href="https://yandex.com/support/webmaster/en/robot-workings/crawl-delay" target="_blank" rel="noopener">Yandex — The Crawl-delay directive</a> — ignored since February 22, 2018.</li><li><a href="https://developers.openai.com/api/docs/bots" target="_blank" rel="noopener">OpenAI — Crawlers</a> — GPTBot, OAI-SearchBot and ChatGPT-User.</li><li><a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" target="_blank" rel="noopener">Anthropic — Crawlers and how to block them</a> — ClaudeBot, Claude-SearchBot and Claude-User.</li><li><a href="https://docs.perplexity.ai/docs/resources/perplexity-crawlers" target="_blank" rel="noopener">Perplexity — Crawlers</a> — PerplexityBot and Perplexity-User.</li><li><a href="https://developer.amazon.com/docs/amazonbot/amazonbot" target="_blank" rel="noopener">Amazon — Amazonbot</a> — Amazon’s three crawlers.</li><li><a href="https://help.shopify.com/en/manual/promoting-marketing/seo/editing-robots-txt" target="_blank" rel="noopener">Shopify — Editing robots.txt.liquid</a> — the steps and the warning.</li></ul>
+      <p class="small muted">Last reviewed: <time datetime="2026-12-24">December 2026</time> by <a href="/about">Abdur Rehman</a>. Spotted a mistake? <a href="/contact">Let us know</a>.</p>
       <div class="author-box"><img src="/assets/img/favicon.svg?v=3" alt="" width="48" height="48"><div><strong>Written by Abdur Rehman</strong><p>ERP developer and AI &amp; automation engineer who builds and maintains every tool on WebToolNest. <a href="/about">More about me</a>.</p></div></div>
     </article>
     <aside class="sidebar">
@@ -180,9 +203,9 @@ Disallow: /</code></pre>
     <p class="copyright">© 2026 WebToolNest. All rights reserved.</p>
   </div>
 </footer>
-<script src="/assets/js/registry.js?v=my2lj3ci"></script>
-<script src="/assets/js/core.js?v=my2lj3ci"></script>
+<script src="/assets/js/registry.js?v=my2vo2be"></script>
+<script src="/assets/js/core.js?v=my2vo2be"></script>
 
-<script>/* Assistant loads after the page is idle (or at once if someone asks), keeping first load fast on phones. */(function(){var s,src="/assets/js/assistant.js?v=my2lj3ci";function load(cb){if(!s){s=document.createElement("script");s.src=src;document.body.appendChild(s)}if(cb){if(window.Assistant)cb();else s.addEventListener("load",cb)}}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ask]");if(!b||window.Assistant)return;e.preventDefault();e.stopImmediatePropagation();var id=b.getAttribute("data-ask"),el=id&&document.getElementById(id),q=el&&el.value?el.value.trim():"";load(function(){Assistant.open(q)})},true);addEventListener("load",function(){(window.requestIdleCallback||function(f){setTimeout(f,1200)})(function(){load()},{timeout:3000})})})();</script>
+<script>/* Assistant loads after the page is idle (or at once if someone asks), keeping first load fast on phones. */(function(){var s,src="/assets/js/assistant.js?v=my2vo2be";function load(cb){if(!s){s=document.createElement("script");s.src=src;document.body.appendChild(s)}if(cb){if(window.Assistant)cb();else s.addEventListener("load",cb)}}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ask]");if(!b||window.Assistant)return;e.preventDefault();e.stopImmediatePropagation();var id=b.getAttribute("data-ask"),el=id&&document.getElementById(id),q=el&&el.value?el.value.trim():"";load(function(){Assistant.open(q)})},true);addEventListener("load",function(){(window.requestIdleCallback||function(f){setTimeout(f,1200)})(function(){load()},{timeout:3000})})})();</script>
 </body>
 </html>

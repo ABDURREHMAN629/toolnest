@@ -1,19 +1,20 @@
 module.exports = {
   title: 'What Is a Healthy BMI? BMI Chart for Women and Men by Height',
-  desc: 'The healthy BMI range explained, a chart of healthy weights for every height in pounds and kilograms, Asian BMI cut-offs, BMI for children, and what BMI can and can\'t tell you.',
+  desc: 'The healthy BMI range, a chart of healthy weights for every height in pounds and kilograms, the lower limits used for some ethnic groups, and what BMI misses.',
   date: '2026-11-01',
+  updated: '2026-12-25',
   tools: ['bmi-calculator', 'ideal-weight-calculator', 'body-fat-calculator'],
   faq: [
     ['What is a healthy BMI?', 'For adults, a BMI from 18.5 to 24.9 is classed as a healthy weight by the World Health Organization. Under 18.5 is underweight, 25 to 29.9 is overweight, and 30 or above is obese.'],
     ['Is the healthy BMI different for women and men?', 'No. Adult BMI categories are the same for women and men. Women tend to have more body fat than men at the same BMI, which is one reason BMI is a screening tool rather than a diagnosis.'],
     ['What is a healthy weight for 5\'4" female?', 'For a height of 5\'4" (163 cm), a BMI of 18.5–24.9 corresponds to roughly 108–145 lb (49–66 kg). The same range applies to men of that height.'],
-    ['Why are BMI cut-offs lower for Asian people?', 'Research shows that people of South Asian, Chinese and other East Asian backgrounds tend to develop type 2 diabetes and heart disease at a lower BMI. Many health bodies therefore use 23 as the overweight threshold and 27.5 as the obese threshold for these groups.'],
+    ['Why are BMI cut-offs lower for Asian people?', 'At the same BMI, people with a South Asian, Chinese or other Asian background have a higher risk of type 2 diabetes and heart disease. The NHS therefore uses 23 for overweight and 27.5 for obese. It uses the same lower limits for people with a Middle Eastern, Black African or African-Caribbean background.'],
     ['Does BMI work for children?', 'Not with adult cut-offs. Children and teens (2–19) are assessed with BMI-for-age percentiles, which compare them to other children of the same age and sex.'],
   ],
   html: `
 <blockquote><p><strong>Quick answer:</strong> for adults, a <strong>healthy BMI is 18.5 to 24.9</strong>. Below 18.5 is underweight, 25–29.9 is overweight and 30 or more is obese. The ranges are the same for women and men. Enter your height and weight below to see your BMI and the healthy weight range for your height.</p></blockquote>
 
-<p>Body mass index (BMI) is a quick way to check whether your weight is in a healthy range for your height. Doctors use it as a first screening step because it's simple and free — but it's not a measure of body fat, and it doesn't tell the whole story. Here's what the numbers mean.</p>
+<p>BMI is your weight divided by your height squared. It can't tell muscle from fat and says nothing about where the fat sits. Doctors still start with it because it takes a few seconds and costs nothing. Below you'll find the chart, the lower limits that apply to several ethnic groups, and one check with a tape measure that covers what BMI misses.</p>
 {{tool:bmi-calculator}}
 
 <h2>BMI categories for adults</h2>
@@ -53,29 +54,33 @@ module.exports = {
 </ul>
 
 <h2>Is a healthy BMI different for women and men?</h2>
-<p>The adult categories are identical for everyone 20 and over. What differs is body composition: at the same BMI, women typically carry more body fat than men, and very muscular people of either sex can have a "overweight" BMI while being lean. If you want a closer look at body composition, the <a href="/body-fat-calculator">body fat calculator</a> estimates body fat percentage from simple tape measurements.</p>
+<p>The adult categories are identical for everyone 20 and over. What differs is body composition: at the same BMI, women typically carry more body fat than men, and very muscular people of either sex can have an "overweight" BMI while being lean. If you want a closer look at body composition, the <a href="/body-fat-calculator">body fat calculator</a> estimates body fat percentage from simple tape measurements.</p>
 
-<h2>Asian BMI cut-offs</h2>
-<p>Studies have found that people of South Asian (Pakistani, Indian, Bangladeshi, Sri Lankan) and East Asian backgrounds face higher risks of type 2 diabetes and heart disease at lower BMIs. Based on a World Health Organization expert consultation, many health services — including the UK's NHS guidance — use <strong>23</strong> as the point to take action on weight and <strong>27.5</strong> as the higher-risk threshold for these groups. Tick "Use Asian BMI cut-offs" in the calculator to apply them.</p>
+<h2>Asian BMI cut-offs, and who else they apply to</h2>
+<p>For people with a South Asian, Chinese, other Asian, Middle Eastern, Black African or African-Caribbean background, the NHS counts a BMI of <strong>23 to 27.4 as overweight</strong> and <strong>27.5 or more as obese</strong>. Type 2 diabetes and heart disease show up at a lower BMI in these groups. The two numbers go back to a World Health Organization expert consultation published in The Lancet in 2004.</p>
+<p>It can change your result. Take someone who is 165 cm tall and weighs 65 kg, a BMI of 23.9. Our calculator says "Healthy weight" with the standard limits. Tick <strong>Use Asian BMI cut-offs</strong> and the same person is "Overweight", with a healthy range that ends at 62.3 kg and not at 67.8 kg.</p>
 
 <h2>BMI for children and teenagers</h2>
 <p>Adult categories don't apply to anyone under 20, because children's body fat changes as they grow and differs between boys and girls. Instead, a child's BMI is compared with others of the same age and sex using growth charts:</p>
 <ul>
-<li>Below the 5th percentile — underweight</li>
-<li>5th to below the 85th percentile — healthy weight</li>
-<li>85th to below the 95th percentile — overweight</li>
-<li>95th percentile and above — obese</li>
+<li>Below the 5th percentile: underweight</li>
+<li>5th to below the 85th percentile: healthy weight</li>
+<li>85th to below the 95th percentile: overweight</li>
+<li>95th percentile and above: obese</li>
 </ul>
 <p>Your child's doctor or school nurse can plot this on the correct chart.</p>
 
-<h2>What BMI doesn't tell you</h2>
-<ul>
-<li><strong>Muscle vs fat:</strong> athletes and bodybuilders can have a high BMI with little body fat.</li>
-<li><strong>Where fat is stored:</strong> fat around the waist carries more health risk. A waist measurement under half your height is a useful extra check.</li>
-<li><strong>Age:</strong> older adults lose muscle, so a "healthy" BMI can hide low muscle mass.</li>
-<li><strong>Pregnancy:</strong> BMI isn't used to judge weight during pregnancy.</li>
-</ul>
-<p>BMI is a starting point for a conversation with a healthcare professional, not a diagnosis. If you're outside the healthy range, a doctor can look at blood pressure, blood sugar, waist size and family history to give you the full picture.</p>
+<h2>What BMI misses, and the tape-measure check</h2>
+<p>Fat around the waist carries more risk than fat elsewhere, and BMI can't see it. So measure your waist and divide it by your height, both in the same unit. NICE, which writes the UK's health guidelines, uses these bands for adults with a BMI under 35:</p>
+<div class="table-wrap"><table class="table">
+<thead><tr><th>Waist ÷ height</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td>0.4 to 0.49</td><td>No increased health risk</td></tr>
+<tr><td>0.5 to 0.59</td><td>Increased risk</td></tr>
+<tr><td>0.6 or more</td><td>Further increased risk</td></tr>
+</tbody></table></div>
+<p>NICE's own example is a 96.5 cm waist at 170 cm tall: 96.5 ÷ 170 = 0.57, in the middle band. The simple version is to keep your waist under half your height. The bands are the same for women and men, for every ethnic group, and for people with a lot of muscle, which is exactly where BMI goes wrong.</p>
+<p>Two more limits of BMI: older adults lose muscle, so a "healthy" number can hide low muscle mass, and it isn't used to judge weight during pregnancy. If your result worries you, take it to a doctor. Blood pressure, blood sugar and family history say more than one number can.</p>
 
 <h2>Next steps</h2>
 <p>The <a href="/ideal-weight-calculator">ideal weight calculator</a> compares the classic ideal-weight formulas for your height. If you're planning to change your weight, see <a href="/blog/how-many-calories-should-i-eat-a-day">how many calories you need a day</a>.</p>

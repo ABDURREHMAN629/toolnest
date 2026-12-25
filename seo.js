@@ -319,7 +319,7 @@ const FAQ = {
   'robots-txt-generator': [
     ["Where do I upload robots.txt?", "In the root folder of your domain, so it opens at https://yourdomain.com/robots.txt. A file in a sub-folder such as /blog/robots.txt is ignored by crawlers."],
     ["Will robots.txt remove a page from Google?", "No. A blocked page can still be indexed without its content if other sites link to it. To remove a page, let Google crawl it and add a noindex meta tag, or use the Removals tool in Search Console."],
-    ["Should I block AI crawlers?", "Only if you do not want your content used for AI training. Blocking is a choice, not an SEO requirement. Remember that blocking AI search bots can also stop your pages appearing in AI answers."],
+    ["Should I block AI crawlers?", "Only if you do not want your content used for AI training. Blocking is a choice, not an SEO requirement. To stay out of training but still appear in AI answers, tick only the first AI box. Search crawlers such as OAI-SearchBot and PerplexityBot have their own checkbox."],
   ],
   'average-calculator': [
     ["How do I find the average of percentages?", "If every percentage comes from the same total, add them and divide by how many there are. If the totals differ, add the raw marks and divide by the combined total instead, otherwise the result is wrong."],

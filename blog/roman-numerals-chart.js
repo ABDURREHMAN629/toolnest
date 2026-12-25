@@ -1,19 +1,21 @@
 module.exports = {
   title: 'Roman Numerals Chart 1–100 (Plus Years and Big Numbers)',
-  desc: 'A complete Roman numerals chart from 1 to 100, the seven symbols and rules, how to write years like 2026 (MMXXVI), and how to read any Roman numeral step by step.',
+  desc: 'A complete Roman numerals chart from 1 to 100, the seven symbols and the rules, years like 2027 (MMXXVII), Super Bowl LXI, and how to read any numeral.',
   date: '2026-11-01',
+  updated: '2026-12-25',
   tools: ['roman-numeral-converter', 'number-to-words'],
   faq: [
     ['What is 2026 in Roman numerals?', '2026 is MMXXVI: MM (2000) + XX (20) + VI (6).'],
-    ['Why is 4 written IV and not IIII?', 'Standard Roman numerals use subtraction to avoid four of the same symbol in a row: IV means 5 − 1. Clocks are a famous exception — many clock faces show IIII instead of IV for visual balance.'],
+    ['Why is 4 written IV and not IIII?', 'Standard Roman numerals use subtraction to avoid four of the same symbol in a row: IV means 5 − 1. Many clock faces show IIII anyway. Nobody knows for certain why, but balance with the VIII on the opposite side is a popular explanation. Big Ben uses IV.'],
     ['Is there a zero in Roman numerals?', 'No. The Romans had no symbol for zero. Medieval writers sometimes used the word "nulla" (nothing) or the letter N, but there is no zero in the standard system.'],
-    ['What is the largest Roman numeral?', 'With the standard symbols, the largest number you can write is 3,999 (MMMCMXCIX). Bigger numbers use a bar over a symbol, which multiplies it by 1,000 — a barred V is 5,000.'],
+    ['What is the largest Roman numeral?', 'With the standard symbols, the largest number you can write is 3,999 (MMMCMXCIX). Bigger numbers use a bar over a symbol, which multiplies it by 1,000, so a barred V is 5,000.'],
     ['How do you write 1000 in Roman numerals?', '1,000 is M. 2,000 is MM and 3,000 is MMM.'],
+    ['What does LXI mean in Super Bowl LXI?', 'LXI is 61: L (50) + X (10) + I (1). Super Bowl LXI is the 61st Super Bowl, played on February 14, 2027.'],
   ],
   html: `
-<blockquote><p><strong>Quick answer:</strong> Roman numerals use seven letters — <strong>I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1,000</strong>. Add the values from left to right, but when a smaller symbol comes <em>before</em> a bigger one, subtract it: IV = 4, IX = 9, XL = 40, XC = 90, CD = 400, CM = 900.</p></blockquote>
+<blockquote><p><strong>Quick answer:</strong> Roman numerals use seven letters: <strong>I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1,000</strong>. Add the values from left to right, but when a smaller symbol comes <em>before</em> a bigger one, subtract it: IV = 4, IX = 9, XL = 40, XC = 90, CD = 400, CM = 900.</p></blockquote>
 
-<p>You see Roman numerals on clocks, in book chapters, movie credits, Super Bowl titles, outlines, tattoos and the names of kings and popes. The full chart is below, followed by the rules so you can read or write any number yourself.</p>
+<p>The next time millions of people will need this chart is February 14, 2027, when the NFL plays Super Bowl LXI. That's L (50) + X (10) + I (1) = <strong>61</strong>. The full chart from 1 to 100 is below, followed by the rules, so you can read the next one without looking it up.</p>
 {{tool:roman-numeral-converter}}
 
 <h2>The seven Roman numeral symbols</h2>
@@ -60,6 +62,8 @@ module.exports = {
 <li><strong>Only I, X and C are subtracted, and only from the next two symbols up.</strong> That's why 99 is XCIX (90 + 9), not IC, and 49 is XLIX, not IL.</li>
 </ol>
 
+<p>Our converter sticks to these rules. Type IIII, IC or IL and it answers "That is not a valid Roman numeral", so it's a quick way to check a tattoo design or a date you've copied from an old building.</p>
+
 <h2>How to convert a number to Roman numerals</h2>
 <p>Break the number into thousands, hundreds, tens and ones, convert each part, and join them. For <strong>1,984</strong>:</p>
 <ul>
@@ -85,7 +89,21 @@ module.exports = {
 </tbody></table></div>
 <p>Writing a birth year or wedding date for a tattoo? Convert the day, month and year separately and separate them with dots: 14 March 2026 becomes <strong>XIV.III.MMXXVI</strong>. Double-check with the converter before anything permanent.</p>
 
+<p>The longest year so far is 1888, <strong>MDCCCLXXXVIII</strong>, with 13 letters. Nothing beats it until 2888, which needs 14.</p>
+
+<h2>Super Bowl numbers in Roman numerals</h2>
+<div class="table-wrap"><table class="table">
+<thead><tr><th>Game</th><th>Number</th><th>Played</th></tr></thead>
+<tbody>
+<tr><td>Super Bowl LVIII</td><td>58</td><td>February 2024</td></tr>
+<tr><td>Super Bowl LIX</td><td>59</td><td>February 2025</td></tr>
+<tr><td>Super Bowl LX</td><td>60</td><td>February 2026</td></tr>
+<tr><td><strong>Super Bowl LXI</strong></td><td>61</td><td>February 14, 2027</td></tr>
+<tr><td>Super Bowl LXII</td><td>62</td><td>2028</td></tr>
+</tbody></table></div>
+<p>One game has no Roman numeral at all. In 2016 the NFL went with a plain "Super Bowl 50", because its designers didn't like the look of a lone L, and it returned to numerals a year later with LI.</p>
+
 <h2>Big numbers: 1,000 and beyond</h2>
-<p>M is 1,000, so standard Roman numerals stop at <strong>3,999 = MMMCMXCIX</strong>. For larger numbers the Romans drew a bar (a <em>vinculum</em>) over a numeral to multiply it by 1,000 — a barred X is 10,000 and a barred M is 1,000,000. These are rarely needed today outside puzzles and trivia.</p>
+<p>M is 1,000, so standard Roman numerals stop at <strong>3,999 = MMMCMXCIX</strong>. For larger numbers the Romans drew a bar (a <em>vinculum</em>) over a numeral to multiply it by 1,000. A barred X is 10,000 and a barred M is 1,000,000. You will rarely need these outside puzzles and trivia.</p>
 `,
 };

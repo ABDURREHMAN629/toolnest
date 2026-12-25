@@ -349,6 +349,26 @@
     has('Invalid latitude rejected', await qb(95, 10), 'valid latitude');
     try { localStorage.removeItem('tn:qibla'); } catch (e) { }
 
+    // robots.txt: each AI checkbox must add only its own kind of crawler
+    const bots = v => calcOut('robots-txt-generator', v, { inspect: el => el.querySelector('.out').value });
+    const TRAIN = ['GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'meta-externalagent', 'Amazonbot', 'CCBot', 'Bytespider'];
+    const FIND = ['OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Amzn-SearchBot', 'Amzn-User'];
+    const group = b => 'User-agent: ' + b + '\nDisallow: /\n';
+    const [r0, r1, r2, r3] = [await bots({}), await bots({ ai: true }), await bots({ ais: true }), await bots({ ai: true, ais: true })];
+    ok('robots.txt: no AI rules by default', !/Bot|Extended|externalagent|spider/.test(r0) && r0.startsWith('User-agent: *\n'), r0);
+    ok('robots.txt: training box blocks 8 training crawlers and no search crawler', TRAIN.every(b => r1.includes(group(b))) && !FIND.some(b => r1.includes(b)), r1);
+    ok('robots.txt: search box blocks 8 search crawlers and no training crawler', FIND.every(b => r2.includes(group(b))) && !TRAIN.some(b => r2.includes('User-agent: ' + b + '\n')), r2);
+    ok('robots.txt: both boxes = 17 groups, sitemap line last', (r3.match(/^User-agent: /gm) || []).length === 17 && /\nSitemap: \S+\n$/.test(r3), r3);
+
+    // Keyword density: a phrase counts every word it contains
+    const kd = await calcOut('keyword-density-checker', {}, {
+      inspect: async el => {
+        const t = el.querySelector('.txt'); t.value = 'green tea is hot. green tea is good. people like green tea every single day'; t.dispatchEvent(new Event('input', { bubbles: true }));
+        await sleep(220); return flat(el.innerText);
+      },
+    });
+    has('Density: "green tea" 3 times in 15 words = 40% as a phrase, "green" 20%', kd, /TOTAL WORDS 15/i, 'green tea 3 40.0%', 'green 3 20.0%');
+
     const fails = R.filter(r => !r.pass);
     return { passed: R.length - fails.length, total: R.length, fails };
   };

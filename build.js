@@ -533,7 +533,7 @@ if (POSTS.length) {
       ${toc.length > 2 ? `<nav class="toc" aria-label="Contents"><strong>In this article</strong><ol>${toc.map(([id, h]) => `<li><a href="#${id}">${textOf(h).trim()}</a></li>`).join('')}${p.faq ? '<li><a href="#faq">Frequently asked questions</a></li>' : ''}</ol></nav>` : ''}
       ${body}
       ${p.faq ? `<h2 id="faq">Frequently asked questions</h2>
-      <div class="faq">${p.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>` : ''}
+      <div class="faq">${p.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>` : ''}${sourcesBlock(`blog/${p.slug}`)}
       <div class="author-box"><img src="${BASE}assets/img/favicon.svg?v=3" alt="" width="48" height="48"><div><strong>Written by ${esc(author.name)}</strong><p>${esc(owner.role ? `${owner.role[0].toUpperCase()}${owner.role.slice(1)} who builds and maintains every tool on ${config.name}.` : `The ${config.name} team.`)} <a href="${BASE}about">More about me</a>.</p></div></div>
     </article>
     <aside class="sidebar">

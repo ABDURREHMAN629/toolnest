@@ -1,7 +1,8 @@
 module.exports = {
   title: 'How to Convert HEX to RGB (and Back): Formula, Chart and Examples',
-  desc: 'Convert HEX color codes to RGB by hand or instantly — how hex digits work, a chart of common colors, 8-digit hex with transparency, and code for CSS, JavaScript and Python.',
+  desc: 'Convert HEX color codes to RGB by hand or instantly: how hex digits work, a chart of common colors, 8-digit hex with transparency, contrast, and code.',
   date: '2026-11-01',
+  updated: '2026-12-25',
   tools: ['color-picker', 'color-palette-generator', 'image-color-picker'],
   faq: [
     ['What is #FFFFFF in RGB?', '#FFFFFF is rgb(255, 255, 255), which is white. #000000 is rgb(0, 0, 0), black.'],
@@ -11,9 +12,9 @@ module.exports = {
     ['Is HEX or RGB better for CSS?', 'They describe exactly the same colors, so it is a matter of preference. HEX is shorter; rgb() is easier to read and to adjust, and supports opacity directly as rgb(79 70 229 / 50%).'],
   ],
   html: `
-<blockquote><p><strong>Quick answer:</strong> a HEX color like <code>#4F46E5</code> is three pairs of hexadecimal digits — red <code>4F</code>, green <code>46</code>, blue <code>E5</code>. Convert each pair to a number from 0 to 255 to get RGB: <code>4F</code> = 79, <code>46</code> = 70, <code>E5</code> = 229, so <code>#4F46E5</code> = <strong>rgb(79, 70, 229)</strong>. Type any code in the converter below to get HEX, RGB, HSL, HSV and CMYK at once.</p></blockquote>
+<blockquote><p><strong>Quick answer:</strong> a HEX color like <code>#4F46E5</code> is three pairs of hexadecimal digits: red <code>4F</code>, green <code>46</code>, blue <code>E5</code>. Convert each pair to a number from 0 to 255 to get RGB: <code>4F</code> = 79, <code>46</code> = 70, <code>E5</code> = 229, so <code>#4F46E5</code> = <strong>rgb(79, 70, 229)</strong>. Type any code in the converter below to get HEX, RGB, HSL, HSV and CMYK at once.</p></blockquote>
 
-<p>HEX and RGB are two ways of writing the same thing: how much red, green and blue light makes up a color on screen. Designers often get a HEX code from a brand guide or Figma, then need RGB for a slide deck, an app, or CSS with transparency. Here's how the conversion works.</p>
+<p>HEX and RGB are two spellings of the same color. A brand guide gives you <code>#4F46E5</code>, another program asks for 79, 70, 229, and nothing is lost in between. The conversion is a multiplication and an addition, three times over.</p>
 {{tool:color-picker}}
 
 <h2>How hexadecimal digits work</h2>
@@ -22,7 +23,7 @@ module.exports = {
 <thead><tr><th>Hex</th><th>0–9</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
 <tbody><tr><td>Decimal</td><td>0–9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td></tr></tbody>
 </table></div>
-<p>A two-digit hex number is <strong>(first digit × 16) + second digit</strong>. The lowest, <code>00</code>, is 0 and the highest, <code>FF</code>, is 15 × 16 + 15 = 255 — exactly the range of one RGB channel.</p>
+<p>A two-digit hex number is <strong>(first digit × 16) + second digit</strong>. The lowest, <code>00</code>, is 0 and the highest, <code>FF</code>, is 15 × 16 + 15 = 255. That is exactly the range of one RGB channel.</p>
 
 <h2>How to convert HEX to RGB by hand</h2>
 <p>Take <code>#FF5733</code>:</p>
@@ -56,7 +57,8 @@ module.exports = {
 <tr><td>Gold</td><td>#FFD700</td><td>rgb(255, 215, 0)</td></tr>
 <tr><td>Orange</td><td>#FFA500</td><td>rgb(255, 165, 0)</td></tr>
 <tr><td>Purple</td><td>#800080</td><td>rgb(128, 0, 128)</td></tr>
-<tr><td>Indigo (WebToolNest)</td><td>#4F46E5</td><td>rgb(79, 70, 229)</td></tr>
+<tr><td>Indigo</td><td>#4F46E5</td><td>rgb(79, 70, 229)</td></tr>
+<tr><td>Dark orange (this site's buttons)</td><td>#C2410C</td><td>rgb(194, 65, 12)</td></tr>
 </tbody></table></div>
 
 <h2>3-digit and 8-digit hex codes</h2>
@@ -68,6 +70,18 @@ module.exports = {
 <thead><tr><th>Opacity</th><th>100%</th><th>90%</th><th>75%</th><th>50%</th><th>25%</th><th>10%</th><th>0%</th></tr></thead>
 <tbody><tr><td>Hex alpha</td><td>FF</td><td>E6</td><td>BF</td><td>80</td><td>40</td><td>1A</td><td>00</td></tr></tbody>
 </table></div>
+
+<h2>Check the contrast while you're there</h2>
+<p>A color can look strong in a mockup and still be hard to read under white text. The converter shows the contrast with white and black text next to the codes. The usual minimum for normal text is 4.5:1 (WCAG level AA).</p>
+<div class="table-wrap"><table class="table">
+<thead><tr><th>Color</th><th class="num">White text</th><th class="num">Black text</th></tr></thead>
+<tbody>
+<tr><td>#4F46E5 (indigo)</td><td class="num">6.29:1, passes</td><td class="num">3.34:1</td></tr>
+<tr><td>#C2410C (dark orange)</td><td class="num">5.18:1, passes</td><td class="num">4.06:1</td></tr>
+<tr><td>#FF5733 (orange-red)</td><td class="num">3.15:1, too low</td><td class="num">6.66:1, passes</td></tr>
+<tr><td>#FF8A4C (light orange)</td><td class="num">2.34:1, too low</td><td class="num">8.99:1, passes</td></tr>
+</tbody></table></div>
+<p>The buttons on this site use two of these. In light mode they start at #C2410C with white text. In dark mode they start at the brighter #FF8A4C, where white would be unreadable, so the text there is almost black.</p>
 
 <h2>HEX to RGB in code</h2>
 <p><strong>CSS</strong> accepts both, so you can write the same color either way:</p>
@@ -89,7 +103,7 @@ hex_to_rgb('#4F46E5')  # (79, 70, 229)</code></pre>
 <p><strong>Excel:</strong> with the hex code (without #) in A1, <code>=HEX2DEC(MID(A1,1,2))</code>, <code>=HEX2DEC(MID(A1,3,2))</code> and <code>=HEX2DEC(MID(A1,5,2))</code> give red, green and blue.</p>
 
 <h2>Beyond RGB: HSL and CMYK</h2>
-<p><strong>HSL</strong> (hue, saturation, lightness) is easier for adjusting colors — to make a lighter tint, just raise the lightness. <strong>CMYK</strong> is for print; screen colors converted to CMYK may look duller on paper, so ask your printer for a proof. The <a href="/color-picker">color picker &amp; converter</a> shows all of these, plus tints, shades and a WCAG contrast check so your text stays readable.</p>
+<p><strong>HSL</strong> (hue, saturation, lightness) is easier for adjusting colors. To make a lighter tint, raise the lightness and leave the rest alone. <strong>CMYK</strong> is for print. The CMYK values in the <a href="/color-picker">color picker &amp; converter</a> come from the plain formula and know nothing about your printer's inks or paper, so use them as a starting point and ask for a proof.</p>
 <p>Need a full set of matching colors? The <a href="/color-palette-generator">color palette generator</a> builds harmonious palettes from one base color, and the <a href="/image-color-picker">image color picker</a> pulls exact HEX codes from any photo or screenshot.</p>
 `,
 };

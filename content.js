@@ -2896,7 +2896,7 @@ module.exports = {
       <h2>Your most-used words and phrases</h2>
       <p>This keyword density calculator counts every word for you. Paste an article or page and see your most-used <strong>single words</strong>, <strong>2-word phrases</strong> and <strong>3-word phrases</strong>, each with its count and density, plus the total and unique word count. Tick “Ignore common words” to hide words like “the” and “and”, and set a minimum word length.</p>
       <h2>What is keyword density?</h2>
-      <p>It is the share of your words taken up by a word or phrase: count ÷ total words × 100. In a 1,000-word article, a phrase used 10 times has a density of 1%.</p>
+      <p>It is the share of your words taken up by a word or phrase: count ÷ total words × 100. In a 1,000-word article, a word used 10 times has a density of 1%. For a phrase, this checker counts every word in it, as explained below.</p>
       <h2>Is there an ideal density?</h2>
       <p>No. Google has said it doesn't use a target density, and repeating a keyword unnaturally is “keyword stuffing”, which breaks its spam policies. Most well-written pages end up around 0.5–2% for their main phrase without trying. Treat this tool as a check for overuse, not a goal: write for the reader, use related words naturally, and answer their questions.</p>
       <h2>How to use it</h2>
@@ -3406,7 +3406,7 @@ module.exports = {
 
   'robots-txt-generator': `
       <h2>Build a robots.txt file</h2>
-      <p>Choose whether robots may crawl everything or nothing, list paths to block (one per line) and paths to always allow, add an optional crawl delay and your sitemap URL, and tick <strong>Block AI training crawlers</strong> to add rules for GPTBot, ClaudeBot, CCBot, Google-Extended and other AI bots. Copy the result or download it as a ready <strong>robots.txt</strong> file.</p>
+      <p>Choose whether robots may crawl everything or nothing, list paths to block (one per line) and paths to always allow, add an optional crawl delay and your sitemap URL, and use the two AI checkboxes to keep out training crawlers, AI search crawlers, or both. Copy the result or download it as a ready <strong>robots.txt</strong> file.</p>
       <h2>What is robots.txt?</h2>
       <p>It is a plain text file at the root of your site that tells crawlers which pages they may visit. Before crawling, a bot reads <code>yoursite.com/robots.txt</code> and follows the rules for its user-agent. It must sit at the root of the domain; it won't work in a sub-folder.</p>
       <h2>Example</h2>
@@ -3417,7 +3417,12 @@ Allow: /admin/help/
 Sitemap: https://example.com/sitemap.xml</pre>
       <p><code>Disallow: /</code> blocks the whole site, and an empty <code>Disallow:</code> allows everything. Google ignores Crawl-delay; Bing respects it.</p>
       <h2>AI crawlers</h2>
-      <p>The AI option adds a <code>Disallow: /</code> group for each AI crawler. Be aware that it also blocks AI search bots such as OAI-SearchBot and PerplexityBot, so your pages may stop appearing in AI answers — remove those lines if you want that traffic.</p>
+      <p>There are two kinds, and each has its own checkbox:</p>
+      <ul>
+        <li><strong>Training crawlers</strong> collect text for building AI models: GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, meta-externalagent, Amazonbot, CCBot and Bytespider.</li>
+        <li><strong>AI search and assistants</strong> fetch pages to answer a question and link to the source: OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Amzn-SearchBot and Amzn-User.</li>
+      </ul>
+      <p>Tick only the first box to stay out of AI training and still appear in AI answers. If you tick the second one, OpenAI says your site won't be shown in ChatGPT's search answers. Visits made for a person who asked a question (ChatGPT-User, Perplexity-User) may ignore robots.txt, according to both companies. For more examples, including the file we use, see <a href="/blog/how-to-create-a-robots-txt-file">how to create a robots.txt file</a>.</p>
       <h2>Blogger, WordPress and Cloudflare</h2>
       <ul>
         <li><strong>Blogger</strong> — Settings → Crawlers and indexing → turn on “Enable custom robots.txt”, then paste. Keep <code>Disallow: /search</code> so label pages aren't indexed.</li>

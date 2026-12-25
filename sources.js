@@ -184,6 +184,81 @@ const PAGES = {
   'sealcoating-calculator': { list: [
     { n: 'LawnStarter — Driveway sealing cost', u: 'https://www.lawnstarter.com/blog/cost/driveway-sealing-price/', s: 'professional sealing at about $0.15–$0.23 per sq ft' },
   ], note: 'Coverage per gallon follows typical sealer labels (roughly 250–400 sq ft per 4.75–5 gallon pail); always check your own pail.' },
+
+  // ---- Blog posts (key = blog/<slug>)
+  'blog/what-week-of-the-year-is-it': { list: [
+    { n: 'Microsoft Support — WEEKNUM function', u: 'https://support.microsoft.com/en-us/excel/functions/weeknum-function', s: 'the two numbering systems and the ISO option 21' },
+    { n: 'Microsoft Support — Week numbers in the Outlook calendar', u: 'https://support.microsoft.com/en-us/outlook/calendar/turn-on-or-off-week-numbers-in-month-view-and-the-date-navigator-for-outlook', s: 'where to switch them on' },
+    { n: 'GOV.UK — Send your final payroll report', u: 'https://www.gov.uk/payroll-annual-reporting/send-your-final-payroll-report', s: '“week 53” payments in UK payroll' },
+  ], note: 'The week tables and the New Year comparison come from our own week number calculator.' },
+  'blog/what-do-i-need-on-my-final': { list: [
+    { n: 'Ohio State University — View grades as a student (Canvas)', u: 'https://teaching.resources.osu.edu/toolsets/carmencanvas/guides/view-grades-student', s: 'how Canvas treats work that has not been graded yet' },
+  ], note: 'The formula is weighted-average arithmetic, and the examples were checked in our grade calculator.' },
+  'blog/how-many-days-between-two-dates': { list: [
+    { n: 'Regulation (EU) 2016/399 (Schengen Borders Code), Article 6(2)', u: 'https://www.legislation.gov.uk/eur/2016/399/article/6', s: 'counting both the day of entry and the day of exit' },
+    { n: 'European Commission — Short-stay calculator', u: 'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en', s: 'the rule of 90 days in any 180-day period' },
+    { n: 'Microsoft Support — DATEDIF function', u: 'https://support.microsoft.com/en-us/excel/functions/datedif-function', s: 'the advice against the “md” unit' },
+    { n: 'Microsoft Support — NETWORKDAYS.INTL function', u: 'https://support.microsoft.com/en-us/excel/functions/networkdays-intl-function', s: 'the weekend codes' },
+  ] },
+  'blog/how-to-calculate-average': { list: [
+    { n: 'Microsoft Support — AVERAGE function', u: 'https://support.microsoft.com/en-us/excel/functions/average-function', s: 'empty cells are ignored and zeros are counted' },
+  ] },
+  'blog/roman-numerals-chart': { list: [
+    { n: 'Wikipedia — Super Bowl LXI', u: 'https://en.wikipedia.org/wiki/Super_Bowl_LXI', s: 'the date of the 2027 game' },
+    { n: 'NPR — NFL says when it comes to Super Bowl 50, “L” is for losers', u: 'https://www.npr.org/sections/thetwo-way/2014/06/04/318882091/nfl-says-when-it-comes-to-super-bowl-50-l-is-for-losers', s: 'why the 50th game had no Roman numeral' },
+    { n: 'Wikipedia — Big Ben', u: 'https://en.wikipedia.org/wiki/Big_Ben', s: 'IV on the clock face, where many dials show IIII' },
+  ] },
+  'blog/how-to-write-numbers-in-words': { list: [
+    { n: 'Cornell Law School — Uniform Commercial Code § 3-114', u: 'https://www.law.cornell.edu/ucc/3/3-114', s: 'words prevail over numbers when a check contradicts itself' },
+  ] },
+  'blog/healthy-bmi-chart': { list: [
+    { n: 'NHS — Overweight and obesity', u: 'https://www.nhs.uk/conditions/overweight-and-obesity/', s: 'the categories and the lower limits by ethnic background' },
+    { n: 'NICE guideline NG246 — Identifying and assessing overweight, obesity and central adiposity', u: 'https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity', s: 'the waist-to-height bands and the worked example' },
+    { n: 'WHO Expert Consultation — The Lancet (2004)', u: 'https://doi.org/10.1016/S0140-6736(03)15268-3', s: 'the origin of the 23 and 27.5 cut-offs' },
+    { n: 'CDC — Child and teen BMI categories', u: 'https://www.cdc.gov/bmi/child-teen-calculator/bmi-categories.html', s: 'the percentiles for ages 2 to 19' },
+  ] },
+  'blog/how-many-calories-should-i-eat-a-day': { list: [
+    { n: 'Dietary Guidelines for Americans, 2020–2025 (PDF), Appendix 2', u: 'https://www.dietaryguidelines.gov/sites/default/files/2020-12/Dietary_Guidelines_for_Americans_2020-2025.pdf', s: 'the daily ranges for women and men' },
+    { n: 'NHS — Understanding calories', u: 'https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/understanding-calories/', s: 'the 2,000 and 2,500 guide figures' },
+    { n: 'Mifflin, St Jeor and others — American Journal of Clinical Nutrition (1990)', u: 'https://doi.org/10.1093/ajcn/51.2.241', s: 'the formula and the 498 people behind it' },
+    { n: 'Frankenfield and others — Journal of the American Dietetic Association (2005)', u: 'https://doi.org/10.1016/j.jada.2005.02.005', s: 'how accurate the common formulas are' },
+    { n: 'Hall and others — The Lancet (2011)', u: 'https://doi.org/10.1016/S0140-6736(11)60812-X', s: 'how weight loss slows down over time' },
+    { n: 'Harvard Health — Calorie counting made easy', u: 'https://www.harvardhealth.org/healthy-aging-and-longevity/calorie-counting-made-easy', s: 'the 1,200 and 1,500 calorie minimums' },
+    { n: 'NIDDK — Body Weight Planner', u: 'https://www.niddk.nih.gov/health-information/weight-management/body-weight-planner', s: 'the planner that models the slowdown' },
+  ] },
+  'blog/how-to-read-binary-code': { list: [
+    { n: 'Unicode — Basic Latin code chart (PDF)', u: 'https://www.unicode.org/charts/PDF/U0000.pdf', s: 'the code of every letter and digit' },
+    { n: 'RFC 3629 — UTF-8', u: 'https://www.rfc-editor.org/info/rfc3629/', s: 'why some characters take two to four bytes' },
+  ], note: 'The missing-zeros test was run in our own binary translator.' },
+  'blog/hex-to-rgb': { list: [
+    { n: 'W3C — Understanding contrast (minimum)', u: 'https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html', s: 'the 4.5:1 minimum for normal text' },
+    { n: 'MDN — Hexadecimal colors', u: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/hex-color', s: 'how 3, 4, 6 and 8-digit codes work' },
+  ], note: 'The contrast figures come from our own color picker.' },
+  'blog/how-to-create-a-robots-txt-file': { list: [
+    { n: 'Google — How to write and submit a robots.txt file', u: 'https://developers.google.com/crawling/docs/robots-txt/create-robots-txt', s: 'where the file goes and how to test it' },
+    { n: 'Google — How Google interprets robots.txt', u: 'https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec', s: 'supported rules, case-sensitive paths and no Crawl-delay' },
+    { n: 'Google — Overview of the Google-Extended token', u: 'https://developers.google.com/crawling/docs/google-extended', s: 'what blocking it does and does not do' },
+    { n: 'Yandex — The Crawl-delay directive', u: 'https://yandex.com/support/webmaster/en/robot-workings/crawl-delay', s: 'ignored since February 22, 2018' },
+    { n: 'OpenAI — Crawlers', u: 'https://developers.openai.com/api/docs/bots', s: 'GPTBot, OAI-SearchBot and ChatGPT-User' },
+    { n: 'Anthropic — Crawlers and how to block them', u: 'https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler', s: 'ClaudeBot, Claude-SearchBot and Claude-User' },
+    { n: 'Perplexity — Crawlers', u: 'https://docs.perplexity.ai/docs/resources/perplexity-crawlers', s: 'PerplexityBot and Perplexity-User' },
+    { n: 'Amazon — Amazonbot', u: 'https://developer.amazon.com/docs/amazonbot/amazonbot', s: 'Amazon’s three crawlers' },
+    { n: 'Shopify — Editing robots.txt.liquid', u: 'https://help.shopify.com/en/manual/promoting-marketing/seo/editing-robots-txt', s: 'the steps and the warning' },
+  ] },
+  'blog/what-is-keyword-density': { list: [
+    { n: 'Google — SEO Starter Guide', u: 'https://developers.google.com/search/docs/fundamentals/seo-starter-guide', s: 'keyword stuffing, and keywords in the URL' },
+    { n: 'Google — Spam policies', u: 'https://developers.google.com/search/docs/essentials/spam-policies', s: 'what counts as keyword stuffing' },
+    { n: 'Search Engine Roundtable — Keyword density is still not a ranking factor', u: 'https://www.seroundtable.com/google-keyword-density-seo-32683.html', s: 'John Mueller’s 2021 answer' },
+    { n: 'Search Engine Roundtable — No optimal keyword density', u: 'https://www.seroundtable.com/google-search-optimal-keyword-density-34826.html', s: 'Google’s 2023 answer' },
+  ], note: 'The percentage ranges are rules of thumb, not Google rules.' },
+
+  'robots-txt-generator': { list: [
+    { n: 'Google — How Google interprets robots.txt', u: 'https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec', s: 'the rules, wildcards and order of precedence' },
+    { n: 'OpenAI — Crawlers', u: 'https://developers.openai.com/api/docs/bots', s: 'which crawler is for training and which is for search' },
+    { n: 'Anthropic — Crawlers and how to block them', u: 'https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler', s: 'ClaudeBot, Claude-SearchBot and Claude-User' },
+    { n: 'Perplexity — Crawlers', u: 'https://docs.perplexity.ai/docs/resources/perplexity-crawlers', s: 'PerplexityBot and Perplexity-User' },
+    { n: 'Amazon — Amazonbot', u: 'https://developer.amazon.com/docs/amazonbot/amazonbot', s: 'Amazonbot, Amzn-SearchBot and Amzn-User' },
+  ] },
 };
 
 module.exports = { REVIEWED, PAGES };

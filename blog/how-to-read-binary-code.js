@@ -1,7 +1,8 @@
 module.exports = {
   title: 'How to Read Binary Code: Numbers, Letters and a Full A–Z Chart',
-  desc: 'Learn to read binary in minutes — how place values work, how to turn binary into numbers and letters, a full A–Z binary alphabet chart, and how to translate text both ways.',
+  desc: 'Learn to read binary in minutes: how place values work, how to turn binary into numbers and letters, a full A–Z binary alphabet chart, and a puzzle to try.',
   date: '2026-11-01',
+  updated: '2026-12-25',
   tools: ['binary-translator', 'number-base-converter', 'morse-code-translator'],
   faq: [
     ['What does 01001000 01101001 mean?', 'It spells "Hi". 01001000 is 72, the code for capital H, and 01101001 is 105, the code for lowercase i.'],
@@ -11,9 +12,9 @@ module.exports = {
     ['What is 1010 in binary?', '1010 in binary is 10 in decimal: 8 + 0 + 2 + 0.'],
   ],
   html: `
-<blockquote><p><strong>Quick answer:</strong> binary uses only 0 and 1. Each position is worth double the one to its right — <strong>128, 64, 32, 16, 8, 4, 2, 1</strong> for an 8-digit byte. Add up the values where there's a 1: <code>01000001</code> = 64 + 1 = 65, which is the letter <strong>A</strong>. Every letter, number and symbol has its own 8-bit code.</p></blockquote>
+<blockquote><p><strong>Quick answer:</strong> binary uses only 0 and 1. Each position is worth double the one to its right: <strong>128, 64, 32, 16, 8, 4, 2, 1</strong> for an 8-digit byte. Add up the values where there's a 1: <code>01000001</code> = 64 + 1 = 65, which is the letter <strong>A</strong>. Every letter, number and symbol has its own 8-bit code.</p></blockquote>
 
-<p>Binary looks like a wall of zeros and ones, but there's only one idea to learn: place value. Once that clicks you can turn binary into numbers, and then into letters, by hand. Or paste it into the translator below and skip the maths.</p>
+<p>Here's a word to try before you read on: <code>01010100 01000101 01000001</code>. By the end of this page you'll be able to read it without a chart. There is only one idea to learn, and it's place value. If you just need an answer, paste your code into the translator.</p>
 {{tool:binary-translator}}
 
 <h2>Step 1: Understand place values</h2>
@@ -60,24 +61,33 @@ module.exports = {
 <tr><td>L</td><td>01001100</td><td>01101100</td><td>Y</td><td>01011001</td><td>01111001</td></tr>
 <tr><td>M</td><td>01001101</td><td>01101101</td><td>Z</td><td>01011010</td><td>01111010</td></tr>
 </tbody></table></div>
-<p>Notice the pattern: uppercase letters start with <code>010</code> and lowercase with <code>011</code>. The last five digits are the letter's position in the alphabet — A is <code>00001</code> (1), Z is <code>11010</code> (26). That's the shortcut people use to read binary messages quickly.</p>
+<h2>The shortcut: read it without the chart</h2>
+<p>Look at the first three digits. <code>010</code> means a capital letter and <code>011</code> a lowercase one. The last five digits are the letter's position in the alphabet.</p>
+<p>Now go back to the word at the top. All three groups start with <code>010</code>, so they are capitals:</p>
+<ul>
+<li><code>10100</code> = 16 + 4 = 20, the 20th letter: <strong>T</strong></li>
+<li><code>00101</code> = 4 + 1 = 5, the 5th letter: <strong>E</strong></li>
+<li><code>00001</code> = 1, the 1st letter: <strong>A</strong></li>
+</ul>
+<p>It says TEA. With a little practice you only need the last five digits.</p>
 <p>Digits have their own codes too: the character "0" is <code>00110000</code> (48), "1" is <code>00110001</code>, up to "9" at <code>00111001</code>.</p>
 
 <h2>How to translate text to binary</h2>
 <ol>
 <li>Type or paste your text into the <a href="/binary-translator">binary translator</a>.</li>
 <li>Click <strong>Text → Binary</strong>. Each character becomes an 8-bit group, separated by spaces.</li>
-<li>To decode, paste the 0s and 1s and click <strong>Binary → Text</strong>. Spaces between bytes are optional — a continuous string of 0s and 1s is split into groups of eight automatically.</li>
+<li>To decode, paste the 0s and 1s and click <strong>Binary → Text</strong>. Spaces between bytes are optional, because a continuous string is split into groups of eight.</li>
 </ol>
-<p>The translator uses UTF-8, so emoji and accented letters work too — they just take two to four bytes each instead of one. It can also convert text to hexadecimal, which is the shorter way programmers usually write bytes.</p>
+<p><strong>Don't drop the leading zeros.</strong> We tested what happens when they go missing. "Hi" is <code>01001000 01101001</code>. Without the leading zeros but with the space, <code>1001000 1101001</code>, it still decodes to Hi. Take out the space as well and <code>10010001101001</code> comes back as a replacement character and a bracket, because the translator can only cut that string into eights. If a message decodes to nonsense, count the digits first: the total should divide by 8.</p>
+<p>The translator uses UTF-8, so accented letters and emoji work too. They just take more bytes: é becomes two (<code>11000011 10101001</code>) and 👋 becomes four. It can also convert text to hexadecimal, the shorter way programmers usually write bytes.</p>
 
 <h2>Where you'll actually meet binary</h2>
 <ul>
-<li><strong>Puzzles, escape rooms and geocaches</strong> often hide messages in binary — the A–Z chart above is all you need.</li>
+<li><strong>Puzzles, escape rooms and geocaches</strong> often hide messages in binary. The A–Z chart above is all you need.</li>
 <li><strong>Networking:</strong> IP addresses and subnet masks are binary underneath. 255.255.255.0 is 24 ones followed by 8 zeros, which is why it's written /24.</li>
 <li><strong>File permissions:</strong> Unix permissions like 755 are three groups of three bits (read, write, execute).</li>
-<li><strong>Binary clocks and watches</strong> show each digit of the time as a column of lights with values 8, 4, 2, 1 — add up the lit ones.</li>
+<li><strong>Binary clocks and watches</strong> show each digit of the time as a column of lights worth 8, 4, 2 and 1. Add up the lit ones.</li>
 </ul>
-<p>If you like codes, try the <a href="/morse-code-translator">Morse code translator</a> too — it turns text into dots and dashes and can play them as sound.</p>
+<p>If you like codes, try the <a href="/morse-code-translator">Morse code translator</a> too. It turns text into dots and dashes and can play them as sound.</p>
 `,
 };

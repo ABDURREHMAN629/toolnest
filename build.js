@@ -4,6 +4,7 @@ const config = require('./site.config');
 const { CATEGORIES, TOOLS } = require('./site/assets/js/registry.js');
 const CONTENT = require('./content.js');
 const LINKMAP = require('./linkmap.js');
+const pageDates = require('./page-dates.js');
 // Internal linking map → one paragraph of in-text links at the end of each guide (before the small print).
 function linkPara(slug) {
   const src = LINKMAP[slug];
@@ -249,7 +250,14 @@ const embedCode = t => `<iframe src="${SITE}/embed/${t.slug}" title="${esc(t.nam
 <p style="font-size:13px;margin:6px 0 0">${esc(t.name)} by <a href="${abs(t.slug + '.html')}">${esc(config.name)}</a></p>`;
 
 const pages = [];
+const oldDates = pageDates.saved(), dates = {}; // page → [day its current content went live, fingerprint]
 function write(file, html) {
+  // Blog posts carry their own dates; the 404 page and hidden (noindex) pages are not in the sitemap.
+  if (!file.startsWith('blog/') && file !== '404.html' && !NOINDEX.has(file.replace(/\.html$/, ''))) {
+    const fp = pageDates.fingerprint(html), old = oldDates[file];
+    dates[file] = old && old[1] === fp ? old : [today, fp];
+    html = html.replace(/(Last updated: )\d{4}-\d\d-\d\d/, (m, label) => label + dates[file][0]); // privacy policy and terms
+  }
   fs.mkdirSync(path.dirname(path.join(OUT, file)), { recursive: true });
   fs.writeFileSync(path.join(OUT, file), html);
   pages.push(file);
@@ -573,9 +581,10 @@ write('404.html', head({ title: `Page not found | ${config.name}`, desc: 'Page n
 const urls = pages.filter(p => p !== '404.html' && !NOINDEX.has(p.replace(/.html$/, '')));
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(p => `  <url><loc>${esc(abs(p))}</loc><lastmod>${lastmod[p] || today}</lastmod></url>`).join('\n')}
+${urls.map(p => `  <url><loc>${esc(abs(p))}</loc><lastmod>${lastmod[p] || dates[p][0]}</lastmod></url>`).join('\n')}
 </urlset>
 `);
+pageDates.save(dates);
 // ads.txt is required for AdSense to pay out at full rate
 if (config.adsenseClient) fs.writeFileSync(path.join(OUT, 'ads.txt'), `google.com, ${config.adsenseClient.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0
 `);
@@ -638,3 +647,5 @@ ${POSTS.map(p => `- [${p.title}](${abs(`blog/${p.slug}.html`)}): ${p.desc}`).joi
 
 const distinct = TOOLS.filter(t => !t.of).length;
 console.log(`Built ${pages.length} pages: ${distinct} tools + ${TOOLS.length - distinct} format pages, ${CATEGORIES.length} categories → ./site`);
+const moved = Object.keys(dates).filter(f => dates[f] !== oldDates[f]).map(f => '/' + f.replace(/(^index)?\.html$/, ''));
+console.log(moved.length ? `Content changed since the last commit (new date in the sitemap): ${moved.slice(0, 30).join(' ')}${moved.length > 30 ? ` … ${moved.length} in all` : ''}` : 'No page content changed since the last commit, so no sitemap date moved.');

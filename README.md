@@ -12,7 +12,7 @@ This builds the pages and serves the site at http://localhost:8080 (under the sa
 
 | Command | What it does |
 |---|---|
-| `npm run build` | Regenerates every HTML page, `sitemap.xml` and `robots.txt` into `site/` |
+| `npm run build` | Regenerates every HTML page, `sitemap.xml` and `robots.txt` into `site/`, and updates `page-dates.json` (the day each page's content really last changed, used in the sitemap; commit it with your changes) |
 | `npm run serve` | Serves `site/` locally (supports pretty URLs like `/merge-pdf`) |
 | `npm start` | Build + serve |
 

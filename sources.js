@@ -5,17 +5,17 @@
 const REVIEWED = { label: 'December 2026', iso: '2026-12-24' };
 
 const S = {
-  merckWhelp: { n: 'Merck Veterinary Manual — Whelping and Queening in Dogs and Cats', u: 'https://www.merckvetmanual.com/management-and-nutrition/management-of-reproduction-dogs-and-cats/whelping-and-queening-in-dogs-and-cats' },
-  aahaBox1: { n: 'AAHA 2021 Nutrition and Weight Management Guidelines — Box 1 (PDF)', u: 'https://www.aaha.org/globalassets/02-guidelines/2021-nutrition-and-weight-management/resourcepdfs/nutritiongl_box1.pdf' },
-  aahaTable2: { n: 'AAHA 2021 Nutrition and Weight Management Guidelines — Table 2 (PDF)', u: 'https://www.aaha.org/globalassets/02-guidelines/2021-nutrition-and-weight-management/resourcepdfs/nutritiongl_table2.pdf' },
+  merckWhelp: { n: 'Merck Veterinary Manual — Whelping and Queening in Bitches and Queens', u: 'https://www.merckvetmanual.com/management-and-nutrition/management-of-reproduction-dogs-and-cats/whelping-and-queening-in-bitches-and-queens' },
+  aahaBox1: { n: 'AAHA 2021 Nutrition and Weight Management Guidelines — Box 1 (PDF)', u: 'https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/2021-nutrition-and-weight-management/resourcepdfs/nutritiongl_box1.pdf' },
+  aahaTable2: { n: 'AAHA 2021 Nutrition and Weight Management Guidelines — Table 2 (PDF)', u: 'https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/2021-nutrition-and-weight-management/resourcepdfs/nutritiongl_table2.pdf' },
   pna: { n: 'Pet Nutrition Alliance — Calculating RER and MER (PDF)', u: 'https://petnutritionalliance.org/wp-content/uploads/2023/03/MER.RER_.PNA_.pdf' },
   wsavaDog: { n: 'WSAVA — Body Condition Score chart for dogs (PDF)', u: 'https://wsava.org/wp-content/uploads/2020/01/Body-Condition-Score-Dog.pdf' },
   wsavaCat: { n: 'WSAVA — Body Condition Score chart for cats (PDF)', u: 'https://wsava.org/wp-content/uploads/2020/01/Cat-Body-Condition-Scoring-2017.pdf' },
   dvm360: { n: 'dvm360 — The ins and outs of polyuria and polydipsia', u: 'https://www.dvm360.com/view/ins-and-outs-polyuria-and-polydipsia-veterinary-practice' },
-  davies: { n: 'Davies Veterinary Specialists — Polydipsia in dogs and cats (fact sheet)', u: 'https://vetspecialists.co.uk/fact-sheets-post/polydipsia-in-dogs-and-cats-increased-drinking-fact-sheet/' },
+  davies: { n: 'Davies Veterinary Specialists — Polydipsia in dogs and cats (fact sheet)', u: 'https://www.vetspecialists.co.uk/fact-sheets-post/polydipsia-in-dogs-and-cats-increased-drinking-fact-sheet/' },
   pnnl: { n: 'PNNL Building America Solution Center — Unvented, insulated crawlspaces', u: 'https://basc.pnnl.gov/resource-guides/unvented-insulated-crawlspaces' },
   hgCrawl: { n: 'HomeGuide — Crawl space encapsulation cost', u: 'https://homeguide.com/costs/crawl-space-encapsulation-cost' },
-  lsFrench: { n: 'LawnStarter — French drain cost', u: 'https://www.lawnstarter.com/blog/cost/french-drain-price' },
+  lsFrench: { n: 'LawnStarter — French drain cost', u: 'https://www.lawnstarter.com/blog/cost/french-drain-price/' },
   openstax: (n, page) => ({ n: `OpenStax — ${n}`, u: `https://openstax.org/books/${page}` }),
 };
 const src = (base, s) => ({ ...base, s });
@@ -54,7 +54,7 @@ const PAGES = {
     { n: 'NICHD — Know your terms: early, full, late and post-term', u: 'https://www.nichd.nih.gov/ncmhep/initiatives/know-your-terms/health-care-providers', s: 'the term labels: early term from 37 weeks and full term from 39 weeks' },
   ] },
   'water-intake-calculator': { list: [
-    { n: 'National Academies of Sciences — water, salt and potassium report (2004)', u: 'https://www.nationalacademies.org/news/2004/02/report-sets-dietary-intake-levels-for-water-salt-and-potassium-to-maintain-health-and-reduce-chronic-disease-risk', s: 'total water of about 3.7 litres a day for men and 2.7 litres for women, around 80% of it from drinks — the 35 ml per kg drinking target is in line with this for most adults' },
+    { n: 'National Academies of Sciences — water, salt and potassium report (2004)', u: 'https://www.nationalacademies.org/news/report-sets-dietary-intake-levels-for-water-salt-and-potassium-to-maintain-health-and-reduce-chronic-disease-risk', s: 'total water of about 3.7 litres a day for men and 2.7 litres for women, around 80% of it from drinks — the 35 ml per kg drinking target is in line with this for most adults' },
   ], note: 'The extra water for exercise and hot weather is a practical allowance, not an official figure.' },
   'sleep-calculator': { list: [
     { n: 'National Heart, Lung, and Blood Institute — Sleep phases and stages', u: 'https://www.nhlbi.nih.gov/health/sleep/stages-of-sleep', s: 'sleep cycles of about 80–100 minutes, repeated four to six times a night' },
@@ -77,8 +77,8 @@ const PAGES = {
     { n: 'AAHA 2019 Canine Life Stage Guidelines — life stage definitions', u: 'https://www.aaha.org/resources/life-stage-canine-2019/canine-life-stage-definitions/', s: 'senior dogs defined as being in the last 25% of their expected lifespan, which comes sooner for bigger breeds' },
   ], note: 'The size-based years after age 2 (4 to 7 human years a year) are a simplified version of common vet charts.' },
   'cat-age-calculator': { list: [
-    { n: 'International Cat Care — How to tell your cat’s age in human years', u: 'https://icatcare.org/advice/how-to-tell-your-cats-age-in-human-years/', s: 'the cat-to-human age chart and the senior (11–14) and super-senior (15+) stages' },
-    { n: 'AAHA/AAFP Feline Life Stage Guidelines (2021)', u: 'https://catvets.com/guidelines/practice-guidelines/life-stage-guidelines', s: 'the kitten, young adult, mature adult and senior stages' },
+    { n: 'International Cat Care — How to tell your cat’s age in human years', u: 'https://icatcare.org/articles/how-to-tell-your-cats-age-in-human-years', s: 'the cat-to-human age chart and the senior (11–14) and super-senior (15+) stages' },
+    { n: 'AAHA/AAFP Feline Life Stage Guidelines (2021)', u: 'https://catvets.com/resource/aaha-aafp-feline-life-stage-guidelines/', s: 'the kitten, young adult, mature adult and senior stages' },
   ] },
   'dog-pregnancy-calculator': { list: [
     src(S.merckWhelp, 'pregnancy of 64–66 days from the LH surge (about 63 days from ovulation) or 58–72 days from the first mating, and the temperature drop 8–24 hours before whelping'),
@@ -89,7 +89,7 @@ const PAGES = {
   ] },
   'dog-chocolate-toxicity-calculator': { list: [
     { n: 'Merck Veterinary Manual — Chocolate Toxicosis in Animals', u: 'https://www.merckvetmanual.com/toxicology/food-hazards/chocolate-toxicosis-in-animals', s: 'theobromine and caffeine per gram of each chocolate type, the 15.5 mg × cocoa % rule for dark chocolate, and the 20, 40–50 and 60 mg/kg danger levels' },
-    { n: 'ASPCA Animal Poison Control Center', u: 'https://www.aspca.org/pet-care/animal-poison-control', s: 'the 24-hour US helpline, (888) 426-4435, which charges a consultation fee' },
+    { n: 'ASPCA Animal Poison Control Center', u: 'https://www.aspca.org/pet-care/aspca-poison-control', s: 'the 24-hour US helpline, (888) 426-4435, which charges a consultation fee' },
   ] },
   'puppy-weight-calculator': { list: [
     { n: 'Salt et al., PLOS ONE (2017) — Growth standard charts for monitoring bodyweight in dogs of different sizes', u: 'https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0182064', s: 'how puppies of different adult sizes grow, and when each size reaches adult weight' },
@@ -137,7 +137,7 @@ const PAGES = {
   ] },
   'mold-remediation-cost-calculator': { list: [
     { n: 'HomeAdvisor — Mold remediation cost', u: 'https://www.homeadvisor.com/cost/environmental-safety/remove-mold-and-toxic-materials/', s: 'professional rates of about $10–$25 per sq ft' },
-    { n: 'This Old House — Mold remediation cost', u: 'https://www.thisoldhouse.com/foundations/reviews/mold-remediation-cost', s: 'an average job cost of about $2,300' },
+    { n: 'This Old House — Mold remediation cost', u: 'https://www.thisoldhouse.com/foundations/mold-remediation-cost', s: 'an average job cost of about $2,300' },
     { n: 'US EPA — A brief guide to mold, moisture and your home', u: 'https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home', s: 'areas under about 10 sq ft can usually be cleaned by the homeowner' },
   ] },
   'foundation-repair-cost-calculator': { list: [

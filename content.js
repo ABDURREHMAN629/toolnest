@@ -245,11 +245,27 @@ module.exports = {
         <li><strong>Extra column on the right.</strong> 14″ and 15″ HPs often have Home, PgUp, PgDn and End in a column beside Enter and Backspace. They are easy to miss, so use <strong>Highlight untested keys</strong> at the end.</li>
         <li><strong>Fingerprint reader.</strong> On newer models it sits where right Ctrl used to be. It is not a key and will not light up.</li>
       </ul>
+      <h2>Which key is which? Identify any HP key</h2>
+      <p>Not sure what a key does, or its label has worn off? Press it on this page and look at the <strong>Last key</strong> box above the keyboard: it shows the name of the key and the code it sends. Keys that are missing from the drawing are listed below it as “Other keys detected”.</p>
+      <p>Many HP laptops have no separate Insert, Pause or Scroll Lock key. On select models they are hidden behind <kbd>Fn</kbd>, according to <a href="https://support.hp.com/us-en/document/ish_13701469-14035489-16" target="_blank" rel="noopener">HP's own key list</a>:</p>
+      <div class="table-wrap" style="max-height:none;margin:14px 0 20px"><table class="table">
+        <thead><tr><th>Press</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>Fn</kbd> + <kbd>E</kbd></td><td>Insert</td></tr>
+          <tr><td><kbd>Fn</kbd> + <kbd>C</kbd></td><td>Scroll Lock</td></tr>
+          <tr><td><kbd>Fn</kbd> + <kbd>R</kbd></td><td>Break</td></tr>
+          <tr><td><kbd>Fn</kbd> + <kbd>W</kbd></td><td>Pause</td></tr>
+          <tr><td><kbd>Fn</kbd> + <kbd>S</kbd></td><td>System request (SysRq)</td></tr>
+        </tbody>
+      </table></div>
+      <p>For the picture keys in the top row, such as the privacy screen, camera, microphone and programmable keys, HP has <a href="https://support.hp.com/us-en/document/ish_4429744-4429852-16" target="_blank" rel="noopener">a guide to every symbol</a>. Not every HP has all of them.</p>
       <h2>Model-by-model notes</h2>
       <p>Every HP Windows laptop uses the layout above, but each family has its own quirks. Find yours below before you decide a key is broken.</p>
       <h3>HP EliteBook and ProBook</h3>
       <ul>
-        <li><kbd>Fn</kbd> + left <kbd>Shift</kbd> toggles Fn Lock, so you can test F1–F12 without holding Fn.</li>
+        <li><strong>Which model is yours?</strong> The number gives the screen size and the G gives the generation. EliteBook 830 and ProBook 630 are 13.3″, EliteBook 840 and ProBook 440 and 640 are 14″, and EliteBook 850 and ProBook 450 and 650 are 15.6″. So an EliteBook 840 G8 is a 14″ laptop of the eighth generation. Press <kbd>Fn</kbd> + <kbd>Esc</kbd> to see your exact model. You don't need to pick it here, because the letters, numbers and F keys send the same signals on all of them.</li>
+        <li><kbd>Fn</kbd> + left <kbd>Shift</kbd> toggles Fn Lock, so you can test F1–F12 without holding Fn. When the light on the Fn key is on, <a href="https://support.hp.com/us-en/document/ish_5878386-5878668-16" target="_blank" rel="noopener">the picture functions need Fn</a> and F1–F12 work on their own.</li>
+        <li>Number pad: the 13.3″ and 14″ models don't have one, while many 15.6″ models do. Tick <strong>Numeric keypad</strong> only if you see it.</li>
         <li>The pointing stick in the middle of some EliteBook keyboards, and the buttons below the space bar, are mouse controls — they will not light up here.</li>
         <li>On models with <strong>Sure View</strong>, the privacy-screen key in the top row is handled by the laptop itself and may not register.</li>
         <li>Most business models have spill-resistant keyboards with a drain path. After a spill, turn the laptop off and let it dry fully before testing.</li>
@@ -280,6 +296,9 @@ module.exports = {
         <li>Press <kbd>F2</kbd> for <strong>HP PC Hardware Diagnostics UEFI</strong>.</li>
         <li>Choose <strong>Component Tests → Keyboard</strong> and follow the prompts. Because this runs outside Windows, a failure here confirms a hardware fault before you contact HP support.</li>
       </ol>
+      <h2>HP keyboard test without software</h2>
+      <p>You don't have to download anything to use this page. It runs in Edge, Chrome or Firefox on Windows 10 and 11, and your key presses stay in your browser. It also works with a wired or wireless HP keyboard: connect it and choose <strong>Full-size (100%)</strong> or <strong>Tenkeyless (TKL)</strong> under Keyboard layout.</p>
+      <p>Use both tests when a key fails. If it stays grey here but passes HP's own test, which runs before Windows starts, look at Windows: the driver, a setting or another program. If it fails in both, the keyboard itself is faulty.</p>
       <h2>If the whole HP keyboard stops responding</h2>
       <p>Try a power reset first: shut down, unplug the charger and all USB devices, hold the power button for about 15 seconds, then start up and test again. If keys still fail both here and in the UEFI test, the keyboard needs service. On many HP consumer laptops the keyboard is fixed into the top cover, so it is replaced together with the palm rest.</p>`,
 

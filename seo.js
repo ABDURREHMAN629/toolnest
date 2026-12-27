@@ -278,6 +278,7 @@ const FAQ = {
     ['What is Action Keys Mode on an HP laptop?', 'It makes the top row control brightness, volume and playback without holding Fn. Turn it off in the BIOS (F10 at startup → System Configuration) if you want plain F1–F12.'],
     ['My HP keyboard stopped working completely — what should I try first?', 'Do a power reset: shut down, unplug the charger and any USB devices, hold the power button for about 15 seconds, then start again and re-test here.'],
     ["Does this test work for HP Pavilion, EliteBook, Victus and OMEN laptops?","Yes. All HP Windows laptops use the layout on this page, so it works for Pavilion, EliteBook, ProBook, Envy, Spectre, Victus and OMEN models. A few special keys — the power key, the OMEN key and camera or privacy keys — are handled by the laptop itself and will not light up. HP Chromebooks need the ChromeOS Diagnostics app instead."],
+    ['How do I test the action keys on an HP ProBook or EliteBook?', 'Press Fn + left Shift to turn on Fn Lock, then press F1 to F12 here: each one should turn green. Then turn Fn Lock off and press each picture key to see if the volume, brightness or microphone changes. The picture functions are handled by the laptop, so some of them will not light up on this page.'],
   ],
   'lenovo-keyboard-test': [
     ['Why is the Fn key in the corner on my ThinkPad?', 'ThinkPads traditionally put Fn left of Ctrl. You can swap them in the BIOS setup or in Lenovo Vantage (Fn and Ctrl Key Swap). ThinkPads released from 2024 onward ship with Ctrl in the corner.'],

@@ -80,6 +80,7 @@ module.exports = {
 <li><strong>Too short?</strong> Add evidence, an example or a counter-argument. Padding is easy to spot.</li>
 <li><strong>Don't fiddle with formatting.</strong> Teachers recognise 12.5 pt fonts and widened margins.</li>
 <li><strong>Character limits</strong> on forms and applications count letters, not words. Check them with the <a href="/character-counter">character counter</a>.</li>
+<li><strong>Printing it as a booklet?</strong> Four pages fit on each sheet of paper, so plan for a multiple of four. Here is <a href="/blog/how-to-make-a-booklet-from-a-pdf">how to make a booklet from a PDF</a>.</li>
 </ul>
 `,
 };

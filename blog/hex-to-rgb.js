@@ -102,6 +102,8 @@ hexToRgb('#4F46E5'); // [79, 70, 229]</code></pre>
 hex_to_rgb('#4F46E5')  # (79, 70, 229)</code></pre>
 <p><strong>Excel:</strong> with the hex code (without #) in A1, <code>=HEX2DEC(MID(A1,1,2))</code>, <code>=HEX2DEC(MID(A1,3,2))</code> and <code>=HEX2DEC(MID(A1,5,2))</code> give red, green and blue.</p>
 
+<p>Hex is a short way to write binary: each hex digit stands for four bits. If you want to see how that works, read <a href="/blog/how-to-read-binary-code">how to read binary code</a>.</p>
+
 <h2>Beyond RGB: HSL and CMYK</h2>
 <p><strong>HSL</strong> (hue, saturation, lightness) is easier for adjusting colors. To make a lighter tint, raise the lightness and leave the rest alone. <strong>CMYK</strong> is for print. The CMYK values in the <a href="/color-picker">color picker &amp; converter</a> come from the plain formula and know nothing about your printer's inks or paper, so use them as a starting point and ask for a proof.</p>
 <p>Need a full set of matching colors? The <a href="/color-palette-generator">color palette generator</a> builds harmonious palettes from one base color, and the <a href="/image-color-picker">image color picker</a> pulls exact HEX codes from any photo or screenshot.</p>

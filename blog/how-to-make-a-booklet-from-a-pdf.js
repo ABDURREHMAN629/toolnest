@@ -90,6 +90,7 @@ module.exports = {
 <li>Keep important text at least 1.5 cm (about half an inch) away from every edge.</li>
 <li>For page numbers, add them before making the booklet so they follow your reading order.</li>
 <li>Choose colours carefully: dark full-page backgrounds use a lot of ink and can crack at the fold.</li>
+<li>Want readers to open a website from the page? <a href="/blog/how-to-make-a-qr-code">Make a QR code</a> and add it to the back cover.</li>
 </ul>
 `,
 };

@@ -77,6 +77,7 @@ module.exports = {
 <li>Don't press the sticks hard against their edges for long periods.</li>
 <li>Store controllers in a closed drawer or case so dust doesn't settle around the sticks.</li>
 <li>Test a new or second-hand controller with the <a href="/gamepad-tester">controller tester</a> as soon as you get it, while you can still return it.</li>
+<li>Playing on a PC? A worn mouse has its own version of this problem: see <a href="/blog/mouse-double-clicking-fix">how to fix a mouse that double-clicks</a>.</li>
 </ul>
 `,
 };

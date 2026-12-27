@@ -78,7 +78,7 @@ module.exports = {
 </ul>
 
 <h2>Check your webcam too</h2>
-<p>For video calls, test your camera at the same time. The <a href="/webcam-test">webcam test</a> shows a live preview, your camera's resolution and frame rate, lets you switch between cameras, mirror the image and take a test photo.</p>
+<p>For video calls, test your camera at the same time. The <a href="/webcam-test">webcam test</a> shows a live preview, your camera's resolution and frame rate, lets you switch between cameras, mirror the image and take a test photo. Recording a lesson or demo? See <a href="/blog/how-to-screen-record">how to screen record</a> on your device.</p>
 {{tool:webcam-test}}
 `,
 };

@@ -72,7 +72,7 @@ module.exports = {
 <h2>Tips for signing documents</h2>
 <ul>
 <li><strong>Read the whole document</strong> before signing, including any small print.</li>
-<li><strong>Keep a copy</strong> of the signed PDF for your records.</li>
+<li><strong>Keep a copy</strong> of the signed PDF for your records. If it is too big to send, here is how to <a href="/blog/how-to-reduce-pdf-size-for-email">reduce the PDF size for email</a>.</li>
 <li><strong>Add the date</strong> next to your signature if the form asks for it.</li>
 <li><strong>Don't pass your signature image around.</strong> A clean PNG of it can be pasted onto other documents in seconds.</li>
 </ul>

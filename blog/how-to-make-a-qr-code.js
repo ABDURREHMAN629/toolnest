@@ -58,7 +58,7 @@ module.exports = {
 <h3>A PDF, menu or document</h3>
 <p>QR codes can't hold a whole file, so upload the PDF to Google Drive, Dropbox or OneDrive, set sharing to <em>anyone with the link</em>, copy the link and make a URL QR code. Keep the file in the same place. If you delete or move it, the code breaks.</p>
 <h3>Instagram, Facebook or a business card</h3>
-<p>Use the URL option with your profile link, or the <strong>Contact</strong> option to create a vCard code that adds your name, phone, email, company and website straight to someone's contacts.</p>
+<p>Use the URL option with your profile link, or the <strong>Contact</strong> option to create a vCard code that adds your name, phone, email, company and website straight to someone's contacts. (For a whole list of contacts, see how to <a href="/blog/import-contacts-from-excel-to-iphone-android">import contacts from Excel to a phone</a>.)</p>
 
 <h2>Design tips so your QR code always scans</h2>
 <ul>
